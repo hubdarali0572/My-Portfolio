@@ -183,31 +183,7 @@ const defaultSkillGroups = [
 ];
 
 
-const skillGroups = computed(() => {
-    const dynamicSkills = props.portfolio?.skills || [];
-    if (!dynamicSkills.length) {
-        return defaultSkillGroups;
-    }
-
-    const groupMeta = {
-        Backend: { title: "Backend Engineering", note: "Laravel, API development & application security", icon: "server" },
-        Frontend: { title: "Frontend Development", note: "Modern UI, responsive design & user experiences", icon: "layout" },
-        Database: { title: "Database Engineering", note: "Database architecture, optimization & performance", icon: "database" },
-        DevOps: { title: "Cloud & DevOps Engineering", note: "AWS infrastructure, server management & deployment", icon: "cloud" },
-    };
-
-    const grouped = {};
-    dynamicSkills.forEach((s) => {
-        const cat = s.category || "Backend";
-        if (!grouped[cat]) {
-            const meta = groupMeta[cat] || { title: cat, note: "Production engineering", icon: "code" };
-            grouped[cat] = { ...meta, skills: [] };
-        }
-        grouped[cat].skills.push({ name: s.name, level: s.level });
-    });
-
-    return Object.values(grouped);
-});
+const skillGroups = defaultSkillGroups;
 
 const extraSkills = [
     "Laravel 12 & Modern PHP",
@@ -614,17 +590,6 @@ onUnmounted(() => skillsObserver?.disconnect());
 
 <template>
     <PublicSiteLayout>
-        <Head :title="profile.role">
-            <meta head-key="description" name="description" :content="profile.bioShort" />
-            <meta head-key="author" name="author" :content="profile.name" />
-            <meta head-key="theme-color" name="theme-color" content="#0b1f3a" />
-            <meta head-key="og:type" property="og:type" content="website" />
-            <meta head-key="og:title" property="og:title" :content="`${profile.name} — ${profile.role}`" />
-            <meta head-key="og:description" property="og:description" :content="profile.bioShort" />
-            <meta head-key="og:url" property="og:url" :content="route('publicSite.home')" />
-            <meta head-key="twitter:card" name="twitter:card" content="summary" />
-            <link head-key="canonical" rel="canonical" :href="route('publicSite.home')" />
-        </Head>
 
         <!-- ================================================================
              01. HERO
@@ -900,12 +865,6 @@ onUnmounted(() => skillsObserver?.disconnect());
                     </article>
                 </div>
 
-                <div class="sx-skill-foot" data-aos="fade-up">
-                    <p class="sx-skill-foot-label">Platforms, cloud services &amp; workflows</p>
-                    <div class="sx-chips">
-                        <span v-for="skill in extraSkills" :key="skill" class="sx-chip sx-chip-sm">{{ skill }}</span>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -1774,7 +1733,7 @@ onUnmounted(() => skillsObserver?.disconnect());
 /* ==========================================================================
    03. SKILLS
    ========================================================================== */
-.sx-skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.sx-skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1rem; align-items: stretch; }
 .sx-skill-card { padding: 1.1rem 1.1rem 1.25rem; }
 
 .sx-skill-head { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 1.1rem; }
@@ -1803,15 +1762,6 @@ onUnmounted(() => skillsObserver?.disconnect());
 }
 .sx-skills.is-visible .sx-skill-fill { width: var(--lv); }
 
-.sx-skill-foot { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--sx-line); }
-.sx-skill-foot-label {
-    margin: 0 0 0.7rem;
-    color: var(--sx-muted);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
 
 /* ==========================================================================
    04. PROJECTS
