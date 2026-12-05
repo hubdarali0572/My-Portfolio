@@ -8,6 +8,5 @@ Route::middleware(ForcePublicEnglish::class)
     ->controller(PublicSitePageController::class)
     ->group(function () {
         Route::get('/', 'home')->name('publicSite.home');
-        Route::redirect('/home', '/');
         Route::post('/contact', 'contactSubmit')->name('publicSite.contact.submit');
     });
