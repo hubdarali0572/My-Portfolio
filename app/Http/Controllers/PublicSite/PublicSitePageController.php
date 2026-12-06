@@ -33,7 +33,7 @@ class PublicSitePageController extends Controller
             'firstName' => $profile->first_name ?? 'Hubdar',
             'lastName' => $profile->last_name ?? 'Ali',
             'initials' => $profile->initials ?? 'HA',
-            'role' => $profile->role ?? 'Senior PHP Laravel Developer',
+            'role' => $profile->role ?? 'Full-Stack Laravel Developer',
             'shortRole' => $profile->short_role ?? 'Full-Stack Laravel Developer at SmartAi Soft',
             'availability' => $profile->availability ?? 'Available for Full-Time Roles & Core Team Assignments',
             'experience' => $profile->experience_years ?? '3+',

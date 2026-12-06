@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('first_name')->default('Hubdar');
             $table->string('last_name')->default('Ali');
             $table->string('initials')->default('HA');
-            $table->string('role')->default('Senior Laravel & Vue.js Developer');
+            $table->string('role')->default('Full-Stack Laravel Developer');
             $table->string('short_role')->default('Full-Stack Software Engineer');
             $table->string('availability')->default('Available for freelance & full-time roles');
             $table->string('experience_years')->default('5+');

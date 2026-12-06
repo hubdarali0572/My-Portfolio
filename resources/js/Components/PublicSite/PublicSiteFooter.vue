@@ -24,12 +24,15 @@ const explore = navItems.filter((item) =>
         <div class="ps-container">
             <div class="ps-footer-grid">
                 <div>
-                    <Link
+                   <Link
                         :href="route('publicSite.home')"
                         class="pf-footer-brand"
                     >
-                        <span class="pf-brand-mark">{{ profile.initials }}</span>
-                        {{ profile.name }}
+                        <img
+                             src="/logo.jfif"
+                            alt="Logo"
+                           class="pf-footer-logo w-[110px] h-[110px]"
+                        />
                     </Link>
                     <p class="pf-footer-note">
                         {{ profile.role }} with 3+ years of experience building

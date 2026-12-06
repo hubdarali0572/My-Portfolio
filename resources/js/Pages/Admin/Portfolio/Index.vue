@@ -20,7 +20,7 @@ const activeTab = ref("profile");
 // 1. Profile Form
 const profileForm = useForm({
     name: props.profile?.name || "Hubdar Ali",
-    role: props.profile?.role || "Senior PHP Laravel Developer",
+    role: props.profile?.role || "Full-Stack Laravel Developer",
     short_role: props.profile?.short_role || "Full-Stack Laravel Developer at SmartAi Soft",
     availability: props.profile?.availability || "Available for Full-Time Roles & Core Team Contracts",
     experience_years: props.profile?.experience_years || "3+",

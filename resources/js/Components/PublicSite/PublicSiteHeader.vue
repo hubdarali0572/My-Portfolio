@@ -141,11 +141,11 @@ onUnmounted(() => {
                     :aria-label="profile.name"
                     @click="closeMobileMenu"
                 >
-                    <span class="pf-brand-mark">{{ profile.initials }}</span>
-                    <span class="pf-brand-text">
-                        <span class="pf-brand-name">{{ profile.name }}</span>
-                        <span class="pf-brand-role">{{ profile.role }}</span>
-                    </span>
+                   <img
+                        src="/logo.jfif"
+                        alt="Logo"
+                        class="pf-footer-logo w-[70px] h-[70px]"
+                    />
                 </Link>
 
                 <div v-if="isDesktop" class="ps-nav">

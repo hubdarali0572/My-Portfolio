@@ -24,7 +24,7 @@ class PortfolioSeeder extends Seeder
                 'first_name' => 'Hubdar',
                 'last_name' => 'Ali',
                 'initials' => 'HA',
-                'role' => 'Senior PHP Laravel Developer',
+                'role' => 'Full-Stack Laravel Developer',
                 'short_role' => 'Full-Stack Laravel Developer at SmartAi Soft',
                 'availability' => 'Available for Full-Time Roles & Core Team Assignments',
                 'experience_years' => '3+',

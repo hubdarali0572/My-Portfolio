@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" class="ps-html">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title inertia>{{ config('app.name', 'My Portfolio Website') }}</title>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
     <script>
         (function () {
             try {
                 document.documentElement.classList.remove('dark');
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -27,7 +29,9 @@
     @vite(['resources/js/public.js', "resources/js/Pages/{$page['component']}.vue"])
     @inertiaHead
 </head>
+
 <body class="ps-body">
     @inertia
 </body>
+
 </html>
