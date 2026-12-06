@@ -13,6 +13,10 @@ const activeFilter = ref("All");
 const skillsInView = ref(false);
 let skillsObserver;
 
+/* Hide the floating contact rails while the contact section is visible */
+const contactInView = ref(false);
+let contactObserver;
+
 /* Contact form */
 const form = useForm({
     name: "",
@@ -30,6 +34,17 @@ const submit = () => {
 };
 
 onMounted(() => {
+    const contact = document.getElementById("contact");
+    if (contact && "IntersectionObserver" in window) {
+        contactObserver = new IntersectionObserver(
+            (entries) => {
+                contactInView.value = entries[0]?.isIntersecting ?? false;
+            },
+            { threshold: 0.02 },
+        );
+        contactObserver.observe(contact);
+    }
+
     const section = document.getElementById("skills");
     if (!section) {
         return;
@@ -53,38 +68,119 @@ onMounted(() => {
     skillsObserver.observe(section);
 });
 
-onUnmounted(() => skillsObserver?.disconnect());
+onUnmounted(() => {
+    skillsObserver?.disconnect();
+    contactObserver?.disconnect();
+});
 </script>
 
 <template>
     <PublicSiteLayout>
+        <!-- Floating contact rail (desktop) -->
+        <nav
+            class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 transition-all duration-500 xl:flex motion-reduce:transition-none"
+            :class="
+                contactInView
+                    ? 'pointer-events-none translate-x-8 opacity-0'
+                    : 'pointer-events-auto translate-x-0 opacity-100'
+            "
+            aria-label="Quick contact links"
+        >
+            <a
+                href="https://github.com/hubdaraligopang"
+                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#0a0a0a] hover:shadow-[0_14px_28px_rgba(0,0,0,0.28)]"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+            >
+                <PublicIcon name="github" class="h-[1.05rem] w-[1.05rem]" />
+                <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">GitHub</span>
+            </a>
+            <a
+                href="https://www.linkedin.com/in/hubdaraligopang"
+                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+            >
+                <PublicIcon name="linkedin" class="h-[1.05rem] w-[1.05rem]" />
+                <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">LinkedIn</span>
+            </a>
+            <a
+                href="https://wa.me/923000000000"
+                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+            >
+                <PublicIcon name="whatsapp" class="h-[1.05rem] w-[1.05rem]" />
+                <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">WhatsApp</span>
+            </a>
+            <a
+                href="mailto:hubdaraligopang0572@gmail.com"
+                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
+                aria-label="Email"
+            >
+                <PublicIcon name="mail" class="h-[1.05rem] w-[1.05rem]" />
+                <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">Email</span>
+            </a>
+        </nav>
+
+        <!-- Floating contact rail (compact / mobile) -->
+        <nav
+            class="fixed bottom-4 right-4 z-40 flex flex-col gap-2.5 transition-all duration-300 xl:hidden motion-reduce:transition-none"
+            :class="
+                contactInView
+                    ? 'pointer-events-none translate-x-6 opacity-0'
+                    : 'translate-x-0 opacity-100'
+            "
+            aria-label="Quick contact links"
+        >
+            <a
+                href="https://wa.me/923000000000"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fecaca] bg-white/95 text-[#dc2626] shadow-[0_10px_24px_rgba(220,38,38,0.22)] backdrop-blur-md transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transform-none"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+            >
+                <PublicIcon name="whatsapp" class="h-[1.15rem] w-[1.15rem]" />
+            </a>
+            <a
+                href="mailto:hubdaraligopang0572@gmail.com"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#0a0a0a] shadow-[0_10px_24px_rgba(0,0,0,0.16)] backdrop-blur-md transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transform-none"
+                aria-label="Email"
+            >
+                <PublicIcon name="mail" class="h-[1.15rem] w-[1.15rem]" />
+            </a>
+        </nav>
+
         <!-- ================================================================
              01. HERO
              ================================================================ -->
         <section id="home" class="relative isolate overflow-hidden bg-white px-5">
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f6fbfa_0%,#ffffff_45%)]"
+                class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#fafafa_0%,#ffffff_45%)]"
             />
             <!-- Desktop backdrop -->
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 hidden lg:block [background-image:radial-gradient(36rem_30rem_at_72%_42%,rgba(45,190,170,0.28),transparent_70%),radial-gradient(26rem_20rem_at_8%_95%,rgba(11,31,58,0.05),transparent_70%),linear-gradient(rgba(11,31,58,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(11,31,58,0.035)_1px,transparent_1px)] [background-size:auto,auto,64px_64px,64px_64px] [mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)]"
+                class="pointer-events-none absolute inset-0 hidden lg:block [background-image:radial-gradient(36rem_30rem_at_72%_42%,rgba(220,38,38,0.12),transparent_70%),radial-gradient(26rem_20rem_at_8%_95%,rgba(0,0,0,0.05),transparent_70%),linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:auto,auto,64px_64px,64px_64px] [mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)]"
             />
             <!-- Mobile / tablet backdrop -->
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 lg:hidden [background-image:radial-gradient(28rem_22rem_at_90%_70%,rgba(45,190,170,0.22),transparent_70%),linear-gradient(rgba(11,31,58,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(11,31,58,0.03)_1px,transparent_1px)] [background-size:auto,56px_56px,56px_56px]"
+                class="pointer-events-none absolute inset-0 lg:hidden [background-image:radial-gradient(28rem_22rem_at_90%_70%,rgba(220,38,38,0.1),transparent_70%),linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] [background-size:auto,56px_56px,56px_56px]"
             />
 
             <!-- Ambient glow -->
             <span
                 aria-hidden="true"
-                class="ps-float pointer-events-none absolute -z-10 left-[3%] top-24 h-64 w-64 rounded-full bg-[#2bb3a6]/20 blur-3xl sm:h-80 sm:w-80"
+                class="ps-float pointer-events-none absolute -z-10 left-[3%] top-24 h-64 w-64 rounded-full bg-[#dc2626]/12 blur-3xl sm:h-80 sm:w-80"
             />
             <span
                 aria-hidden="true"
-                class="ps-float-slow pointer-events-none absolute -z-10 right-[4%] top-1/3 h-72 w-72 rounded-full bg-[#e8b34b]/10 blur-3xl"
+                class="ps-float-slow pointer-events-none absolute -z-10 right-[4%] top-1/3 h-72 w-72 rounded-full bg-black/[0.05] blur-3xl"
             />
             <span
                 aria-hidden="true"
@@ -99,33 +195,33 @@ onUnmounted(() => skillsObserver?.disconnect());
                 >
                     <div class="w-full max-w-[44rem]" data-aos="fade-up">
                         <span
-                            class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(15,118,110,0.28)] bg-[rgba(230,245,242,0.8)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0b1f3a] shadow-[0_4px_14px_rgba(15,118,110,0.1)] backdrop-blur sm:text-[0.78rem]"
+                            class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[rgba(254,242,242,0.9)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0a0a0a] shadow-[0_4px_14px_rgba(220,38,38,0.1)] backdrop-blur sm:text-[0.78rem]"
                         >
                             <span class="relative flex h-2 w-2 flex-none" aria-hidden="true">
                                 <span
-                                    class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 motion-safe:animate-ping"
+                                    class="absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-70 motion-safe:animate-ping"
                                 />
                                 <span
-                                    class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]"
+                                    class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626] shadow-[0_0_0_3px_rgba(220,38,38,0.18)]"
                                 />
                             </span>
-                            <span>Available for Full-Time Roles &amp; Core Team Assignments</span>
+                            <span>Available for Full-Time Roles &amp; Exciting Career Opportunities</span>
                         </span>
 
                         <p
-                            class="mb-[0.15rem] mt-[1.4rem] flex items-center gap-2 text-[0.95rem] text-[#4b5563] sm:mt-[1.7rem]"
+                            class="mb-[0.15rem] mt-[1.4rem] flex items-center gap-2 text-[0.95rem] text-[#525252] sm:mt-[1.7rem]"
                         >
                             Hello, I’m
                         </p>
 
                         <h1
-                            class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1f3a]"
+                            class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0a0a0a]"
                         >
                             Hubdar
-                            <span class="relative inline-block text-[#0f766e]">
+                            <span class="relative inline-block text-[#dc2626]">
                                 Ali
                                 <span
-                                    class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#0f766e]/30 via-[#2bb3a6]/25 to-transparent"
+                                    class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#dc2626]/35 via-[#ef4444]/25 to-transparent"
                                     aria-hidden="true"
                                 />
                             </span>
@@ -133,19 +229,19 @@ onUnmounted(() => skillsObserver?.disconnect());
 
                         <div class="mt-[1rem] flex flex-wrap items-center gap-x-3 gap-y-2">
                             <p
-                                class="text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0b1f3a]"
+                                class="text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0a0a0a]"
                             >
                                 Senior PHP Laravel Developer
                             </p>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#0f766e]/20 bg-[#0f766e]/[0.07] px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#0f766e]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#dc2626]/20 bg-[#dc2626]/[0.07] px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#dc2626]"
                             >
                                 <PublicIcon name="spark" class="h-3 w-3" />
                                 Fintech &amp; SaaS
                             </span>
                         </div>
                         <p
-                            class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#4b5563]"
+                            class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]"
                         >
                          Full-Stack Laravel Developer with 4+ years of experience building scalable, secure, and high-performance web applications. Specialized in Laravel development, digital banking solutions, multi-tenant SaaS platforms, RESTful API development, database optimization, and AWS cloud deployments. Passionate about writing clean, maintainable code and delivering reliable software solutions that solve real-world business challenges.
                         </p>
@@ -153,7 +249,7 @@ onUnmounted(() => skillsObserver?.disconnect());
                         <!-- Primary stack highlights -->
                         <div class="mt-3 flex flex-wrap items-center gap-2 sm:gap-2.5">
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
@@ -164,51 +260,51 @@ onUnmounted(() => skillsObserver?.disconnect());
                                 Laravel
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
                                     alt=""
-                                    class="h-3.5 w-3.5 object-contain"
+                                    class="h-3.5 w-3.5 object-contain grayscale contrast-125"
                                     loading="lazy"
                                 />
                                 PHP 8+
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg"
                                     alt=""
-                                    class="h-3.5 w-3.5 object-contain"
+                                    class="h-3.5 w-3.5 object-contain grayscale contrast-125"
                                     loading="lazy"
                                 />
                                 Vue.js
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
                                     alt=""
-                                    class="h-3.5 w-3.5 object-contain"
+                                    class="h-3.5 w-3.5 object-contain grayscale contrast-125"
                                     loading="lazy"
                                 />
                                 MySQL
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
-                                <PublicIcon name="server" class="h-3.5 w-3.5 text-[#0f766e]" />
+                                <PublicIcon name="server" class="h-3.5 w-3.5 text-[#dc2626]" />
                                 REST APIs
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e2eaec] bg-white/85 px-2.5 py-1 text-[0.72rem] font-semibold text-[#334155] shadow-[0_1px_2px_rgba(11,31,58,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:text-[#0f766e] hover:shadow-[0_8px_18px_rgba(15,118,110,0.12)]"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"
                                     alt=""
-                                    class="h-3 w-auto max-w-[1.4rem] object-contain"
+                                    class="h-3 w-auto max-w-[1.4rem] object-contain grayscale contrast-150"
                                     loading="lazy"
                                 />
                                 AWS
@@ -218,7 +314,7 @@ onUnmounted(() => skillsObserver?.disconnect());
                         <div class="mt-6 flex flex-wrap gap-[0.6rem] sm:gap-3">
                             <a
                                 href="/files/hubdar-ali-cv.pdf"
-                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-transparent bg-gradient-to-r from-[#0b1f3a] to-[#123a63] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(11,31,58,0.24)] transition-[transform,box-shadow,background-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(11,31,58,0.3)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
+                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-[#0a0a0a] bg-gradient-to-r from-[#1a1a1a] to-[#0a0a0a] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(0,0,0,0.22)] transition-[transform,box-shadow,background-color,border-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:border-[#dc2626] hover:shadow-[0_16px_30px_rgba(0,0,0,0.3)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                                 download
                             >
                                 <PublicIcon name="download" class="h-4 w-4 text-white" />
@@ -226,14 +322,14 @@ onUnmounted(() => skillsObserver?.disconnect());
                             </a>
                             <a
                                 href="#contact"
-                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-transparent bg-gradient-to-r from-[#0f766e] to-[#159688] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(15,118,110,0.26)] transition-[transform,box-shadow,background-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(15,118,110,0.34)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
+                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-transparent bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(220,38,38,0.28)] transition-[transform,box-shadow,background-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(220,38,38,0.38)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                             >
                                 <PublicIcon name="send" class="h-4 w-4 text-white" />
                                 <span class="text-white">Hire Me</span>
                             </a>
                             <a
                                 href="#projects"
-                                class="group inline-flex h-[2.9rem] basis-full items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-[#0f766e] bg-white px-[0.9rem] text-[0.9rem] font-bold leading-none text-[#0b1f3a] transition-[transform,box-shadow,background-color,border-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:border-[rgba(15,118,110,0.55)] hover:bg-[#f3fbf9] hover:shadow-[0_12px_24px_rgba(15,118,110,0.14)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)] sm:basis-auto sm:px-5 max-[380px]:!basis-full"
+                                class="group inline-flex h-[2.9rem] basis-full items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-[#d4d4d4] bg-white px-[0.9rem] text-[0.9rem] font-bold leading-none text-[#0a0a0a] transition-[transform,box-shadow,background-color,border-color,color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:border-[#dc2626] hover:bg-[#fef2f2] hover:text-[#dc2626] hover:shadow-[0_12px_24px_rgba(220,38,38,0.14)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                             >
                                 View Projects
                                 <PublicIcon
@@ -242,102 +338,31 @@ onUnmounted(() => skillsObserver?.disconnect());
                                 />
                             </a>
                         </div>
-
-                        <div class="mt-6 flex flex-wrap items-center gap-2">
-                            <span
-                                class="mr-[0.35rem] text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#64748b]"
-                            >
-                                Find me on
-                            </span>
-                            <a
-                                href="https://github.com/hubdaraligopang"
-                                class="inline-flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-full border border-[#e5e9ee] bg-white text-[#3b4656] transition-[color,border-color,transform,box-shadow] duration-[180ms] hover:-translate-y-0.5 hover:border-[rgba(15,118,110,0.45)] hover:bg-[#f3fbf9] hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)]"
-                                aria-label="GitHub"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <PublicIcon name="github" class="h-4 w-4" />
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/in/hubdaraligopang"
-                                class="inline-flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-full border border-[#e5e9ee] bg-white text-[#3b4656] transition-[color,border-color,transform,box-shadow] duration-[180ms] hover:-translate-y-0.5 hover:border-[rgba(15,118,110,0.45)] hover:bg-[#f3fbf9] hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)]"
-                                aria-label="LinkedIn"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <PublicIcon name="linkedin" class="h-4 w-4" />
-                            </a>
-                            <a
-                                href="mailto:hubdaraligopang0572@gmail.com"
-                                class="inline-flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-full border border-[#e5e9ee] bg-white text-[#3b4656] transition-[color,border-color,transform,box-shadow] duration-[180ms] hover:-translate-y-0.5 hover:border-[rgba(15,118,110,0.45)] hover:bg-[#f3fbf9] hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)]"
-                                aria-label="Email"
-                            >
-                                <PublicIcon name="mail" class="h-4 w-4" />
-                            </a>
-                            <a
-                                href="https://wa.me/923000000000"
-                                class="inline-flex h-[2.35rem] w-[2.35rem] items-center justify-center rounded-full border border-[#e5e9ee] bg-white text-[#3b4656] transition-[color,border-color,transform,box-shadow] duration-[180ms] hover:-translate-y-0.5 hover:border-[rgba(15,118,110,0.45)] hover:bg-[#f3fbf9] hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)]"
-                                aria-label="WhatsApp"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <PublicIcon name="whatsapp" class="h-4 w-4" />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div
-                        aria-hidden="true"
-                        data-hero-code
-                        class="pointer-events-none absolute right-6 top-1/2 hidden w-[14rem] -translate-y-1/2 2xl:block"
-                    >
-                        <div
-                            class="ps-float-slow rounded-xl border border-white/70 bg-white/80 p-4 shadow-[0_24px_55px_-22px_rgba(11,31,58,0.45)] ring-1 ring-[#0f766e]/10 backdrop-blur-xl"
-                        >
-                            <div class="flex items-center gap-1.5">
-                                <span class="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                                <span class="h-2 w-2 rounded-full bg-[#febc2e]" />
-                                <span class="h-2 w-2 rounded-full bg-[#28c840]" />
-                                <span
-                                    class="ml-auto truncate text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-[#64748b]"
-                                >
-                                    InvoiceController.php
-                                </span>
-                            </div>
-                            <div class="mt-3 h-px w-full bg-[#0f766e]/10" />
-                            <pre
-                                class="mt-3 overflow-hidden font-mono text-[0.62rem] leading-[1.75] text-[#3d4856]"
-                            ><code><span class="text-[#0f766e]">public function</span> <span class="text-[#0b1f3a]">index</span>()
-{
-    <span class="text-[#0f766e]">return</span> Invoice::latest()
-        -&gt;paginate(<span class="text-[#e8b34b]">25</span>);
-}</code></pre>
-                        </div>
                     </div>
                 </div>
 
                 <aside
-                    class="relative flex items-center justify-center overflow-hidden border-t border-[rgba(15,118,110,0.12)] px-5 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.9)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(45,190,170,0.16),transparent_70%)] sm:px-7 sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0 lg:px-5"
+                    class="relative flex items-center justify-center overflow-hidden border-t border-black/10 px-5 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.92)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(220,38,38,0.08),transparent_70%)] sm:px-7 sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0 lg:px-5"
                     aria-label="Full-Stack Ecosystem"
                     data-aos="fade-left"
                 >
                     <span
                         aria-hidden="true"
-                        class="ps-float-slow pointer-events-none absolute -right-14 top-12 h-44 w-44 rounded-full bg-[#2bb3a6]/25 blur-3xl"
+                        class="ps-float-slow pointer-events-none absolute -right-14 top-12 h-44 w-44 rounded-full bg-[#dc2626]/14 blur-3xl"
                     />
                     <span
                         aria-hidden="true"
-                        class="ps-float pointer-events-none absolute -left-16 bottom-12 h-48 w-48 rounded-full bg-[#e8b34b]/20 blur-3xl"
+                        class="ps-float pointer-events-none absolute -left-16 bottom-12 h-48 w-48 rounded-full bg-black/[0.06] blur-3xl"
                     />
                     <div class="relative w-full max-w-[26rem] lg:max-w-[23rem]">
                         <div
                             data-hero-stack
-                            class="relative rounded-[1.1rem] border border-white/70 bg-white/80 p-4 shadow-[0_28px_65px_-25px_rgba(11,31,58,0.5)] ring-1 ring-[#0f766e]/10 backdrop-blur-xl sm:p-5"
+                            class="relative rounded-[1.1rem] border border-white/80 bg-white/90 p-4 shadow-[0_28px_65px_-25px_rgba(0,0,0,0.35)] ring-1 ring-black/10 backdrop-blur-xl sm:p-5"
                         >
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex min-w-0 items-center gap-2.5">
                                     <span
-                                        class="relative flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#e7f6f3] to-white ring-1 ring-[#0f766e]/15"
+                                        class="relative flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#fef2f2] to-white ring-1 ring-[#dc2626]/20"
                                     >
                                         <svg
                                             class="h-auto w-[2.6rem]"
@@ -347,8 +372,8 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         >
                                             <defs>
                                                 <linearGradient id="hxg" x1="0" y1="0" x2="1" y2="1">
-                                                    <stop offset="0" stop-color="#2bb3a6" />
-                                                    <stop offset="1" stop-color="#e8b34b" />
+                                                    <stop offset="0" stop-color="#dc2626" />
+                                                    <stop offset="1" stop-color="#991b1b" />
                                                 </linearGradient>
                                             </defs>
                                             <circle
@@ -361,23 +386,23 @@ onUnmounted(() => skillsObserver?.disconnect());
                                                 stroke-dasharray="5 7"
                                                 opacity=".7"
                                             />
-                                            <circle cx="48" cy="30" r="14" stroke="#2bb3a6" stroke-width="1.4" />
+                                            <circle cx="48" cy="30" r="14" stroke="#dc2626" stroke-width="1.4" />
                                             <path
                                                 d="M26 30H14M82 30H70M48 8V2M48 58v-6M33 14l-7-7M63 46l7 7M63 14l7-7M33 46l-7 7"
                                                 stroke="url(#hxg)"
                                                 stroke-width="1.2"
                                                 stroke-linecap="round"
                                             />
-                                            <circle cx="12" cy="30" r="2.5" fill="#2bb3a6" />
-                                            <circle cx="84" cy="30" r="2.5" fill="#e8b34b" />
-                                            <circle cx="48" cy="1.5" r="2.5" fill="#2bb3a6" />
+                                            <circle cx="12" cy="30" r="2.5" fill="#dc2626" />
+                                            <circle cx="84" cy="30" r="2.5" fill="#991b1b" />
+                                            <circle cx="48" cy="1.5" r="2.5" fill="#ef4444" />
                                             <text
                                                 x="48"
                                                 y="34"
                                                 text-anchor="middle"
                                                 font-size="11"
                                                 font-weight="700"
-                                                fill="#0f766e"
+                                                fill="#dc2626"
                                             >
                                                 API
                                             </text>
@@ -385,35 +410,35 @@ onUnmounted(() => skillsObserver?.disconnect());
                                     </span>
                                     <div class="min-w-0">
                                         <p
-                                            class="truncate text-[0.8rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]"
+                                            class="truncate text-[0.8rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]"
                                         >
                                             Full-Stack Ecosystem
                                         </p>
                                         <p
-                                            class="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#0f766e]"
+                                            class="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#dc2626]"
                                         >
                                             Production-ready
                                         </p>
                                     </div>
                                 </div>
                                 <span
-                                    class="inline-flex flex-none items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.1em] text-emerald-600 ring-1 ring-emerald-500/20"
+                                    class="inline-flex flex-none items-center gap-1.5 rounded-full bg-[#fef2f2] px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.1em] text-[#dc2626] ring-1 ring-[#dc2626]/20"
                                 >
                                     <span
-                                        class="h-1.5 w-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse"
+                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626] motion-safe:animate-pulse"
                                         aria-hidden="true"
                                     />
                                     Live
                                 </span>
                             </div>
                             <div
-                                class="my-4 h-px w-full bg-gradient-to-r from-transparent via-[#0f766e]/20 to-transparent"
+                                class="my-4 h-px w-full bg-gradient-to-r from-transparent via-[#dc2626]/20 to-transparent"
                                 aria-hidden="true"
                             />
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div
-                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-gradient-to-br from-[#2b3341] to-[#0b1f3a] p-2 text-center shadow-[0_10px_22px_rgba(11,31,58,0.18)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(11,31,58,0.55)]"
+                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-gradient-to-br from-[#262626] to-[#0a0a0a] p-2 text-center shadow-[0_10px_22px_rgba(0,0,0,0.18)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(0,0,0,0.5)]"
                                 >
                                     <span
                                         class="text-[clamp(1.3rem,1.9vw,1.65rem)] font-bold leading-none text-white"
@@ -421,13 +446,13 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         PHP 8+
                                     </span>
                                     <span
-                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/45"
+                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/50"
                                     >
                                         Backend
                                     </span>
                                 </div>
                                 <div
-                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#0f766e] to-[#0b5b55] p-2 text-center shadow-[0_10px_22px_rgba(15,118,110,0.2)] ring-1 ring-inset ring-white/15 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(15,118,110,0.6)]"
+                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#dc2626] to-[#991b1b] p-2 text-center shadow-[0_10px_22px_rgba(220,38,38,0.24)] ring-1 ring-inset ring-white/15 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(220,38,38,0.55)]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
@@ -439,43 +464,43 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         Laravel
                                     </span>
                                     <span
-                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/50"
+                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/60"
                                     >
                                         Framework
                                     </span>
                                 </div>
                                 <div
-                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#123a63] to-[#0b1f3a] p-2 text-center shadow-[0_10px_22px_rgba(11,31,58,0.18)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(11,31,58,0.55)]"
+                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#171717] to-[#050505] p-2 text-center shadow-[0_10px_22px_rgba(0,0,0,0.2)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(0,0,0,0.55)]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
                                         alt=""
-                                        class="h-[1.6rem] w-[1.6rem] object-contain"
+                                        class="h-[1.6rem] w-[1.6rem] object-contain brightness-0 invert"
                                         loading="lazy"
                                     />
                                     <span class="text-[0.95rem] font-semibold leading-none text-white">
                                         React JS
                                     </span>
                                     <span
-                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/45"
+                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white/50"
                                     >
                                         Frontend
                                     </span>
                                 </div>
                                 <div
-                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#e8f7fb] to-[#cfe7f3] p-2 text-center text-[#0b1f3a] shadow-[0_10px_22px_rgba(56,160,210,0.22)] ring-1 ring-inset ring-[#0b1f3a]/5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_-14px_rgba(56,160,210,0.55)]"
+                                    class="group relative flex min-h-[4.8rem] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-br from-[#ffffff] to-[#f5f5f5] p-2 text-center text-[#0a0a0a] shadow-[0_10px_22px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-black/10 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:ring-[#dc2626]/35 hover:shadow-[0_18px_32px_-14px_rgba(220,38,38,0.25)]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
                                         alt=""
-                                        class="h-[1.6rem] w-[1.6rem] object-contain"
+                                        class="h-[1.6rem] w-[1.6rem] object-contain brightness-0"
                                         loading="lazy"
                                     />
                                     <span class="text-[0.95rem] font-semibold leading-none">
                                         Tailwind CSS
                                     </span>
                                     <span
-                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-[#0b1f3a]/45"
+                                        class="text-[0.52rem] font-bold uppercase tracking-[0.16em] text-[#525252]"
                                     >
                                         Styling
                                     </span>
@@ -484,81 +509,81 @@ onUnmounted(() => skillsObserver?.disconnect());
 
                         <div class="mt-2 grid grid-cols-4 gap-[0.45rem]">
                             <div
-                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-white bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#4b5563] shadow-[0_6px_16px_rgba(11,31,58,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(11,31,58,0.2)]"
+                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-[#ededed] bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#262626] shadow-[0_6px_16px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.16)]"
                                 title="MySQL"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original-wordmark.svg"
                                     alt="MySQL"
-                                    class="max-h-[1.5rem] w-auto max-w-full object-contain"
+                                    class="max-h-[1.5rem] w-auto max-w-full object-contain grayscale contrast-150"
                                     loading="lazy"
                                 />
                             </div>
                             <div
-                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-white bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#4b5563] shadow-[0_6px_16px_rgba(11,31,58,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(11,31,58,0.2)]"
+                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-[#ededed] bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#262626] shadow-[0_6px_16px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.16)]"
                                 title="REST API"
                             >
-                                <PublicIcon name="server" class="h-[0.85rem] w-[0.85rem]" />
+                                <PublicIcon name="server" class="h-[0.85rem] w-[0.85rem] text-[#dc2626]" />
                                 <span>REST API</span>
                             </div>
                             <div
-                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-white bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#4b5563] shadow-[0_6px_16px_rgba(11,31,58,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(11,31,58,0.2)]"
+                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-[#ededed] bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#262626] shadow-[0_6px_16px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.16)]"
                                 title="AWS"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"
                                     alt="AWS"
-                                    class="max-h-[1.35rem] w-auto max-w-full object-contain"
+                                    class="max-h-[1.35rem] w-auto max-w-full object-contain grayscale contrast-150"
                                     loading="lazy"
                                 />
                             </div>
                             <div
-                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-white bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#4b5563] shadow-[0_6px_16px_rgba(11,31,58,0.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(11,31,58,0.2)]"
+                                class="flex h-[2.9rem] items-center justify-center gap-1 rounded-xl border border-[#ededed] bg-white p-[0.3rem] text-[0.55rem] font-bold text-[#262626] shadow-[0_6px_16px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_12px_22px_rgba(0,0,0,0.16)]"
                                 title="Git"
                             >
                                 <img
                                     src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original-wordmark.svg"
                                     alt="Git"
-                                    class="max-h-[1.5rem] w-auto max-w-full object-contain"
+                                    class="max-h-[1.5rem] w-auto max-w-full object-contain grayscale contrast-150"
                                     loading="lazy"
                                 />
                             </div>
                         </div>
 
-                        <p class="mb-[0.65rem] mt-[1.4rem] text-center text-[0.68rem] font-medium text-[#6b7280]">
+                        <p class="mb-[0.65rem] mt-[1.4rem] text-center text-[0.68rem] font-medium text-[#666666]">
                             Other Frameworks &amp; Tools
                         </p>
                         <div class="flex flex-col gap-[0.4rem]">
                             <div class="grid grid-cols-3 gap-[0.4rem]">
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-150"
                                         loading="lazy"
                                     />
                                     <span>TypeScript</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-150"
                                         loading="lazy"
                                     />
                                     <span>JavaScript</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-150"
                                         loading="lazy"
                                     />
                                     <span>Bootstrap</span>
@@ -566,7 +591,7 @@ onUnmounted(() => skillsObserver?.disconnect());
                             </div>
                             <div class="grid grid-cols-2 justify-center gap-[0.4rem] sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original-wordmark.svg"
@@ -577,29 +602,29 @@ onUnmounted(() => skillsObserver?.disconnect());
                                     <span>Express</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Node.js</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
-                                    <PublicIcon name="database" class="h-[0.9rem] w-[0.9rem] text-[#6b7280]" />
+                                    <PublicIcon name="database" class="h-[0.9rem] w-[0.9rem] text-[#525252]" />
                                     <span>SQL</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Python</span>
@@ -607,7 +632,7 @@ onUnmounted(() => skillsObserver?.disconnect());
                             </div>
                             <div class="grid grid-cols-3 gap-[0.4rem]">
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
@@ -618,23 +643,23 @@ onUnmounted(() => skillsObserver?.disconnect());
                                     <span>GitHub</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Vue.js</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Redux</span>
@@ -642,33 +667,33 @@ onUnmounted(() => skillsObserver?.disconnect());
                             </div>
                             <div class="grid grid-cols-3 gap-[0.4rem]">
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/composer/composer-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Composer</span>
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/npm/npm-original-wordmark.svg"
                                         alt="npm"
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-150"
                                         loading="lazy"
                                     />
                                 </span>
                                 <span
-                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#eef2f5] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#1f2937] shadow-[0_4px_12px_rgba(11,31,58,0.1)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#0f766e]/30 hover:text-[#0f766e] hover:shadow-[0_8px_16px_rgba(15,118,110,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                    class="inline-flex min-h-[1.95rem] items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-[#ededed] bg-white px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,color,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/35 hover:text-[#dc2626] hover:shadow-[0_8px_16px_rgba(220,38,38,0.14)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                 >
                                     <img
                                         src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
                                         alt=""
-                                        class="h-[0.95rem] w-[0.95rem] object-contain"
+                                        class="h-[0.95rem] w-[0.95rem] object-contain grayscale contrast-125"
                                         loading="lazy"
                                     />
                                     <span>Docker</span>
@@ -686,261 +711,505 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="about"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#262626] [background-color:#fafafa] [background-image:linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
-                    <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
-                    >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        01 — About me
-                    </p>
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -right-24 top-16 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/[0.08] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -left-20 bottom-8 -z-10 h-64 w-64 rounded-full bg-black/[0.04] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/35 to-transparent"
+            />
+
+            <!-- Decorative orbit in the header free space -->
+            <div
+                aria-hidden="true"
+                class="pointer-events-none absolute right-[7%] top-[7.5rem] -z-10 hidden lg:block"
+            >
+                <div class="relative h-40 w-40">
+                    <span
+                        class="ps-orbit absolute inset-0 rounded-full border border-dashed border-[#dc2626]/20"
+                    />
+                    <span class="absolute inset-6 rounded-full border border-black/10" />
+                    <span
+                        class="ps-float absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#dc2626]/80 shadow-[0_0_0_5px_rgba(220,38,38,0.12)]"
+                    />
+                    <span
+                        class="ps-float-slow absolute bottom-2 right-4 h-2 w-2 rounded-full bg-[#0a0a0a]/75 shadow-[0_0_0_4px_rgba(0,0,0,0.08)]"
+                    />
+                    <span class="absolute bottom-9 left-4 h-1.5 w-1.5 rounded-full bg-[#ef4444]/45" />
+                </div>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
+                <header class="mb-[clamp(2rem,4vw,3rem)] max-w-[46rem]" data-aos="fade-up">
                     <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
+                        class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
                     >
                         Engineering scalable systems with
-                        <span class="text-[#0f766e]">precision &amp; speed</span>
+                        <span class="text-[#dc2626]">precision &amp; speed</span>
                     </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
+                    <p class="mt-[0.95rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
                         Full-Stack Laravel Developer at SmartAi Soft, Lahore — turning complex
                         fintech, SaaS, and business requirements into secure, high-performance
                         applications.
                     </p>
                 </header>
 
-                <div class="grid items-start gap-5 lg:grid-cols-3">
+                <div class="grid items-start gap-5 lg:grid-cols-3 lg:gap-6">
+                    <!-- Profile overview -->
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)] lg:col-span-2"
+                        class="group relative overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.34)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.1)] lg:col-span-2"
                         data-aos="fade-up"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent"
                         />
-                        <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                            Hubdar Ali — Profile Overview
-                        </h3>
-                        <p class="mt-[0.85rem] text-[0.9rem] leading-[1.65]">
-                            I'm Hubdar Ali, a Senior PHP Laravel Developer based in Lahore,
-                            Pakistan with 3+ years of hands-on experience (since March 2023)
-                            building production PHP/Laravel applications, RESTful APIs, and
-                            responsive user interfaces.
-                        </p>
-                        <p class="mt-[0.85rem] text-[0.9rem] leading-[1.65]">
-                            Currently at <strong class="text-[#0b1f3a]">SmartAi Soft, Lahore</strong>,
-                            I engineer mission-critical applications including the
-                            <strong class="text-[#0b1f3a]">Agency Banking App</strong> (Laravel 12,
-                            React Native) and <strong class="text-[#0b1f3a]">Instivio</strong>, a
-                            multi-tenant SaaS institute management system spanning 20+ modules.
-                            Across 10+ live client deployments, I have achieved up to
-                            <strong class="text-[#0b1f3a]">95% performance improvements</strong> via
-                            query optimization and handled deployments across AWS (EC2, S3, RDS),
-                            Hostinger, GoDaddy, and Render.
-                        </p>
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.05] blur-2xl"
+                        />
 
-                        <h4
-                            class="mt-[1.5rem] border-t border-[#e2eaec] pt-[1.1rem] text-[0.7rem] font-bold uppercase tracking-[0.1em] text-[#6b7684]"
-                        >
-                            Professional focus &amp; goals
-                        </h4>
-                        <ul class="mt-[0.9rem] grid list-none gap-[0.6rem] p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon
-                                    name="check"
-                                    class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                />
-                                <span>Architect high-concurrency financial backends and secure fintech architectures.</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon
-                                    name="check"
-                                    class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                />
-                                <span>Deliver scalable multi-tenant SaaS systems with zero-downtime database schemas.</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon
-                                    name="check"
-                                    class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                />
-                                <span>Achieve peak database performance through advanced query indexing and caching.</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon
-                                    name="check"
-                                    class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                />
-                                <span>Collaborate effectively with frontend developers, designers, and project managers using Git workflows.</span>
-                            </li>
-                        </ul>
+                        <div class="relative p-[clamp(1.25rem,2.4vw,1.85rem)]">
+                            <!-- Identity -->
+                            <div class="flex flex-wrap items-center gap-4">
+                                <span
+                                    class="relative inline-flex h-[3.6rem] w-[3.6rem] flex-none items-center justify-center rounded-[1.05rem] bg-gradient-to-br from-[#dc2626] to-[#991b1b] text-[1.2rem] font-extrabold tracking-[-0.02em] text-white shadow-[0_14px_28px_rgba(220,38,38,0.3)] ring-4 ring-white"
+                                >
+                                    HA
+                                    <span
+                                        class="absolute -bottom-1.5 -right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#fef2f2] text-[#dc2626] shadow-sm"
+                                    >
+                                        <PublicIcon name="check" class="h-3 w-3" />
+                                    </span>
+                                </span>
+                                <div class="min-w-[10rem] flex-1">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <h3
+                                            class="m-0 text-[1.15rem] font-extrabold tracking-[-0.02em] text-[#0a0a0a]"
+                                        >
+                                            Hubdar Ali
+                                        </h3>
+                                        <span
+                                            class="rounded-full border border-[#fecaca] bg-[#fef2f2] px-2 py-[0.12rem] text-[0.6rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                        >
+                                            Profile Overview
+                                        </span>
+                                    </div>
+                                    <p class="mt-[0.2rem] text-[0.82rem] leading-[1.5] text-[#525252]">
+                                        Senior PHP Laravel Developer
+                                        <span class="mx-1 text-[#d4d4d4]">&middot;</span>
+                                        SmartAi Soft, Lahore
+                                    </p>
+                                </div>
+                                <span
+                                    class="inline-flex items-center gap-2 rounded-full border border-[rgba(220,38,38,0.25)] bg-[#fef2f2] px-3 py-[0.4rem] text-[0.68rem] font-bold text-[#b91c1c]"
+                                >
+                                    <span class="relative flex h-2 w-2">
+                                        <span
+                                            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ef4444] opacity-60 motion-reduce:animate-none"
+                                        />
+                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626]" />
+                                    </span>
+                                    Open to work
+                                </span>
+                            </div>
 
-                        <h4
-                            class="mt-[1.5rem] border-t border-[#e2eaec] pt-[1.1rem] text-[0.7rem] font-bold uppercase tracking-[0.1em] text-[#6b7684]"
-                        >
-                            Specializations &amp; interests
-                        </h4>
-                        <div class="mt-[0.85rem] flex flex-wrap gap-2">
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
+                            <div
+                                class="mt-5 h-px bg-gradient-to-r from-[#e5e5e5] via-[#e5e5e5] to-transparent"
+                            />
+
+                            <!-- Bio -->
+                            <p
+                                class="mt-5 border-l-2 border-[#dc2626]/45 pl-[1rem] text-[0.95rem] font-medium leading-[1.7] text-[#262626]"
                             >
-                                Fintech &amp; Digital Banking Systems
-                            </span>
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
+                                I'm Hubdar Ali, a Senior PHP Laravel Developer based in Lahore,
+                                Pakistan with 3+ years of hands-on experience (since March 2023)
+                                building production PHP/Laravel applications, RESTful APIs, and
+                                responsive user interfaces.
+                            </p>
+                            <p class="mt-[0.9rem] text-[0.9rem] leading-[1.7] text-[#404040]">
+                                Currently at
+                                <strong class="font-semibold text-[#0a0a0a]">SmartAi Soft, Lahore</strong>,
+                                I engineer mission-critical applications including the
+                                <strong class="font-semibold text-[#0a0a0a]">Agency Banking App</strong>
+                                (Laravel 12, React Native) and
+                                <strong class="font-semibold text-[#0a0a0a]">Instivio</strong>, a
+                                multi-tenant SaaS institute management system spanning 20+ modules.
+                                Across 10+ live client deployments, I have achieved up to
+                                <strong class="font-semibold text-[#0a0a0a]">
+                                    95% performance improvements
+                                </strong>
+                                via query optimization and handled deployments across AWS (EC2, S3,
+                                RDS), Hostinger, GoDaddy, and Render.
+                            </p>
+
+                            <!-- Professional focus -->
+                            <div class="mt-6 flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-[0.45rem] bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="spark" class="h-3.5 w-3.5" />
+                                </span>
+                                <h4
+                                    class="m-0 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#525252]"
+                                >
+                                    Professional focus &amp; goals
+                                </h4>
+                            </div>
+                            <ul class="mt-3 grid list-none gap-2.5 p-0 sm:grid-cols-2">
+                                <li
+                                    class="group/focus flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-3 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]"
+                                >
+                                    <span
+                                        class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626] transition-colors duration-200 group-hover/focus:bg-[#dc2626] group-hover/focus:text-white"
+                                    >
+                                        <PublicIcon name="server" class="h-4 w-4" />
+                                    </span>
+                                    <span class="text-[0.84rem] leading-[1.55] text-[#262626]">
+                                        Architect high-concurrency financial backends and secure
+                                        fintech architectures.
+                                    </span>
+                                </li>
+                                <li
+                                    class="group/focus flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-3 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]"
+                                >
+                                    <span
+                                        class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626] transition-colors duration-200 group-hover/focus:bg-[#dc2626] group-hover/focus:text-white"
+                                    >
+                                        <PublicIcon name="layers" class="h-4 w-4" />
+                                    </span>
+                                    <span class="text-[0.84rem] leading-[1.55] text-[#262626]">
+                                        Deliver scalable multi-tenant SaaS systems with
+                                        zero-downtime database schemas.
+                                    </span>
+                                </li>
+                                <li
+                                    class="group/focus flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-3 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]"
+                                >
+                                    <span
+                                        class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626] transition-colors duration-200 group-hover/focus:bg-[#dc2626] group-hover/focus:text-white"
+                                    >
+                                        <PublicIcon name="database" class="h-4 w-4" />
+                                    </span>
+                                    <span class="text-[0.84rem] leading-[1.55] text-[#262626]">
+                                        Achieve peak database performance through advanced query
+                                        indexing and caching.
+                                    </span>
+                                </li>
+                                <li
+                                    class="group/focus flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-3 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]"
+                                >
+                                    <span
+                                        class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626] transition-colors duration-200 group-hover/focus:bg-[#dc2626] group-hover/focus:text-white"
+                                    >
+                                        <PublicIcon name="users" class="h-4 w-4" />
+                                    </span>
+                                    <span class="text-[0.84rem] leading-[1.55] text-[#262626]">
+                                        Collaborate effectively with frontend developers,
+                                        designers, and project managers using Git workflows.
+                                    </span>
+                                </li>
+                            </ul>
+
+                            <!-- Specializations -->
+                            <div class="mt-6 flex items-center gap-2">
+                                <span
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-[0.45rem] bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="layers" class="h-3.5 w-3.5" />
+                                </span>
+                                <h4
+                                    class="m-0 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#525252]"
+                                >
+                                    Specializations &amp; interests
+                                </h4>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    Fintech &amp; Digital Banking Systems
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    Multi-Tenant SaaS Architecture
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    AWS Cloud Deployments (EC2, S3, RDS)
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    Database Query Optimization (Up to 95% Speedup)
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    REST APIs &amp; JWT/OAuth Security
+                                </span>
+                                <span
+                                    class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0a0a0a] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.4)] hover:bg-[#fef2f2] hover:text-[#b91c1c]"
+                                >
+                                    Laravel 12 Ecosystem
+                                </span>
+                            </div>
+
+                            <!-- CTA -->
+                            <div
+                                class="mt-6 flex flex-col gap-4 border-t border-[#e5e5e5] pt-5 sm:flex-row sm:items-center sm:justify-between"
                             >
-                                Multi-Tenant SaaS Architecture
-                            </span>
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
-                            >
-                                AWS Cloud Deployments (EC2, S3, RDS)
-                            </span>
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
-                            >
-                                Database Query Optimization (Up to 95% Speedup)
-                            </span>
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
-                            >
-                                REST APIs &amp; JWT/OAuth Security
-                            </span>
-                            <span
-                                class="inline-flex items-center rounded-full border border-[#e2eaec] bg-white px-[0.8rem] py-[0.38rem] text-[0.74rem] font-semibold leading-[1.3] text-[#0b1f3a] transition-[border-color,background-color,color] duration-200 hover:border-[rgba(15,118,110,0.4)] hover:bg-[#e3f3f0] hover:text-[#0b5b55]"
-                            >
-                                Laravel 12 Ecosystem
-                            </span>
+                                <p class="m-0 max-w-[22rem] text-[0.82rem] leading-[1.55] text-[#525252]">
+                                    Looking for a Laravel engineer who owns delivery end-to-end?
+                                </p>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <a
+                                        href="#contact"
+                                        class="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-5 py-[0.62rem] text-[0.82rem] font-bold text-white no-underline shadow-[0_10px_22px_rgba(220,38,38,0.28)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(220,38,38,0.36)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        Let's talk
+                                        <PublicIcon
+                                            name="arrow"
+                                            class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                                        />
+                                    </a>
+                                    <a
+                                        href="#projects"
+                                        class="inline-flex items-center justify-center gap-2 rounded-full border border-[#d4d4d4] bg-white px-5 py-[0.62rem] text-[0.82rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        View projects
+                                        <PublicIcon name="external" class="h-3.5 w-3.5" />
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <aside class="grid gap-4 lg:col-span-1" data-aos="fade-up" data-aos-delay="80">
+                    <!-- Sidebar -->
+                    <aside class="grid gap-4 lg:col-span-1" data-aos="fade-up" data-aos-delay="100">
+                        <!-- Career snapshot -->
                         <div
-                            class="relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                            class="group relative overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2.2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_14px_34px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.1)]"
                         >
-                            <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                                Career Snapshot
-                            </h3>
-                            <p class="mt-[0.35rem] text-[0.8rem] text-[#6b7684]">
-                                Official profile summary, availability, and background.
-                            </p>
-                            <dl class="mt-[0.9rem]">
-                                <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#ef4444] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            />
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.65rem] bg-gradient-to-br from-[#fef2f2] to-white text-[#dc2626] ring-1 ring-[#fecaca] transition-colors duration-300 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <PublicIcon name="user" class="h-[1.1rem] w-[1.1rem]" />
+                                </span>
+                                <div class="min-w-0">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Career Snapshot
+                                    </h3>
+                                    <p class="mt-[0.1rem] text-[0.72rem] leading-[1.4] text-[#525252]">
+                                        Profile summary, availability &amp; background.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <dl class="mt-4 divide-y divide-[#ededed] border-t border-[#ededed]">
+                                <div
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
+                                >
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Full Name
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         Hubdar Ali
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Proposed Role
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         Senior PHP Laravel Developer
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Current Employer
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         SmartAi Soft, Lahore (Since Nov 2024)
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Experience
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         3+ years (Since Mar 2023)
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Languages
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         English, Urdu
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Location
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         Lahore, Pakistan
                                     </dd>
                                 </div>
                                 <div
-                                    class="flex items-start justify-between gap-4 border-t border-[#e2eaec] py-[0.7rem] max-[639px]:flex-col max-[639px]:gap-[0.2rem]"
+                                    class="flex items-start justify-between gap-4 py-[0.62rem] max-[639px]:flex-col max-[639px]:gap-[0.15rem]"
                                 >
-                                    <dt class="flex-none pt-[0.15rem] text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">
+                                    <dt class="flex-none text-[0.62rem] font-semibold uppercase tracking-[0.08em] text-[#666666]">
                                         Availability
                                     </dt>
-                                    <dd class="m-0 text-right text-[0.82rem] font-bold text-[#0b1f3a] max-[639px]:text-left">
+                                    <dd class="m-0 text-right text-[0.8rem] font-semibold leading-[1.45] text-[#0a0a0a] max-[639px]:text-left">
                                         Available for Full-Time Roles &amp; Core Team Assignments
                                     </dd>
                                 </div>
                             </dl>
-                            <div class="mt-[0.9rem] grid grid-cols-3 gap-[0.6rem] max-[380px]:grid-cols-1">
-                                <div class="rounded-[0.6rem] border border-[#e2eaec] bg-[#f6fafa] px-[0.4rem] py-[0.7rem] text-center">
-                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.2] text-[#0b1f3a]">3+</strong>
-                                    <span class="text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">Years</span>
+
+                            <div class="mt-4 grid grid-cols-3 gap-2">
+                                <div
+                                    class="rounded-[0.6rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-1 py-[0.65rem] text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_6px_14px_rgba(0,0,0,0.05)]"
+                                >
+                                    <strong class="block text-[1.1rem] font-extrabold leading-[1.2] text-[#0a0a0a]">
+                                        3+
+                                    </strong>
+                                    <span class="text-[0.56rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">
+                                        Years
+                                    </span>
                                 </div>
-                                <div class="rounded-[0.6rem] border border-[#e2eaec] bg-[#f6fafa] px-[0.4rem] py-[0.7rem] text-center">
-                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.2] text-[#0b1f3a]">10+</strong>
-                                    <span class="text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">Live Projects</span>
+                                <div
+                                    class="rounded-[0.6rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-1 py-[0.65rem] text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_6px_14px_rgba(0,0,0,0.05)]"
+                                >
+                                    <strong class="block text-[1.1rem] font-extrabold leading-[1.2] text-[#0a0a0a]">
+                                        10+
+                                    </strong>
+                                    <span class="text-[0.56rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">
+                                        Live Projects
+                                    </span>
                                 </div>
-                                <div class="rounded-[0.6rem] border border-[#e2eaec] bg-[#f6fafa] px-[0.4rem] py-[0.7rem] text-center">
-                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.2] text-[#0b1f3a]">95%</strong>
-                                    <span class="text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-[#6b7684]">Speed Gain</span>
+                                <div
+                                    class="rounded-[0.6rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-1 py-[0.65rem] text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_6px_14px_rgba(0,0,0,0.05)]"
+                                >
+                                    <strong class="block text-[1.1rem] font-extrabold leading-[1.2] text-[#dc2626]">
+                                        95%
+                                    </strong>
+                                    <span class="text-[0.56rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">
+                                        Speed Gain
+                                    </span>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Collaboration -->
                         <div
-                            class="relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                            class="group relative overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2.2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_14px_34px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.1)]"
                         >
-                            <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                                Collaboration &amp; Delivery
-                            </h3>
-                            <ul class="mt-3 grid list-none gap-2 p-0">
-                                <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                    <PublicIcon
-                                        name="check"
-                                        class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                    />
-                                    <span>Daily Git &amp; GitHub collaboration with frontend devs, designers &amp; PMs</span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#ef4444] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            />
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.65rem] bg-gradient-to-br from-[#fef2f2] to-white text-[#dc2626] ring-1 ring-[#fecaca] transition-colors duration-300 group-hover:bg-[#dc2626] group-hover:text-white"
+                                >
+                                    <PublicIcon name="users" class="h-[1.1rem] w-[1.1rem]" />
+                                </span>
+                                <div class="min-w-0">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Collaboration &amp; Delivery
+                                    </h3>
+                                    <p class="mt-[0.1rem] text-[0.72rem] leading-[1.4] text-[#525252]">
+                                        Team workflow, security &amp; deployment ownership.
+                                    </p>
+                                </div>
+                            </div>
+                            <ul class="mt-4 grid list-none gap-2.5 p-0">
+                                <li class="flex items-start gap-2.5 text-[0.84rem] leading-[1.55]">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="check" class="h-3 w-3" />
+                                    </span>
+                                    <span>
+                                        Daily Git &amp; GitHub collaboration with frontend devs,
+                                        designers &amp; PMs
+                                    </span>
                                 </li>
-                                <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                    <PublicIcon
-                                        name="check"
-                                        class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                    />
-                                    <span>Security-first API design with JWT, OAuth &amp; role permissions</span>
+                                <li class="flex items-start gap-2.5 text-[0.84rem] leading-[1.55]">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="check" class="h-3 w-3" />
+                                    </span>
+                                    <span>
+                                        Security-first API design with JWT, OAuth &amp; role
+                                        permissions
+                                    </span>
                                 </li>
-                                <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                    <PublicIcon
-                                        name="check"
-                                        class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]"
-                                    />
-                                    <span>Full deployment ownership on AWS, Hostinger, GoDaddy &amp; Render</span>
+                                <li class="flex items-start gap-2.5 text-[0.84rem] leading-[1.55]">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="check" class="h-3 w-3" />
+                                    </span>
+                                    <span>
+                                        Full deployment ownership on AWS, Hostinger, GoDaddy &amp;
+                                        Render
+                                    </span>
                                 </li>
                             </ul>
+                        </div>
+
+                        <!-- Availability highlight -->
+                        <div
+                            class="relative overflow-hidden rounded-[1.05rem] border border-[rgba(220,38,38,0.4)] bg-gradient-to-br from-[#dc2626] via-[#b91c1c] to-[#991b1b] p-[clamp(1.1rem,2vw,1.35rem)] text-white shadow-[0_18px_36px_-20px_rgba(220,38,38,0.75)]"
+                        >
+                            <span
+                                aria-hidden="true"
+                                class="ps-float-slow pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <div class="relative flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-[0.55rem] bg-white/15 text-white ring-1 ring-white/25"
+                                >
+                                    <PublicIcon name="bolt" class="h-4 w-4" />
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="m-0 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-white/75">
+                                        Currently building
+                                    </p>
+                                    <p class="m-0 mt-[0.15rem] text-[0.86rem] font-bold leading-[1.35]">
+                                        Agency Banking App &amp; Instivio SaaS
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </aside>
                 </div>
@@ -952,317 +1221,539 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="skills"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#262626] [background-color:#fafafa] [background-image:linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px]"
             :class="{ 'skills-visible': skillsInView }"
         >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
-                    <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -right-24 top-24 -z-10 h-80 w-80 rounded-full bg-[#dc2626]/[0.08] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -left-24 bottom-16 -z-10 h-72 w-72 rounded-full bg-black/[0.04] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/35 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute left-[12%] top-[18%] -z-10 h-2 w-2 rounded-full bg-[#dc2626]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute right-[16%] top-[42%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute bottom-[22%] left-[8%] -z-10 h-1.5 w-1.5 rounded-full bg-[#ef4444]/40"
+            />
+
+            <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
+                <header
+                    class="mb-[clamp(2rem,4vw,3rem)] flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
+                    data-aos="fade-up"
+                >
+                    <div class="max-w-[40rem]">
+                        <h2
+                            class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
+                        >
+                            The stack I use to
+                            <span class="text-[#dc2626]">ship production systems</span>
+                        </h2>
+                        <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
+                            A battle-tested toolkit spanning backend PHP/Laravel engineering,
+                            database query tuning, modern frontend interfaces, and AWS cloud
+                            deployments.
+                        </p>
+                        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                            <span
+                                class="inline-flex items-center gap-2 rounded-full border border-[#fecaca] bg-white/90 px-3.5 py-1.5 text-[0.72rem] font-bold text-[#b91c1c] shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur"
+                            >
+                                <span class="ps-dots text-[#dc2626]" aria-hidden="true"
+                                    ><span></span><span></span><span></span
+                                ></span>
+                                Always building &amp; learning
+                            </span>
+                            <span
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/80 px-3 py-1.5 text-[0.7rem] font-semibold text-[#525252]"
+                            >
+                                <span class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" aria-hidden="true"></span>
+                                20 core skills &middot; 4 categories
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Three-dot infinite ornament -->
+                    <div
+                        aria-hidden="true"
+                        class="relative hidden h-44 w-44 flex-none shrink-0 self-center lg:block"
                     >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        02 — Skills &amp; technologies
-                    </p>
-                    <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
-                    >
-                        The stack I use to
-                        <span class="text-[#0f766e]">ship production systems</span>
-                    </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
-                        A battle-tested toolkit spanning backend PHP/Laravel engineering,
-                        database query tuning, modern frontend interfaces, and AWS cloud
-                        deployments.
-                    </p>
+                        <span class="ps-orbit absolute inset-0 rounded-full border border-dashed border-[#dc2626]/20" />
+                        <span class="absolute inset-7 rounded-full border border-black/10" />
+                        <span
+                            class="ps-float absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#dc2626]/80 shadow-[0_0_0_5px_rgba(220,38,38,0.12)]"
+                        />
+                        <span
+                            class="ps-float-slow absolute bottom-2 right-4 h-2 w-2 rounded-full bg-[#0a0a0a]/75 shadow-[0_0_0_4px_rgba(0,0,0,0.08)]"
+                        />
+                        <span class="absolute bottom-10 left-3 h-1.5 w-1.5 rounded-full bg-[#ef4444]/45" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div
+                                class="flex flex-col items-center gap-2 rounded-2xl border border-[#e5e5e5] bg-white/90 px-4 py-3 shadow-[0_14px_30px_rgba(0,0,0,0.08)] backdrop-blur"
+                            >
+                                <span
+                                    class="ps-dots text-[#dc2626]"
+                                    style="--ps-dot: 0.5rem; gap: 0.3rem"
+                                    ><span></span><span></span><span></span
+                                ></span>
+                                <span class="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-[#0a0a0a]">
+                                    Always shipping
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </header>
 
-                <div class="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 min-[1200px]:grid-cols-4">
+                <div class="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:gap-5 md:grid-cols-2">
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[1.1rem] pb-[1.25rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.34)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.1)]"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <div class="mb-[1.1rem] flex items-start gap-[0.7rem]">
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.05] blur-2xl"
+                        />
+                        <header class="relative flex items-start gap-3">
                             <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-[0.6rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[0.75rem] bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="server" class="h-[1.1rem] w-[1.1rem]" />
+                                <PublicIcon name="server" class="h-[1.15rem] w-[1.15rem]" />
                             </span>
-                            <div>
-                                <h3 class="m-0 text-[0.92rem] font-extrabold leading-[1.25] text-[#0b1f3a]">
-                                    Backend Engineering
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.68rem] leading-[1.4] text-[#6b7684]">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Backend Engineering
+                                    </h3>
+                                    <span
+                                        class="rounded-full border border-[#fecaca] bg-[#fef2f2] px-2 py-[0.1rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                    >
+                                        5 skills
+                                    </span>
+                                </div>
+                                <p class="mt-[0.15rem] text-[0.72rem] leading-[1.4] text-[#525252]">
                                     Laravel, API development &amp; application security
                                 </p>
                             </div>
-                        </div>
+                        </header>
 
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Laravel Service Container &amp; Providers</span>
-                                <span class="flex-none font-medium text-[#6b7684]">96%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Design Patterns &amp; SOLID Principles</span>
-                                <span class="flex-none font-medium text-[#6b7684]">95%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 95%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Laravel Queues, Jobs &amp; Task Scheduling</span>
-                                <span class="flex-none font-medium text-[#6b7684]">94%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Event-Driven Architecture &amp; Listeners</span>
-                                <span class="flex-none font-medium text-[#6b7684]">93%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 93%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Microservices &amp; Scalable Backend Systems</span>
-                                <span class="flex-none font-medium text-[#6b7684]">92%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 92%" />
-                            </div>
-                        </div>
+                        <ul class="relative mt-4 grid list-none gap-2.5 p-0">
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Laravel Service Container &amp; Providers</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">96%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="layers" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Design Patterns &amp; SOLID Principles</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">95%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 95%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Laravel Queues, Jobs &amp; Task Scheduling</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">94%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="bolt" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Event-Driven Architecture &amp; Listeners</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">93%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 93%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="server" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Microservices &amp; Scalable Backend Systems</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">92%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 92%" />
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[1.1rem] pb-[1.25rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.34)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.1)]"
                         data-aos="fade-up"
-                        data-aos-delay="70"
+                        data-aos-delay="80"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <div class="mb-[1.1rem] flex items-start gap-[0.7rem]">
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.05] blur-2xl"
+                        />
+                        <header class="relative flex items-start gap-3">
                             <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-[0.6rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[0.75rem] bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="database" class="h-[1.1rem] w-[1.1rem]" />
+                                <PublicIcon name="database" class="h-[1.15rem] w-[1.15rem]" />
                             </span>
-                            <div>
-                                <h3 class="m-0 text-[0.92rem] font-extrabold leading-[1.25] text-[#0b1f3a]">
-                                    Database Engineering
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.68rem] leading-[1.4] text-[#6b7684]">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Database Engineering
+                                    </h3>
+                                    <span
+                                        class="rounded-full border border-[#fecaca] bg-[#fef2f2] px-2 py-[0.1rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                    >
+                                        5 skills
+                                    </span>
+                                </div>
+                                <p class="mt-[0.15rem] text-[0.72rem] leading-[1.4] text-[#525252]">
                                     Database architecture, optimization &amp; performance
                                 </p>
                             </div>
-                        </div>
+                        </header>
 
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>MySQL Database Architecture &amp; Modeling</span>
-                                <span class="flex-none font-medium text-[#6b7684]">96%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Advanced Eloquent ORM &amp; Query Builder</span>
-                                <span class="flex-none font-medium text-[#6b7684]">97%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 97%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Complex SQL Queries &amp; Optimization</span>
-                                <span class="flex-none font-medium text-[#6b7684]">95%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 95%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Database Indexing &amp; Query Profiling</span>
-                                <span class="flex-none font-medium text-[#6b7684]">94%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Migrations, Seeders &amp; Data Integrity</span>
-                                <span class="flex-none font-medium text-[#6b7684]">96%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
-                            </div>
-                        </div>
+                        <ul class="relative mt-4 grid list-none gap-2.5 p-0">
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-150" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">MySQL Database Architecture &amp; Modeling</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">96%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Advanced Eloquent ORM &amp; Query Builder</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">97%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 97%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-150" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Complex SQL Queries &amp; Optimization</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">95%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 95%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="database" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Database Indexing &amp; Query Profiling</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">94%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="cog" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Migrations, Seeders &amp; Data Integrity</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">96%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 96%" />
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[1.1rem] pb-[1.25rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.34)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.1)]"
                         data-aos="fade-up"
-                        data-aos-delay="140"
+                        data-aos-delay="160"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <div class="mb-[1.1rem] flex items-start gap-[0.7rem]">
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.05] blur-2xl"
+                        />
+                        <header class="relative flex items-start gap-3">
                             <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-[0.6rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[0.75rem] bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="layout" class="h-[1.1rem] w-[1.1rem]" />
+                                <PublicIcon name="layout" class="h-[1.15rem] w-[1.15rem]" />
                             </span>
-                            <div>
-                                <h3 class="m-0 text-[0.92rem] font-extrabold leading-[1.25] text-[#0b1f3a]">
-                                    Frontend Development
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.68rem] leading-[1.4] text-[#6b7684]">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Frontend Development
+                                    </h3>
+                                    <span
+                                        class="rounded-full border border-[#fecaca] bg-[#fef2f2] px-2 py-[0.1rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                    >
+                                        5 skills
+                                    </span>
+                                </div>
+                                <p class="mt-[0.15rem] text-[0.72rem] leading-[1.4] text-[#525252]">
                                     Modern UI, responsive design &amp; user experiences
                                 </p>
                             </div>
-                        </div>
+                        </header>
 
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>JavaScript</span>
-                                <span class="flex-none font-medium text-[#6b7684]">90%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>React Js</span>
-                                <span class="flex-none font-medium text-[#6b7684]">88%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Bootstrap 5</span>
-                                <span class="flex-none font-medium text-[#6b7684]">94%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Tailwind CSS</span>
-                                <span class="flex-none font-medium text-[#6b7684]">90%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Vue.js &amp; Inertia.js</span>
-                                <span class="flex-none font-medium text-[#6b7684]">88%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
-                            </div>
-                        </div>
+                        <ul class="relative mt-4 grid list-none gap-2.5 p-0">
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-150" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">JavaScript</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">90%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain brightness-0" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">React Js</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">88%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-150" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Bootstrap 5</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">94%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain brightness-0" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Tailwind CSS</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">90%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-125" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Vue.js &amp; Inertia.js</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">88%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[1.1rem] pb-[1.25rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-[3px] hover:border-[rgba(220,38,38,0.34)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.1)]"
                         data-aos="fade-up"
-                        data-aos-delay="210"
+                        data-aos-delay="240"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
-                        <div class="mb-[1.1rem] flex items-start gap-[0.7rem]">
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.05] blur-2xl"
+                        />
+                        <header class="relative flex items-start gap-3">
                             <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-[0.6rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[0.75rem] bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="cloud" class="h-[1.1rem] w-[1.1rem]" />
+                                <PublicIcon name="cloud" class="h-[1.15rem] w-[1.15rem]" />
                             </span>
-                            <div>
-                                <h3 class="m-0 text-[0.92rem] font-extrabold leading-[1.25] text-[#0b1f3a]">
-                                    Cloud &amp; DevOps Engineering
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.68rem] leading-[1.4] text-[#6b7684]">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                        Cloud &amp; DevOps Engineering
+                                    </h3>
+                                    <span
+                                        class="rounded-full border border-[#fecaca] bg-[#fef2f2] px-2 py-[0.1rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                    >
+                                        5 skills
+                                    </span>
+                                </div>
+                                <p class="mt-[0.15rem] text-[0.72rem] leading-[1.4] text-[#525252]">
                                     AWS infrastructure, server management &amp; deployment
                                 </p>
                             </div>
-                        </div>
+                        </header>
 
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>AWS (EC2, S3, RDS)</span>
-                                <span class="flex-none font-medium text-[#6b7684]">88%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Git &amp; GitHub Collaboration</span>
-                                <span class="flex-none font-medium text-[#6b7684]">94%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Deployment (Hostinger, GoDaddy, Render)</span>
-                                <span class="flex-none font-medium text-[#6b7684]">92%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 92%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Linux &amp; Server Management</span>
-                                <span class="flex-none font-medium text-[#6b7684]">85%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 85%" />
-                            </div>
-                        </div>
-                        <div class="mt-[0.85rem]">
-                            <div class="flex justify-between gap-[0.6rem] text-[0.74rem] font-semibold leading-[1.35] text-[#0b1f3a]">
-                                <span>Production Deployment &amp; Maintenance</span>
-                                <span class="flex-none font-medium text-[#6b7684]">90%</span>
-                            </div>
-                            <div class="mt-[0.4rem] h-[5px] overflow-hidden rounded-full bg-[#e3edee]">
-                                <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#0b5b55] to-[#1f9c90] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
-                            </div>
-                        </div>
+                        <ul class="relative mt-4 grid list-none gap-2.5 p-0">
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-150" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">AWS (EC2, S3, RDS)</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">88%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 88%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Git &amp; GitHub Collaboration</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">94%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 94%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="cloud" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Deployment (Hostinger, GoDaddy, Render)</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">92%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 92%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" class="h-[1.15rem] w-[1.15rem] object-contain grayscale contrast-125" loading="lazy" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Linux &amp; Server Management</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">85%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 85%" />
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="skill-row group/skill flex items-center gap-3 rounded-[0.75rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                                <span class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.55rem] border border-[#e5e5e5] bg-white transition-[border-color,transform] duration-200 group-hover/skill:scale-105 group-hover/skill:border-[rgba(220,38,38,0.34)] motion-reduce:transform-none">
+                                    <PublicIcon name="refresh" class="h-4 w-4 text-[#dc2626]" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[0.8rem] font-semibold leading-[1.3] text-[#0a0a0a]">Production Deployment &amp; Maintenance</span>
+                                        <span class="flex-none text-[0.72rem] font-semibold tabular-nums text-[#dc2626]">90%</span>
+                                    </div>
+                                    <div class="mt-[0.45rem] h-[5px] overflow-hidden rounded-full bg-[#ededed]">
+                                        <span class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#ef4444] transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]" style="--lv: 90%" />
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
                     </article>
                 </div>
             </div>
@@ -1273,618 +1764,711 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="projects"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#404040] [background-color:#fafafa] [background-image:linear-gradient(rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,10,0.04)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header
-                    class="mx-auto mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem] text-center"
-                    data-aos="fade-up"
-                >
-                    <p
-                        class="mb-[0.9rem] flex items-center justify-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
-                    >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        03 — Selected projects
-                    </p>
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -left-24 top-1/3 -z-10 h-80 w-80 rounded-full bg-[#0a0a0a]/[0.06] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -right-20 bottom-16 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/10 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/45 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute left-[10%] top-[16%] -z-10 h-2 w-2 rounded-full bg-[#dc2626]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute right-[12%] top-[56%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
+            />
+            <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
+                <header class="mx-auto mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem] text-center" data-aos="fade-up">
                     <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
+                        class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
                     >
                         Live platforms &amp;
-                        <span class="text-[#0f766e]">enterprise systems</span>
+                        <span class="text-[#dc2626]">enterprise systems</span>
                     </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
+                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
                         Over 10+ delivered client applications, fintech banking backends, and
                         multi-tenant SaaS systems across education, healthcare, and services.
                     </p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-[#fecaca] bg-white/90 px-3.5 py-1.5 text-[0.7rem] font-bold text-[#b91c1c] shadow-[0_1px_2px_rgba(10,10,10,0.05)] backdrop-blur"
+                        >
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" aria-hidden="true" />
+                            6 selected builds
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/80 px-3.5 py-1.5 text-[0.7rem] font-semibold text-[#525252]">
+                            Fintech &middot; SaaS &middot; Enterprise web
+                        </span>
+                    </div>
                 </header>
 
-                <div class="mb-7 flex flex-wrap justify-center gap-2" data-aos="fade-up">
-                    <button
-                        type="button"
-                        class="cursor-pointer rounded-full border border-[#e2eaec] bg-white px-4 py-[0.4rem] text-[0.76rem] font-semibold text-[#3d4856] transition-all duration-200 hover:border-[rgba(15,118,110,0.45)] hover:text-[#0f766e] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.4)]"
-                        :class="activeFilter === 'All' ? 'border-[#0f766e] bg-[#0f766e] text-white shadow-[0_6px_14px_rgba(15,118,110,0.25)]' : ''"
-                        @click="activeFilter = 'All'"
-                    >
-                        All
-                    </button>
-                    <button
-                        type="button"
-                        class="cursor-pointer rounded-full border border-[#e2eaec] bg-white px-4 py-[0.4rem] text-[0.76rem] font-semibold text-[#3d4856] transition-all duration-200 hover:border-[rgba(15,118,110,0.45)] hover:text-[#0f766e] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.4)]"
-                        :class="activeFilter === 'Laravel' ? 'border-[#0f766e] bg-[#0f766e] text-white shadow-[0_6px_14px_rgba(15,118,110,0.25)]' : ''"
-                        @click="activeFilter = 'Laravel'"
-                    >
-                        Laravel
-                    </button>
-                    <button
-                        type="button"
-                        class="cursor-pointer rounded-full border border-[#e2eaec] bg-white px-4 py-[0.4rem] text-[0.76rem] font-semibold text-[#3d4856] transition-all duration-200 hover:border-[rgba(15,118,110,0.45)] hover:text-[#0f766e] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.4)]"
-                        :class="activeFilter === 'Full-Stack' ? 'border-[#0f766e] bg-[#0f766e] text-white shadow-[0_6px_14px_rgba(15,118,110,0.25)]' : ''"
-                        @click="activeFilter = 'Full-Stack'"
-                    >
-                        Full-Stack
-                    </button>
-                    <button
-                        type="button"
-                        class="cursor-pointer rounded-full border border-[#e2eaec] bg-white px-4 py-[0.4rem] text-[0.76rem] font-semibold text-[#3d4856] transition-all duration-200 hover:border-[rgba(15,118,110,0.45)] hover:text-[#0f766e] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.4)]"
-                        :class="activeFilter === 'REST API' ? 'border-[#0f766e] bg-[#0f766e] text-white shadow-[0_6px_14px_rgba(15,118,110,0.25)]' : ''"
-                        @click="activeFilter = 'REST API'"
-                    >
-                        REST API
-                    </button>
-                </div>
-
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'REST API'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#0f766e_0%,#0b5b55_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-white/90" aria-hidden="true" />
                                 REST API
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                01
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
                                 Agency Banking App (JazzCash / Easypaisa Scale)
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Digital banking system engineered with Laravel 12 and React Native
-                                integration. Delivers real-time financial transactions, agent
-                                commission management, automated settlements, full ledger
-                                transaction history, and strict multi-tier role-based permissions.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Digital banking system engineered with Laravel 12 and React Native integration. Delivers real-time financial transactions, agent commission management, automated settlements, full ledger transaction history, and strict multi-tier role-based permissions.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel 12</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">React Native</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">REST API</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">JWT &amp; OAuth</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">RBAC</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel 12</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">React Native</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">REST API</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">JWT &amp; OAuth</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">RBAC</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://example.com/agency-banking"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://example.com/agency-banking"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
 
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'Laravel'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
-                        data-aos-delay="70"
+                        data-aos-delay="80"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#14305a_0%,#0b1f3a_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#1f1f1f_0%,#050505_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(220,38,38,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/20 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-[#ef4444]" aria-hidden="true" />
                                 Laravel
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                02
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/25 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
-                                Instivio — Multi-Tenant SaaS Institute System
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                Instivio &mdash; Multi-Tenant SaaS Institute System
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Scalable multi-tenant SaaS architecture featuring 20+ integrated
-                                modules (attendance, HR, fee billing, exams, administration) with
-                                role-based access designed to scale seamlessly across multi-branch
-                                educational institutes.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Scalable multi-tenant SaaS architecture featuring 20+ integrated modules (attendance, HR, fee billing, exams, administration) with role-based access designed to scale seamlessly across multi-branch educational institutes.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Multi-Tenant SaaS</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">20+ Modules</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Bootstrap 5</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Multi-Tenant SaaS</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">20+ Modules</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Bootstrap 5</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://example.com/instivio"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://example.com/instivio"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
 
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'Full-Stack'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
-                        data-aos-delay="140"
+                        data-aos-delay="160"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#0f766e_0%,#0b5b55_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-white/90" aria-hidden="true" />
                                 Full-Stack
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                03
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
                                 Thinkrill &amp; SmartAI Soft Enterprise Platforms
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Live commercial web platforms engineered for Thinkrill and SmartAI
-                                Soft. Built with clean Laravel backends, optimized MySQL queries (up
-                                to 95% speedup), and AWS cloud deployment.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Live commercial web platforms engineered for Thinkrill and SmartAi Soft, Lahore. Built with clean Laravel backends, optimized MySQL queries (up to 95% speedup), and AWS cloud deployment.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">PHP</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">AWS (EC2, S3, RDS)</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">JavaScript</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">PHP</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">AWS (EC2, S3, RDS)</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">JavaScript</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://smartaisoft.com"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://smartaisoft.com"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
 
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'Full-Stack'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#0f766e_0%,#0b5b55_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-white/90" aria-hidden="true" />
                                 Full-Stack
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                04
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
                                 Queen College of Nursing &amp; Allied Health Sciences (Khairpur)
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Live institutional academic &amp; clinical portal for Queen College
-                                of Nursing in Khairpur, streamlining admissions, clinical schedules,
-                                student records, and fee administration.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Live institutional academic &amp; clinical portal for Queen College of Nursing in Khairpur, streamlining admissions, clinical schedules, student records, and fee administration.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">PHP</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Bootstrap</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Hostinger</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">PHP</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Bootstrap</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Hostinger</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://example.com/queen-college"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://example.com/queen-college"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
 
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'Laravel'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
-                        data-aos-delay="70"
+                        data-aos-delay="80"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#14305a_0%,#0b1f3a_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#1f1f1f_0%,#050505_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(220,38,38,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/20 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-[#ef4444]" aria-hidden="true" />
                                 Laravel
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                05
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/25 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
                                 Faisal Al Fadl &amp; ANZWAY Institutes Portals
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Custom client web platforms and management portals incorporating
-                                payment gateway integrations, secure role permissions, and optimized
-                                reporting workflows.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Custom client web platforms and management portals incorporating payment gateway integrations, secure role permissions, and optimized reporting workflows.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">REST APIs</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Payment Gateways</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">GoDaddy</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">REST APIs</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Payment Gateways</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">GoDaddy</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://example.com/anzway"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://example.com/anzway"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
 
                     <article
                         v-show="activeFilter === 'All' || activeFilter === 'Full-Stack'"
-                        class="flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-1 hover:border-[rgba(15,118,110,0.35)] hover:shadow-[0_22px_44px_rgba(11,31,58,0.14)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
-                        data-aos-delay="140"
+                        data-aos-delay="160"
                     >
                         <div
-                            class="relative flex h-[clamp(9rem,13vw,10.5rem)] items-end justify-center overflow-hidden pt-[1.9rem] [background-image:linear-gradient(135deg,#0f766e_0%,#0b5b55_100%)]"
+                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
                         >
                             <span
                                 aria-hidden="true"
-                                class="absolute -bottom-[45%] -right-[18%] aspect-square w-[75%] rounded-full bg-white/[0.08]"
+                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
                             />
                             <div
-                                class="relative w-[min(58%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.18)]"
+                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                                 aria-hidden="true"
                             >
-                                <div class="flex gap-1 bg-[#f3f5f8] px-2 py-[6px]">
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f0716b]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#f5c04f]" />
-                                    <i class="h-1.5 w-1.5 rounded-full bg-[#55c96f]" />
+                                <div class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]">
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                                    <i class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]" />
                                 </div>
                                 <div class="grid h-[5.2rem] grid-cols-[22%_1fr]">
-                                    <div class="grid content-start gap-[5px] bg-[#1b2638] px-[6px] py-2">
-                                        <b class="h-1 rounded-[2px] bg-[#2dbfae]" />
+                                    <div class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2">
+                                        <b class="h-1 rounded-[2px] bg-[#ef4444]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                         <b class="h-1 rounded-[2px] bg-white/[0.35]" />
                                     </div>
                                     <div class="p-2">
                                         <div class="grid grid-cols-3 gap-[5px]">
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
-                                            <b class="h-[14px] rounded-[3px] bg-[#e6f3f1]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
+                                            <b class="h-[14px] rounded-[3px] bg-[#fef2f2]" />
                                         </div>
                                         <div class="mt-2 flex h-[26px] items-end gap-1">
-                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#8fd1c9]" />
-                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#1f9c90]" />
+                                            <b class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]" />
+                                            <b class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <span
-                                class="absolute left-3 top-3 rounded-full bg-[rgba(7,21,40,0.5)] px-[0.6rem] py-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
                             >
+                                <span class="h-1.5 w-1.5 rounded-full bg-white/90" aria-hidden="true" />
                                 Full-Stack
                             </span>
+                            <span class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60">
+                                06
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
+                            />
                         </div>
 
-                        <div class="flex flex-1 flex-col px-[1.2rem] pb-4 pt-[1.1rem]">
-                            <h3 class="m-0 text-[0.95rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0b1f3a]">
+                        <div class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]">
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
                                 Bees Daycare &amp; Salamah Integrated Services
                             </h3>
-                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.6] text-[#6b7684]">
-                                Production service management &amp; client engagement websites
-                                delivered end-to-end from backend architecture and frontend styling
-                                to live cloud deployment.
+                            <p class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]">
+                                Production service management &amp; client engagement websites delivered end-to-end from backend architecture and frontend styling to live cloud deployment.
                             </p>
-                            <div class="mt-[0.85rem] flex flex-wrap gap-[0.35rem]">
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Laravel</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">MySQL</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Bootstrap 5</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Tailwind CSS</span>
-                                <span class="rounded-full border border-[#e2eaec] bg-white px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#3d4856]">Render</span>
+                            <div class="mt-[0.9rem] flex flex-wrap gap-[0.35rem]">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Laravel</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">MySQL</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Bootstrap 5</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Tailwind CSS</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-[0.55rem] py-[0.2rem] text-[0.64rem] font-semibold text-[#404040] transition-colors duration-200 hover:border-[rgba(220,38,38,0.38)] hover:text-[#dc2626]">Render</span>
                             </div>
-                            <div class="mt-4 flex gap-[1.1rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                                <a
-                                    href="https://example.com/salamah"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
-                                    Live demo
-                                </a>
-                                <a
-                                    href="https://github.com/hubdaraligopang"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-[0.35rem] text-[0.72rem] font-semibold text-[#0b1f3a] no-underline transition-colors duration-200 hover:text-[#0f766e]"
-                                >
-                                    <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
-                                    GitHub
-                                </a>
+                            <div class="mt-auto pt-[1rem]">
+                                <div class="flex flex-wrap items-center gap-2 border-t border-[#ededed] pt-[0.9rem]">
+                                    <a
+                                        href="https://example.com/salamah"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="external" class="h-[0.85rem] w-[0.85rem]" />
+                                        Live demo
+                                    </a>
+                                    <a
+                                        href="https://github.com/hubdaraligopang"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#d4d4d4] bg-white px-3.5 py-[0.45rem] text-[0.72rem] font-bold text-[#0a0a0a] no-underline transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.45)] hover:bg-[#fef2f2] hover:text-[#dc2626] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    >
+                                        <PublicIcon name="github" class="h-[0.85rem] w-[0.85rem]" />
+                                        GitHub
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -1897,205 +2481,465 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="experience"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-clip py-[clamp(3.5rem,7vw,6rem)] text-[#404040] [background-color:#fafafa] [background-image:linear-gradient(rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,10,0.04)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <div class="mx-auto w-full max-w-[900px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
-                    <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
-                    >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        04 — Work experience
-                    </p>
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -right-24 top-20 -z-10 h-80 w-80 rounded-full bg-[#dc2626]/10 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -left-24 bottom-16 -z-10 h-72 w-72 rounded-full bg-[#0a0a0a]/[0.06] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/45 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute right-[18%] top-[14%] -z-10 h-2 w-2 rounded-full bg-[#dc2626]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute left-[10%] bottom-[18%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
+            />
+
+            <div class="relative mx-auto w-full max-w-[1120px] px-[clamp(1rem,4vw,2rem)]">
+                <header class="mb-[clamp(2rem,4vw,3rem)] max-w-[46rem]" data-aos="fade-up">
                     <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
+                        class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
                     >
                         Relevant employment &amp;
-                        <span class="text-[#0f766e]">project delivery</span>
+                        <span class="text-[#dc2626]">project delivery</span>
                     </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
+                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
                         3+ years of continuous Laravel &amp; full-stack engineering since March
                         2023 across fintech systems, multi-tenant SaaS, and live client platforms.
                     </p>
                 </header>
 
-                <div class="relative grid gap-[1.1rem] pl-[1.35rem] sm:pl-[1.6rem]">
-                    <span
-                        aria-hidden="true"
-                        class="absolute bottom-[1.2rem] left-[0.3rem] top-[1.2rem] w-0.5 rounded-[2px] bg-gradient-to-b from-[#0f766e] to-[rgba(15,118,110,0.25)]"
-                    />
+                <div class="grid gap-6 lg:grid-cols-3 lg:gap-7">
+                    <!-- Career summary -->
+                    <aside class="lg:col-span-1" data-aos="fade-up">
+                        <div class="flex flex-col gap-4 lg:sticky lg:top-24">
+                            <div
+                                class="group relative overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_16px_40px_rgba(10,10,10,0.07)]"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                />
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                                />
+                                <div class="relative flex items-center gap-3">
+                                    <span
+                                        class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.65rem] bg-gradient-to-br from-[#fef2f2] to-white text-[#dc2626] ring-1 ring-[#fecaca] transition-colors duration-300 group-hover:from-[#dc2626] group-hover:to-[#b91c1c] group-hover:text-white"
+                                    >
+                                        <PublicIcon name="briefcase" class="h-[1.1rem] w-[1.1rem]" />
+                                    </span>
+                                    <div class="min-w-0">
+                                        <h3 class="m-0 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                            Career Snapshot
+                                        </h3>
+                                        <p class="mt-[0.1rem] text-[0.72rem] leading-[1.4] text-[#525252]">
+                                            A quick look at my professional journey.
+                                        </p>
+                                    </div>
+                                </div>
 
+                                <div
+                                    class="relative mt-4 overflow-hidden rounded-[0.8rem] bg-gradient-to-br from-[#dc2626] to-[#991b1b] p-3.5 text-white shadow-[0_14px_28px_-16px_rgba(220,38,38,0.75)]"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        class="ps-float-slow pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10 blur-2xl"
+                                    />
+                                    <div class="relative flex items-center gap-2.5">
+                                        <span
+                                            class="inline-flex h-8 w-8 flex-none items-center justify-center rounded-[0.5rem] bg-white/15 ring-1 ring-white/25"
+                                        >
+                                            <PublicIcon name="building" class="h-4 w-4" />
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p
+                                                class="m-0 flex items-center gap-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-white/75"
+                                            >
+                                                <span class="relative flex h-1.5 w-1.5">
+                                                    <span
+                                                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fecaca] opacity-75 motion-reduce:animate-none"
+                                                    />
+                                                    <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                                                </span>
+                                                Currently at
+                                            </p>
+                                            <p class="m-0 mt-[0.12rem] truncate text-[0.86rem] font-bold">
+                                                SmartAi Soft, Lahore
+                                            </p>
+                                            <p class="m-0 text-[0.68rem] text-white/85">
+                                                Full-Stack Laravel Developer
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 grid grid-cols-2 gap-2">
+                                <div
+                                    class="rounded-[0.7rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-2 py-2.5 text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.15] text-[#0a0a0a]">3+</strong>
+                                    <span class="text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">Years</span>
+                                </div>
+                                <div
+                                    class="rounded-[0.7rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-2 py-2.5 text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.15] text-[#0a0a0a]">2</strong>
+                                    <span class="text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">Companies</span>
+                                </div>
+                                <div
+                                    class="rounded-[0.7rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-2 py-2.5 text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.15] text-[#0a0a0a]">10+</strong>
+                                    <span class="text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">Projects</span>
+                                </div>
+                                <div
+                                    class="rounded-[0.7rem] border border-[#e5e5e5] bg-gradient-to-b from-[#fafafa] to-white px-2 py-2.5 text-center transition-[border-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <strong class="block text-[1.15rem] font-extrabold leading-[1.15] text-[#0a0a0a]">95%</strong>
+                                    <span class="text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-[#525252]">Speedup</span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="group relative overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_16px_40px_rgba(10,10,10,0.07)]"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                />
+                                <div class="relative flex items-center gap-3">
+                                    <span
+                                        class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-[0.6rem] bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca] transition-colors duration-300 group-hover:bg-[#dc2626] group-hover:text-white"
+                                    >
+                                        <PublicIcon name="spark" class="h-4 w-4" />
+                                    </span>
+                                    <div class="min-w-0">
+                                        <h3 class="m-0 text-[0.95rem] font-extrabold tracking-[-0.01em] text-[#0a0a0a]">
+                                            Core Focus
+                                        </h3>
+                                        <p class="mt-[0.1rem] text-[0.7rem] leading-[1.4] text-[#525252]">
+                                            Where I deliver the most impact.
+                                        </p>
+                                    </div>
+                                </div>
+                                <ul class="relative mt-3.5 grid list-none gap-2 p-0">
+                                <li
+                                    class="flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <span
+                                        class="inline-flex h-7 w-7 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="building" class="h-3.5 w-3.5" />
+                                    </span>
+                                    <span class="text-[0.76rem] leading-[1.45] text-[#404040]">
+                                        <strong class="font-bold text-[#0a0a0a]">Fintech &amp; banking</strong> backends and secure transaction systems.
+                                    </span>
+                                </li>
+                                <li
+                                    class="flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <span
+                                        class="inline-flex h-7 w-7 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="layers" class="h-3.5 w-3.5" />
+                                    </span>
+                                    <span class="text-[0.76rem] leading-[1.45] text-[#404040]">
+                                        <strong class="font-bold text-[#0a0a0a]">Multi-tenant SaaS</strong> platforms with clean, scalable architecture.
+                                    </span>
+                                </li>
+                                <li
+                                    class="flex items-start gap-2.5 rounded-[0.7rem] border border-[#ededed] bg-[#fafafa] p-2.5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[rgba(220,38,38,0.28)] hover:bg-white hover:shadow-[0_8px_18px_rgba(10,10,10,0.05)]"
+                                >
+                                    <span
+                                        class="inline-flex h-7 w-7 flex-none items-center justify-center rounded-[0.5rem] bg-[#fef2f2] text-[#dc2626]"
+                                    >
+                                        <PublicIcon name="cloud" class="h-3.5 w-3.5" />
+                                    </span>
+                                    <span class="text-[0.76rem] leading-[1.45] text-[#404040]">
+                                        <strong class="font-bold text-[#0a0a0a]">AWS &amp; deployments</strong> across EC2, S3, RDS and managed hosts.
+                                    </span>
+                                </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Timeline -->
+                    <div class="relative lg:col-span-2">
+                        <span
+                            aria-hidden="true"
+                            class="absolute bottom-6 left-[13px] top-5 w-[3px] rounded-full bg-gradient-to-b from-[rgba(220,38,38,0.45)] via-[rgba(239,68,68,0.4)] to-[rgba(220,38,38,0.08)]"
+                        />
+                        <span aria-hidden="true" class="ps-timeline-pulse absolute bottom-6 left-[13px] top-5 w-[3px] rounded-full" />
+                        <div class="grid gap-4 sm:gap-5">
                     <article
-                        class="relative rounded-[0.75rem] border border-[#e2eaec] border-l-[3px] border-l-[#0f766e] bg-white px-4 py-4 pb-[1.1rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(11,31,58,0.1)] sm:px-[1.3rem] sm:pb-[1.2rem] sm:pt-[1.15rem]"
+                        class="group relative pl-10 sm:pl-12"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute -left-[1.58rem] top-[1.3rem] h-[0.62rem] w-[0.62rem] rounded-full bg-[#0f766e] shadow-[0_0_0_4px_#dff0ed] sm:-left-[1.82rem]"
-                        />
-                        <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-                            <div>
-                                <h3 class="m-0 text-[0.98rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                                    Full-Stack Laravel Developer
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.8rem] font-bold text-[#0f766e]">
-                                    SmartAi Soft, Lahore
-                                </p>
-                            </div>
+                            class="absolute left-0 top-5 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#dc2626] to-[#991b1b] text-[0.6rem] font-bold text-white shadow-[0_0_0_4px_#fee2e2]"
+                        >
+                            01
+                        </span>
+                        <div
+                            class="relative overflow-hidden rounded-[1rem] border border-[#e5e5e5] bg-white p-[clamp(1.1rem,2vw,1.4rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_22px_48px_rgba(10,10,10,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        >
                             <span
-                                class="inline-flex items-center gap-[0.35rem] whitespace-nowrap rounded-full border border-[#e2eaec] bg-[#f6fafa] px-[0.7rem] py-[0.3rem] text-[0.68rem] font-semibold text-[#3d4856] max-[639px]:order-first"
-                            >
-                                <PublicIcon name="calendar" class="h-[0.8rem] w-[0.8rem]" />
-                                Nov 2024 – Present
-                            </span>
-                        </div>
-
-                        <ul class="mt-[0.85rem] grid list-none gap-[0.4rem] p-0">
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Architect and develop the core Agency Banking App (Laravel 12, React
-                                Native backend) providing digital banking features comparable to
-                                JazzCash/Easypaisa with commission management, settlements, and
-                                ledger history.
+                                aria-hidden="true"
+                                class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#dc2626] via-[#ef4444] to-transparent opacity-80"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                            />
+                            <header class="relative">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0a0a0a]">
+                                        Full-Stack Laravel Developer
+                                    </h3>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full border border-[rgba(220,38,38,0.28)] bg-[#fef2f2] px-2 py-[0.12rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                >
+                                    <span class="relative flex h-1.5 w-1.5">
+                                        <span
+                                            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#dc2626] opacity-70 motion-reduce:animate-none"
+                                        />
+                                        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    </span>
+                                    Current
+                                </span>
+                                </div>
+                                <div class="mt-[0.35rem] flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                    <p class="m-0 inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-[#dc2626]">
+                                        <PublicIcon name="building" class="h-3.5 w-3.5" />
+                                        SmartAi Soft, Lahore
+                                    </p>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.66rem] font-semibold text-[#404040]"
+                                    >
+                                        <PublicIcon name="calendar" class="h-3 w-3 text-[#dc2626]" />
+                                        Nov 2024 &ndash; Present
+                                    </span>
+                                </div>
+                            </header>
+                            <ul class="relative mt-3.5 grid list-none gap-2 p-0">
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Architect and develop the core Agency Banking App (Laravel 12, React Native backend) providing digital banking features comparable to JazzCash/Easypaisa with commission management, settlements, and ledger history.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Engineered Instivio, a scalable multi-tenant SaaS institute management
-                                system with 20+ modules (attendance, HR, fees, exams) and strict
-                                role-based access control across multiple branches.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Engineered Instivio, a scalable multi-tenant SaaS institute management system with 20+ modules (attendance, HR, fees, exams) and strict role-based access control across multiple branches.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Implement secure RESTful APIs, JWT/OAuth authentication protocols,
-                                and rigorous financial security safeguards.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Implement secure RESTful APIs, JWT/OAuth authentication protocols, and rigorous financial security safeguards.</span>
                             </li>
-                        </ul>
-
-                        <div class="mt-[0.95rem] flex flex-wrap gap-[0.4rem]">
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Built Agency Banking Core Engine</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Architected Multi-Tenant SaaS Instivio (20+ Modules)</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Laravel 12 &amp; React Native Integration</span>
+                            </ul>
+                            <div class="relative mt-4 flex flex-wrap gap-1.5 border-t border-[#ededed] pt-3.5">
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Built Agency Banking Core Engine</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Architected Multi-Tenant SaaS Instivio (20+ Modules)</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Laravel 12 &amp; React Native Integration</span>
+                            </div>
                         </div>
                     </article>
 
                     <article
-                        class="relative rounded-[0.75rem] border border-[#e2eaec] border-l-[3px] border-l-[#0f766e] bg-white px-4 py-4 pb-[1.1rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(11,31,58,0.1)] sm:px-[1.3rem] sm:pb-[1.2rem] sm:pt-[1.15rem]"
+                        class="group relative pl-10 sm:pl-12"
                         data-aos="fade-up"
                         data-aos-delay="80"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute -left-[1.58rem] top-[1.3rem] h-[0.62rem] w-[0.62rem] rounded-full bg-[#0f766e] shadow-[0_0_0_4px_#dff0ed] sm:-left-[1.82rem]"
-                        />
-                        <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-                            <div>
-                                <h3 class="m-0 text-[0.98rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                                    Laravel Developer
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.8rem] font-bold text-[#0f766e]">
-                                    SmartFun Studios
-                                </p>
-                            </div>
+                            class="absolute left-0 top-5 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[0.6rem] font-bold text-white shadow-[0_0_0_4px_#e5e5e5]"
+                        >
+                            02
+                        </span>
+                        <div
+                            class="relative overflow-hidden rounded-[1rem] border border-[#e5e5e5] bg-white p-[clamp(1.1rem,2vw,1.4rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_22px_48px_rgba(10,10,10,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        >
                             <span
-                                class="inline-flex items-center gap-[0.35rem] whitespace-nowrap rounded-full border border-[#e2eaec] bg-[#f6fafa] px-[0.7rem] py-[0.3rem] text-[0.68rem] font-semibold text-[#3d4856] max-[639px]:order-first"
-                            >
-                                <PublicIcon name="calendar" class="h-[0.8rem] w-[0.8rem]" />
-                                Mar 2023 – Nov 2024
-                            </span>
-                        </div>
-
-                        <ul class="mt-[0.85rem] grid list-none gap-[0.4rem] p-0">
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Worked on live Laravel and PHP client projects: backend
-                                development, database architecture, and client communication.
+                                aria-hidden="true"
+                                class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#0a0a0a] via-[#dc2626] to-transparent opacity-80"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                            />
+                            <header class="relative">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0a0a0a]">
+                                        Laravel Developer
+                                    </h3>
+                                </div>
+                                <div class="mt-[0.35rem] flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                    <p class="m-0 inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-[#dc2626]">
+                                        <PublicIcon name="building" class="h-3.5 w-3.5" />
+                                        SmartFun Studios
+                                    </p>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.66rem] font-semibold text-[#404040]"
+                                    >
+                                        <PublicIcon name="calendar" class="h-3 w-3 text-[#dc2626]" />
+                                        Mar 2023 &ndash; Nov 2024
+                                    </span>
+                                </div>
+                            </header>
+                            <ul class="relative mt-3.5 grid list-none gap-2 p-0">
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Worked on live Laravel and PHP client projects: backend development, database architecture, and client communication.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Delivered custom web applications under rigorous delivery schedules
-                                while maintaining clean code standards.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Delivered custom web applications under rigorous delivery schedules while maintaining clean code standards.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Collaborated with frontend developers and project managers using Git
-                                and GitHub workflows.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Collaborated with frontend developers and project managers using Git and GitHub workflows.</span>
                             </li>
-                        </ul>
-
-                        <div class="mt-[0.95rem] flex flex-wrap gap-[0.4rem]">
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Delivered Multiple Live Client Applications</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Zero Delivery Delays Across Projects</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Solid Foundation in Client-Facing Laravel Architecture</span>
+                            </ul>
+                            <div class="relative mt-4 flex flex-wrap gap-1.5 border-t border-[#ededed] pt-3.5">
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Delivered Multiple Live Client Applications</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Zero Delivery Delays Across Projects</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Solid Foundation in Client-Facing Laravel Architecture</span>
+                            </div>
                         </div>
                     </article>
 
                     <article
-                        class="relative rounded-[0.75rem] border border-[#e2eaec] border-l-[3px] border-l-[#0f766e] bg-white px-4 py-4 pb-[1.1rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(11,31,58,0.1)] sm:px-[1.3rem] sm:pb-[1.2rem] sm:pt-[1.15rem]"
+                        class="group relative pl-10 sm:pl-12"
                         data-aos="fade-up"
                         data-aos-delay="160"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute -left-[1.58rem] top-[1.3rem] h-[0.62rem] w-[0.62rem] rounded-full bg-[#0f766e] shadow-[0_0_0_4px_#dff0ed] sm:-left-[1.82rem]"
-                        />
-                        <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-                            <div>
-                                <h3 class="m-0 text-[0.98rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
-                                    Full-Stack Laravel Developer (Client Deployments)
-                                </h3>
-                                <p class="mt-[0.2rem] text-[0.8rem] font-bold text-[#0f766e]">
-                                    Various Clients (SmartFun Studios / SmartAi Soft)
-                                </p>
-                            </div>
+                            class="absolute left-0 top-5 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#dc2626] to-[#991b1b] text-[0.6rem] font-bold text-white shadow-[0_0_0_4px_#fee2e2]"
+                        >
+                            03
+                        </span>
+                        <div
+                            class="relative overflow-hidden rounded-[1rem] border border-[#e5e5e5] bg-white p-[clamp(1.1rem,2vw,1.4rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_22px_48px_rgba(10,10,10,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        >
                             <span
-                                class="inline-flex items-center gap-[0.35rem] whitespace-nowrap rounded-full border border-[#e2eaec] bg-[#f6fafa] px-[0.7rem] py-[0.3rem] text-[0.68rem] font-semibold text-[#3d4856] max-[639px]:order-first"
-                            >
-                                <PublicIcon name="calendar" class="h-[0.8rem] w-[0.8rem]" />
-                                Mar 2023 – Present
-                            </span>
-                        </div>
-
-                        <ul class="mt-[0.85rem] grid list-none gap-[0.4rem] p-0">
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Delivered 10+ live client platforms including Thinkrill, SmartAI Soft,
-                                Faisal Al Fadl, ANZWAY Institutes, Queen College of Nursing, Bees
-                                Daycare, and Salamah Integrated Services.
+                                aria-hidden="true"
+                                class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#dc2626] via-[#ef4444] to-transparent opacity-80"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                            />
+                            <header class="relative">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="m-0 text-[1rem] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#0a0a0a]">
+                                        Full-Stack Laravel Developer (Client Deployments)
+                                    </h3>
+                                <span
+                                    class="inline-flex items-center gap-1 rounded-full border border-[rgba(220,38,38,0.28)] bg-[#fef2f2] px-2 py-[0.12rem] text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]"
+                                >
+                                    <span class="relative flex h-1.5 w-1.5">
+                                        <span
+                                            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#dc2626] opacity-70 motion-reduce:animate-none"
+                                        />
+                                        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                                    </span>
+                                    Ongoing
+                                </span>
+                                </div>
+                                <div class="mt-[0.35rem] flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                    <p class="m-0 inline-flex items-center gap-1.5 text-[0.8rem] font-bold text-[#dc2626]">
+                                        <PublicIcon name="building" class="h-3.5 w-3.5" />
+                                        Various Clients (SmartFun Studios / SmartAi Soft)
+                                    </p>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.66rem] font-semibold text-[#404040]"
+                                    >
+                                        <PublicIcon name="calendar" class="h-3 w-3 text-[#dc2626]" />
+                                        Mar 2023 &ndash; Present
+                                    </span>
+                                </div>
+                            </header>
+                            <ul class="relative mt-3.5 grid list-none gap-2 p-0">
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Delivered 10+ live client platforms including Thinkrill, SmartAI Soft, Faisal Al Fadl, ANZWAY Institutes, Queen College of Nursing, Bees Daycare, and Salamah Integrated Services.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Integrated payment gateways and designed reliable REST API endpoints
-                                for web and mobile clients.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Integrated payment gateways and designed reliable REST API endpoints for web and mobile clients.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Optimized slow queries and application bottlenecks, improving
-                                application performance by up to 95%.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Optimized slow queries and application bottlenecks, improving application performance by up to 95%.</span>
                             </li>
-                            <li
-                                class="relative pl-[0.9rem] text-[0.78rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Handled complete cloud deployments across AWS (EC2, S3, RDS),
-                                Hostinger, GoDaddy, Render, and GitHub Pages.
+                            <li class="flex items-start gap-2.5">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-4 w-4 flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626]"
+                                >
+                                    <PublicIcon name="check" class="h-2.5 w-2.5" />
+                                </span>
+                                <span class="text-[0.79rem] leading-[1.58] text-[#404040]">Handled complete cloud deployments across AWS (EC2, S3, RDS), Hostinger, GoDaddy, Render, and GitHub Pages.</span>
                             </li>
-                        </ul>
-
-                        <div class="mt-[0.95rem] flex flex-wrap gap-[0.4rem]">
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Delivered 10+ Live Commercial Platforms</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Up to 95% Performance Boost via Query Optimization</span>
-                            <span class="rounded-full bg-[#e3f3f0] px-[0.6rem] py-1 text-[0.64rem] font-bold text-[#0b5b55]">Production AWS (EC2, S3, RDS) Deployments</span>
+                            </ul>
+                            <div class="relative mt-4 flex flex-wrap gap-1.5 border-t border-[#ededed] pt-3.5">
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Delivered 10+ Live Commercial Platforms</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Up to 95% Performance Boost via Query Optimization</span>
+                                <span class="inline-flex items-center rounded-full border border-[#fecaca] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]">Production AWS (EC2, S3, RDS) Deployments</span>
+                            </div>
                         </div>
                     </article>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2105,161 +2949,285 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="education"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#404040] [background-color:#fafafa] [background-image:linear-gradient(rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,10,0.04)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
-                    <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
-                    >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        05 — Education &amp; competencies
-                    </p>
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -left-20 top-1/4 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/10 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -right-16 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#0a0a0a]/[0.06] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/45 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute left-[8%] top-[18%] -z-10 h-2 w-2 rounded-full bg-[#dc2626]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute right-[10%] top-[62%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
+            />
+
+            <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
+                <header class="mx-auto mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem] text-center" data-aos="fade-up">
                     <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
+                        class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
                     >
                         Academic foundation &amp;
-                        <span class="text-[#0f766e]">verified skills</span>
+                        <span class="text-[#dc2626]">verified skills</span>
                     </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
+                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
                         Computer Science degree from Government College University, Faisalabad
                         paired with proven production expertise.
                     </p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-[#fecaca] bg-white/90 px-3.5 py-1.5 text-[0.7rem] font-bold text-[#b91c1c] shadow-[0_1px_2px_rgba(10,10,10,0.04)] backdrop-blur"
+                        >
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#dc2626]" aria-hidden="true" />
+                            BSCS Graduate &middot; GCUF
+                        </span>
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/80 px-3.5 py-1.5 text-[0.7rem] font-semibold text-[#525252]"
+                        >
+                            Degree + production-verified strengths
+                        </span>
+                    </div>
                 </header>
 
-                <div class="grid max-w-[40rem] grid-cols-1 items-stretch gap-5 lg:max-w-none lg:grid-cols-3">
+                <div class="grid items-stretch gap-5 lg:grid-cols-12">
+                    <!-- Featured degree -->
                     <article
-                        class="group relative overflow-hidden rounded-[0.9rem] border border-[#e2eaec] border-t-[3px] border-t-[#0f766e] bg-white p-[1.4rem] pb-[1.5rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex flex-col overflow-hidden rounded-[1.2rem] border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_18px_44px_rgba(10,10,10,0.08)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_28px_58px_rgba(10,10,10,0.13)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:col-span-7"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
-                        <div class="flex items-center justify-between gap-3">
+                        <div
+                            class="relative h-[8.75rem] flex-none overflow-hidden px-[clamp(1.25rem,2.4vw,1.75rem)] pt-[clamp(1.2rem,2.2vw,1.6rem)] [background-image:linear-gradient(120deg,#1a1a1a_0%,#050505_100%)]"
+                        >
                             <span
-                                class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
-                            >
-                                <PublicIcon name="cap" class="h-[1.3rem] w-[1.3rem]" />
-                            </span>
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:28px_28px]"
+                            />
                             <span
-                                class="rounded-full border border-[rgba(15,118,110,0.25)] bg-[#eef8f6] px-[0.75rem] py-[0.3rem] text-center text-[0.68rem] font-semibold text-[#0b5b55]"
-                            >
-                                Computer Science Degree
-                            </span>
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -bottom-16 -right-6 h-40 w-40 rounded-full bg-[#dc2626]/20 blur-2xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="ps-orbit pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border border-dashed border-white/20"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="ps-float pointer-events-none absolute right-[18%] top-7 h-2 w-2 rounded-full bg-[#ef4444] shadow-[0_0_0_5px_rgba(239,68,68,0.2)]"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="ps-float-slow pointer-events-none absolute bottom-6 right-[34%] h-1.5 w-1.5 rounded-full bg-white/60"
+                            />
+                            <div class="relative flex items-start justify-between gap-4">
+                                <span
+                                    class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.85rem] bg-[#dc2626]/20 text-[#ef4444] ring-1 ring-inset ring-[#dc2626]/35 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+                                >
+                                    <PublicIcon name="cap" class="h-[1.35rem] w-[1.35rem]" />
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-white backdrop-blur-sm"
+                                >
+                                    <span class="h-1.5 w-1.5 rounded-full bg-[#ef4444]" aria-hidden="true" />
+                                    Computer Science Degree
+                                </span>
+                            </div>
+                            <p class="relative mt-4 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white/60">
+                                Formal qualification
+                            </p>
                         </div>
-                        <h3 class="mt-[1.1rem] text-[1.12rem] font-extrabold leading-[1.3] tracking-[-0.015em] text-[#0b1f3a]">
-                            Bachelor of Science in Computer Science (BSCS)
-                        </h3>
-                        <p class="mt-[0.4rem] text-[0.8rem] font-semibold text-[#0f766e]">
-                            Government College University, Faisalabad (GCUF)
-                        </p>
-                        <ul class="mt-[1.05rem] grid list-none gap-[0.55rem] p-0">
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Comprehensive academic foundation in Computer Science, Systems
-                                Architecture, and Software Engineering.
+
+                        <div class="flex flex-1 flex-col p-[clamp(1.25rem,2.4vw,1.75rem)]">
+                            <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                                <h3
+                                    class="m-0 max-w-[26rem] text-[clamp(1.05rem,1.6vw,1.25rem)] font-extrabold leading-[1.28] tracking-[-0.015em] text-[#0a0a0a]"
+                                >
+                                    Bachelor of Science in Computer Science (BSCS)
+                                </h3>
+                                <span
+                                    class="inline-flex flex-none items-center gap-1.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[#fef2f2] px-2.5 py-1 text-[0.62rem] font-bold text-[#b91c1c]"
+                                >
+                                    <PublicIcon name="award" class="h-3 w-3" />
+                                    BS Computer Science Graduate
+                                </span>
+                            </div>
+                            <p class="mt-2 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[#dc2626]">
+                                <PublicIcon name="building" class="h-3.5 w-3.5 flex-none" />
+                                Government College University, Faisalabad (GCUF)
+                            </p>
+
+                            <div class="mt-4 h-px w-full bg-gradient-to-r from-[#e5e5e5] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+
+                            <ul class="mt-4 grid list-none gap-[0.7rem] p-0">
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Comprehensive academic foundation in Computer Science, Systems Architecture, and Software Engineering.</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Core studies in Data Structures, Algorithms, Relational Database
-                                Management Systems, and Web Technologies.
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Core studies in Data Structures, Algorithms, Relational Database Management Systems, and Web Technologies.</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Rigorous application of computer science principles to production
-                                full-stack web applications and financial backends.
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Rigorous application of computer science principles to production full-stack web applications and financial backends.</span>
                             </li>
-                        </ul>
+                            </ul>
+
+                            <div class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.62rem] font-semibold text-[#404040]">Systems Architecture</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.62rem] font-semibold text-[#404040]">Data Structures</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.62rem] font-semibold text-[#404040]">DBMS</span>
+                                <span class="inline-flex items-center rounded-full border border-[#e5e5e5] bg-[#fafafa] px-2.5 py-1 text-[0.62rem] font-semibold text-[#404040]">Web Technologies</span>
+                            </div>
+                        </div>
                     </article>
 
+                    <!-- Competency cards -->
+                    <div class="grid gap-5 lg:col-span-5 lg:grid-rows-2">
                     <article
-                        class="group relative overflow-hidden rounded-[0.9rem] border border-[#e2eaec] border-t-[3px] border-t-[#0f766e] bg-white p-[1.4rem] pb-[1.5rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.45rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_24px_48px_rgba(10,10,10,0.11)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="80"
                     >
-                        <div class="flex items-center justify-between gap-3">
+                        <span
+                            aria-hidden="true"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#dc2626]/[0.07] blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                        <div class="relative flex items-center gap-3">
                             <span
-                                class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.65rem] bg-gradient-to-br from-[#fef2f2] to-white text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:from-[#dc2626] group-hover:to-[#b91c1c] group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="award" class="h-[1.3rem] w-[1.3rem]" />
+                                <PublicIcon name="award" class="h-[1.05rem] w-[1.05rem]" />
                             </span>
-                            <span
-                                class="rounded-full border border-[rgba(15,118,110,0.25)] bg-[#eef8f6] px-[0.75rem] py-[0.3rem] text-center text-[0.68rem] font-semibold text-[#0b5b55]"
-                            >
-                                Verified in Live Apps
-                            </span>
+                            <div class="min-w-0">
+                                <h3 class="m-0 text-[0.98rem] font-extrabold leading-[1.25] tracking-[-0.01em] text-[#0a0a0a]">
+                                    Core Production Competencies
+                                </h3>
+                                <p class="mt-[0.15rem] text-[0.72rem] font-semibold text-[#dc2626]">
+                                    Fintech, Multi-Tenant SaaS &amp; Cloud
+                                </p>
+                            </div>
                         </div>
-                        <h3 class="mt-[1.1rem] text-[1.12rem] font-extrabold leading-[1.3] tracking-[-0.015em] text-[#0b1f3a]">
-                            Core Production Competencies
-                        </h3>
-                        <p class="mt-[0.4rem] text-[0.8rem] font-semibold text-[#0f766e]">
-                            Fintech, Multi-Tenant SaaS &amp; Cloud
-                        </p>
-                        <ul class="mt-[1.05rem] grid list-none gap-[0.55rem] p-0">
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Digital Banking Architecture (Laravel 12, React Native APIs,
-                                Settlements &amp; Ledgers)
+                        <span
+                            class="relative mt-3 inline-flex w-fit items-center rounded-full border border-[rgba(220,38,38,0.25)] bg-[#fef2f2] px-2.5 py-[0.2rem] text-[0.6rem] font-bold text-[#b91c1c]"
+                        >
+                            Verified in Live Apps
+                        </span>
+                        <ul class="relative mt-3 grid list-none gap-[0.55rem] p-0">
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Digital Banking Architecture (Laravel 12, React Native APIs, Settlements &amp; Ledgers)</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Multi-Tenant SaaS Design (Instivio with 20+ modules across multiple
-                                branches)
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Multi-Tenant SaaS Design (Instivio with 20+ modules across multiple branches)</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Up to 95% application speedup via query and code optimization
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Up to 95% application speedup via query and code optimization</span>
                             </li>
                         </ul>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.9rem] border border-[#e2eaec] border-t-[3px] border-t-[#0f766e] bg-white p-[1.4rem] pb-[1.5rem] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.1rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.45rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_24px_48px_rgba(10,10,10,0.11)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="160"
                     >
-                        <div class="flex items-center justify-between gap-3">
+                        <span
+                            aria-hidden="true"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#dc2626]/[0.07] blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                        <div class="relative flex items-center gap-3">
                             <span
-                                class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                                class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.65rem] bg-gradient-to-br from-[#fef2f2] to-white text-[#dc2626] ring-1 ring-[#fecaca] transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:from-[#dc2626] group-hover:to-[#b91c1c] group-hover:bg-[#dc2626] group-hover:text-white motion-reduce:transform-none"
                             >
-                                <PublicIcon name="book" class="h-[1.3rem] w-[1.3rem]" />
+                                <PublicIcon name="book" class="h-[1.05rem] w-[1.05rem]" />
                             </span>
-                            <span
-                                class="rounded-full border border-[rgba(15,118,110,0.25)] bg-[#eef8f6] px-[0.75rem] py-[0.3rem] text-center text-[0.68rem] font-semibold text-[#0b5b55]"
-                            >
-                                Formal Certs: None
-                            </span>
+                            <div class="min-w-0">
+                                <h3 class="m-0 text-[0.98rem] font-extrabold leading-[1.25] tracking-[-0.01em] text-[#0a0a0a]">
+                                    Team Workflow &amp; Certifications
+                                </h3>
+                                <p class="mt-[0.15rem] text-[0.72rem] font-semibold text-[#dc2626]">
+                                    Git &amp; GitHub Collaboration
+                                </p>
+                            </div>
                         </div>
-                        <h3 class="mt-[1.1rem] text-[1.12rem] font-extrabold leading-[1.3] tracking-[-0.015em] text-[#0b1f3a]">
-                            Team Workflow &amp; Certifications
-                        </h3>
-                        <p class="mt-[0.4rem] text-[0.8rem] font-semibold text-[#0f766e]">
-                            Git &amp; GitHub Collaboration
-                        </p>
-                        <ul class="mt-[1.05rem] grid list-none gap-[0.55rem] p-0">
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Professional certifications: None (per official CV profile)
+                        <span
+                            class="relative mt-3 inline-flex w-fit items-center rounded-full border border-[rgba(220,38,38,0.25)] bg-[#fef2f2] px-2.5 py-[0.2rem] text-[0.6rem] font-bold text-[#b91c1c]"
+                        >
+                            Formal Certs: None
+                        </span>
+                        <ul class="relative mt-3 grid list-none gap-[0.55rem] p-0">
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Professional certifications: None (per official CV profile)</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Daily Git &amp; GitHub collaboration with frontend developers,
-                                designers &amp; project managers
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Daily Git &amp; GitHub collaboration with frontend developers, designers &amp; project managers</span>
                             </li>
-                            <li
-                                class="relative pl-4 text-[0.8rem] leading-[1.55] text-[#3d4856] before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-[#9db7b4] before:content-['']"
-                            >
-                                Production deployments across AWS (EC2, S3, RDS), Hostinger, GoDaddy
-                                &amp; Render
+                            <li class="flex items-start gap-2.5 ">
+                                <span
+                                    class="mt-[0.15rem] inline-flex h-[1.15rem] w-[1.15rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                >
+                                    <PublicIcon name="check" class="h-[0.6rem] w-[0.6rem]" />
+                                </span>
+                                <span class="text-[0.8rem] leading-[1.6] text-[#404040]">Production deployments across AWS (EC2, S3, RDS), Hostinger, GoDaddy &amp; Render</span>
                             </li>
                         </ul>
                     </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2269,444 +3237,520 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="services"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#404040] [background-color:#fafafa] [background-image:linear-gradient(rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,10,0.04)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -left-20 top-24 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/10 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -right-20 bottom-20 -z-10 h-80 w-80 rounded-full bg-[#0a0a0a]/[0.06] blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/45 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute left-[12%] top-[56%] -z-10 h-2 w-2 rounded-full bg-[#dc2626]/30"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute right-[8%] top-[22%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
+            />
+
+            <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
+                <header
+                    class="mb-[clamp(1.75rem,3.5vw,2.75rem)] flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+                    data-aos="fade-up"
+                >
+                    <div class="max-w-[46rem]">
                     <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
+                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#dc2626]"
                     >
                         <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        06 — Services
+                        Services
                     </p>
-                    <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
-                    >
-                        How I can
-                        <span class="text-[#0f766e]">help your team</span>
-                    </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
-                        Focused engineering services from secure financial backends and
-                        multi-tenant SaaS to query optimization and AWS deployments.
-                    </p>
+                        <h2
+                            class="m-0 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] max-[639px]:tracking-[-0.02em]"
+                        >
+                            How I can
+                            <span class="text-[#dc2626]">help your team</span>
+                        </h2>
+                        <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]">
+                            Focused engineering services from secure financial backends and
+                            multi-tenant SaaS to query optimization and AWS deployments.
+                        </p>
+                    </div>
+
+                    <div class="hidden flex-none items-center gap-4 sm:flex" data-aos="fade-left" data-aos-delay="80" aria-hidden="true">
+                        <div class="relative h-[5.25rem] w-[5.25rem]">
+                            <span class="ps-orbit absolute inset-0 rounded-full border border-dashed border-[#dc2626]/30" />
+                            <span class="absolute inset-[0.85rem] rounded-full border border-[#dc2626]/20" />
+                            <span class="absolute inset-0 flex items-center justify-center text-[#dc2626]">
+                                <PublicIcon name="cog" class="h-[1.4rem] w-[1.4rem]" />
+                            </span>
+                            <span class="ps-float absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-[#dc2626] shadow-[0_0_0_4px_rgba(220,38,38,0.16)]" />
+                            <span class="ps-float-slow absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full bg-[#0a0a0a] shadow-[0_0_0_3px_rgba(10,10,10,0.14)]" />
+                        </div>
+                        <div class="grid gap-1.5">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-3 py-1 text-[0.66rem] font-bold text-[#404040] shadow-[0_1px_2px_rgba(10,10,10,0.04)] backdrop-blur">Laravel 12</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-3 py-1 text-[0.66rem] font-bold text-[#404040] shadow-[0_1px_2px_rgba(10,10,10,0.04)] backdrop-blur">REST APIs</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-3 py-1 text-[0.66rem] font-bold text-[#404040] shadow-[0_1px_2px_rgba(10,10,10,0.04)] backdrop-blur">AWS Cloud</span>
+                        </div>
+                    </div>
                 </header>
 
                 <div class="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="bolt" class="h-[1.3rem] w-[1.3rem]" />
+                            01
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="bolt" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Digital Banking &amp; Fintech Backend Development
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            Architecting secure digital banking and wallet systems featuring
-                            real-time transactions, commission management, balance settlements,
-                            and comprehensive ledger histories.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            Architecting secure digital banking and wallet systems featuring real-time transactions, commission management, balance settlements, and comprehensive ledger histories.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Transaction Processing</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Commission &amp; Settlement Engines</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Role-Based Access Control</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Strict Security &amp; Accuracy</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Transaction Processing</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Commission &amp; Settlement Engines</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Role-Based Access Control</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Strict Security &amp; Accuracy</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="70"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="layers" class="h-[1.3rem] w-[1.3rem]" />
+                            02
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="layers" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Multi-Tenant SaaS System Architecture
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            Engineering scalable multi-tenant SaaS platforms with modular
-                            architecture (like Instivio with 20+ modules) designed to serve
-                            multiple institutions or branches.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            Engineering scalable multi-tenant SaaS platforms with modular architecture (like Instivio with 20+ modules) designed to serve multiple institutions or branches.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Multi-Tenant Database Separation</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>20+ Modular Business Modules</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Role &amp; Permission Controls</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>High Branch Scalability</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Multi-Tenant Database Separation</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">20+ Modular Business Modules</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Role &amp; Permission Controls</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">High Branch Scalability</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="140"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="server" class="h-[1.3rem] w-[1.3rem]" />
+                            03
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="server" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Secure REST API Development (JWT &amp; OAuth)
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            Designing clean, versioned, token-secured RESTful APIs powering
-                            mobile applications (React Native) and modern web clients.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            Designing clean, versioned, token-secured RESTful APIs powering mobile applications (React Native) and modern web clients.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>JWT &amp; OAuth Security</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Mobile App Integration</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Rate Limiting &amp; Validation</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Webhook Integrations</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">JWT &amp; OAuth Security</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Mobile App Integration</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Rate Limiting &amp; Validation</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Webhook Integrations</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="database" class="h-[1.3rem] w-[1.3rem]" />
+                            04
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="database" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Query &amp; Code Optimization (Up to 95% Boost)
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            Diagnosing database query bottlenecks, indexing relational schemas,
-                            optimizing Eloquent queries, and achieving dramatic load-time
-                            reductions of up to 95%.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            Diagnosing database query bottlenecks, indexing relational schemas, optimizing Eloquent queries, and achieving dramatic load-time reductions of up to 95%.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Query Profiling &amp; Indexing</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Up to 95% Performance Gain</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Memory &amp; CPU Optimization</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Cache Implementation</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Query Profiling &amp; Indexing</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Up to 95% Performance Gain</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Memory &amp; CPU Optimization</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Cache Implementation</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="70"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="award" class="h-[1.3rem] w-[1.3rem]" />
+                            05
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="award" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Payment Gateway Integration
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            Integrating secure payment gateways, recurring subscriptions, and
-                            wallet payouts with automated receipt generation and error recovery.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            Integrating secure payment gateways, recurring subscriptions, and wallet payouts with automated receipt generation and error recovery.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Card &amp; Wallet Processing</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Instant Webhook Handlers</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Idempotent Transactions</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Settlement Reporting</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Card &amp; Wallet Processing</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Instant Webhook Handlers</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Idempotent Transactions</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Settlement Reporting</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
 
                     <article
-                        class="group relative overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-[1.05rem] border border-[#e5e5e5] bg-white p-[clamp(1.15rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(220,38,38,0.32)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="140"
                     >
                         <span
                             aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
+                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         />
                         <span
-                            class="inline-flex h-[2.9rem] w-[2.9rem] flex-none items-center justify-center rounded-[0.75rem] bg-[#e3f3f0] text-[#0f766e] transition-[background-color,color,transform] duration-[250ms] group-hover:bg-[#0f766e] group-hover:text-white"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#dc2626]/[0.06] blur-2xl"
+                        />
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute right-4 top-2 select-none text-[2.4rem] font-black leading-none tracking-[-0.06em] text-[#0a0a0a]/[0.05] transition-colors duration-300 group-hover:text-[#dc2626]/[0.1]"
                         >
-                            <PublicIcon name="globe" class="h-[1.3rem] w-[1.3rem]" />
+                            06
                         </span>
-                        <h3 class="mt-4 text-[1rem] font-extrabold tracking-[-0.01em] text-[#0b1f3a]">
+
+                        <span
+                            class="relative inline-flex h-12 w-12 flex-none items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-[#1f1f1f] to-[#0a0a0a] text-[#ef4444] shadow-[0_10px_22px_rgba(10,10,10,0.22)] ring-1 ring-inset ring-white/10 transition-[transform,box-shadow] duration-300 group-hover:-rotate-3 group-hover:scale-105 group-hover:shadow-[0_14px_26px_rgba(220,38,38,0.26)] motion-reduce:transform-none"
+                        >
+                            <PublicIcon name="globe" class="h-[1.35rem] w-[1.35rem]" />
+                        </span>
+
+                        <h3 class="relative mt-4 text-[1rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]">
                             Cloud Deployment &amp; DevOps (AWS, Hostinger, GoDaddy)
                         </h3>
-                        <p class="mt-2 text-[0.82rem] leading-[1.6] text-[#6b7684]">
-                            End-to-end server configuration, SSL installation, and deployment
-                            across AWS (EC2, S3, RDS), Hostinger, GoDaddy, and Render with
-                            automated Git workflows.
+                        <p class="relative mt-2 text-[0.81rem] leading-[1.62] text-[#525252]">
+                            End-to-end server configuration, SSL installation, and deployment across AWS (EC2, S3, RDS), Hostinger, GoDaddy, and Render with automated Git workflows.
                         </p>
-                        <ul class="mt-3 grid list-none gap-2 p-0">
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>AWS EC2, S3, RDS Setup</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Hostinger &amp; GoDaddy Deployment</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Render &amp; GitHub Pages</span>
-                            </li>
-                            <li class="flex items-start gap-[0.6rem] text-[0.86rem] leading-[1.5]">
-                                <PublicIcon name="check" class="mt-[0.15rem] h-[0.95rem] w-[0.95rem] flex-none text-[#0f766e]" />
-                                <span>Git Code Collaboration</span>
-                            </li>
-                        </ul>
+
+                        <div class="relative mt-auto pt-4">
+                            <div class="mb-3 h-px w-full bg-gradient-to-r from-[#ededed] via-[#e5e5e5] to-transparent" aria-hidden="true" />
+                            <ul class="grid list-none gap-2 p-0">
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">AWS EC2, S3, RDS Setup</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Hostinger &amp; GoDaddy Deployment</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Render &amp; GitHub Pages</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span
+                                        class="mt-[0.1rem] inline-flex h-[1.05rem] w-[1.05rem] flex-none items-center justify-center rounded-full bg-[#fef2f2] text-[#dc2626] ring-1 ring-[#fecaca]"
+                                    >
+                                        <PublicIcon name="check" class="h-[0.55rem] w-[0.55rem]" />
+                                    </span>
+                                    <span class="text-[0.79rem] leading-[1.5] text-[#404040]">Git Code Collaboration</span>
+                                </li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
-            </div>
-        </section>
 
-        <!-- ================================================================
-             08. TESTIMONIALS
-             ================================================================ -->
-        <section
-            id="testimonials"
-            class="relative py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#3d4856] [background-color:#f4f9f9] [background-image:linear-gradient(rgba(15,118,110,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,118,110,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
-        >
-            <div class="mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
-                <header class="mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem]" data-aos="fade-up">
-                    <p
-                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#0f766e]"
-                    >
-                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                        07 — Endorsements
+                <div
+                    class="mt-7 flex flex-col items-start justify-between gap-3 rounded-[1rem] border border-[#fecaca] bg-gradient-to-r from-[#fef2f2] via-white to-white px-5 py-4 shadow-[0_1px_2px_rgba(10,10,10,0.04)] sm:flex-row sm:items-center"
+                    data-aos="fade-up"
+                >
+                    <p class="m-0 text-[0.86rem] leading-[1.55] text-[#404040]">
+                        <strong class="font-bold text-[#0a0a0a]">Have a different challenge?</strong>
+                        Tell me what you are building and I will scope the right approach.
                     </p>
-                    <h2
-                        class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1f3a] max-[639px]:tracking-[-0.02em]"
+                    <a
+                        href="#contact"
+                        class="inline-flex flex-none items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-4 py-2 text-[0.75rem] font-bold text-white no-underline shadow-[0_10px_22px_rgba(220,38,38,0.26)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(220,38,38,0.36)] hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
-                        Feedback from
-                        <span class="text-[#0f766e]">teams &amp; clients</span>
-                    </h2>
-                    <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#6b7684]">
-                        Consistent delivery, clean backend architecture, and measurable speed
-                        improvements across production deployments.
-                    </p>
-                </header>
-
-                <div class="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    <article
-                        class="group relative flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
-                        data-aos="fade-up"
-                        data-aos-delay="0"
-                    >
-                        <span
-                            aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
-                        />
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="inline-flex gap-[0.2rem] text-[#0f766e]" aria-label="5 out of 5 stars">
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                            </div>
-                            <span
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full bg-[#e3f3f0] text-[#0f766e]"
-                            >
-                                <PublicIcon name="quote" class="h-4 w-4" />
-                            </span>
-                        </div>
-                        <p class="my-[1rem] mb-[1.2rem] flex-1 text-[0.86rem] italic leading-[1.7] text-[#3d4856]">
-                            "Hubdar has been instrumental in architecting our Agency Banking App
-                            and Instivio multi-tenant SaaS. His focus on database security, role
-                            permissions, and up to 95% performance optimization is commendable."
-                        </p>
-                        <div class="flex items-center gap-[0.7rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                            <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-full text-[0.76rem] font-extrabold text-white [background-image:linear-gradient(145deg,#0b1f3a,#0b5b55)]"
-                            >
-                                TL
-                            </span>
-                            <div>
-                                <strong class="block text-[0.86rem] font-extrabold text-[#0b1f3a]">
-                                    Technical Lead
-                                </strong>
-                                <span class="block text-[0.72rem] text-[#6b7684]">
-                                    Technical Director — SmartAi Soft, Lahore
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article
-                        class="group relative flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
-                        data-aos="fade-up"
-                        data-aos-delay="80"
-                    >
-                        <span
-                            aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
-                        />
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="inline-flex gap-[0.2rem] text-[#0f766e]" aria-label="5 out of 5 stars">
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                            </div>
-                            <span
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full bg-[#e3f3f0] text-[#0f766e]"
-                            >
-                                <PublicIcon name="quote" class="h-4 w-4" />
-                            </span>
-                        </div>
-                        <p class="my-[1rem] mb-[1.2rem] flex-1 text-[0.86rem] italic leading-[1.7] text-[#3d4856]">
-                            "Hubdar consistently met critical delivery deadlines on our client
-                            projects. Strong backend PHP/Laravel skills, clear client
-                            communication, and reliable deployment execution."
-                        </p>
-                        <div class="flex items-center gap-[0.7rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                            <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-full text-[0.76rem] font-extrabold text-white [background-image:linear-gradient(145deg,#0b1f3a,#0b5b55)]"
-                            >
-                                PM
-                            </span>
-                            <div>
-                                <strong class="block text-[0.86rem] font-extrabold text-[#0b1f3a]">
-                                    Project Manager
-                                </strong>
-                                <span class="block text-[0.72rem] text-[#6b7684]">
-                                    Operations Head — SmartFun Studios
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article
-                        class="group relative flex flex-col overflow-hidden rounded-[0.85rem] border border-[#e2eaec] bg-white p-[clamp(1.1rem,2vw,1.5rem)] shadow-[0_1px_2px_rgba(11,31,58,0.04),0_10px_28px_rgba(11,31,58,0.06)] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[3px] hover:border-[rgba(15,118,110,0.3)] hover:shadow-[0_18px_40px_rgba(11,31,58,0.1)]"
-                        data-aos="fade-up"
-                        data-aos-delay="160"
-                    >
-                        <span
-                            aria-hidden="true"
-                            class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0f766e] to-[#2fb5a6] opacity-0 transition-opacity duration-[250ms] group-hover:opacity-100"
-                        />
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="inline-flex gap-[0.2rem] text-[#0f766e]" aria-label="5 out of 5 stars">
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                                <PublicIcon name="star" class="h-[0.9rem] w-[0.9rem] fill-current" />
-                            </div>
-                            <span
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full bg-[#e3f3f0] text-[#0f766e]"
-                            >
-                                <PublicIcon name="quote" class="h-4 w-4" />
-                            </span>
-                        </div>
-                        <p class="my-[1rem] mb-[1.2rem] flex-1 text-[0.86rem] italic leading-[1.7] text-[#3d4856]">
-                            "Hubdar delivered our institutional portal flawlessly. The system has
-                            streamlined our student records, clinical rotations, and fee
-                            collections with zero downtime."
-                        </p>
-                        <div class="flex items-center gap-[0.7rem] border-t border-[#e2eaec] pt-[0.9rem]">
-                            <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-full text-[0.76rem] font-extrabold text-white [background-image:linear-gradient(145deg,#0b1f3a,#0b5b55)]"
-                            >
-                                CD
-                            </span>
-                            <div>
-                                <strong class="block text-[0.86rem] font-extrabold text-[#0b1f3a]">
-                                    Campus Director
-                                </strong>
-                                <span class="block text-[0.72rem] text-[#6b7684]">
-                                    Administrator — Queen College of Nursing (Khairpur)
-                                </span>
-                            </div>
-                        </div>
-                    </article>
+                        Start a conversation
+                        <PublicIcon name="arrow" class="h-3.5 w-3.5" />
+                    </a>
                 </div>
             </div>
         </section>
@@ -2716,117 +3760,186 @@ onUnmounted(() => skillsObserver?.disconnect());
              ================================================================ -->
         <section
             id="contact"
-            class="relative overflow-hidden py-[clamp(3.25rem,6.5vw,5.5rem)] text-[#c7d2e0] [background-color:#071528] [background-image:radial-gradient(34rem_22rem_at_100%_0%,rgba(20,160,145,0.22),transparent_70%),radial-gradient(30rem_20rem_at_0%_100%,rgba(20,160,145,0.28),transparent_70%),linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:auto,auto,48px_48px,48px_48px]"
+            class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#d4d4d4] [background-color:#0a0a0a] [background-image:radial-gradient(34rem_22rem_at_100%_0%,rgba(220,38,38,0.18),transparent_70%),radial-gradient(30rem_20rem_at_0%_100%,rgba(185,28,28,0.22),transparent_70%),linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:auto,auto,48px_48px,48px_48px]"
         >
-            <div class="mx-auto w-full max-w-[1080px] px-[clamp(1rem,4vw,2rem)]">
-                <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
-                    <div class="max-w-[40rem] lg:col-span-1 lg:max-w-none" data-aos="fade-up">
-                        <p
-                            class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#3dd6c3]"
-                        >
-                            <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
-                            08 — Contact
-                        </p>
-                        <h2
-                            class="m-0 text-[clamp(1.7rem,3.1vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white max-[639px]:tracking-[-0.02em]"
-                        >
-                            Have a project in mind?
-                            <span class="block text-[#27b3a3]">Let's talk.</span>
-                        </h2>
-                        <p class="mt-[0.9rem] text-[clamp(0.9rem,1.1vw,0.98rem)] leading-[1.65] text-[#aab7c8]">
-                            Tell me what you are building and I will get back to you within one
-                            business day. Available for full-time roles, core team contracts, and
-                            freelance builds.
-                        </p>
+            <span
+                aria-hidden="true"
+                class="ps-float-slow pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#dc2626]/20 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-[#991b1b]/25 blur-3xl"
+            />
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ef4444]/50 to-transparent"
+            />
+            <span
+                aria-hidden="true"
+                class="ps-float pointer-events-none absolute left-[14%] top-[22%] h-1.5 w-1.5 rounded-full bg-[#ef4444]/60"
+            />
 
-                        <div class="mt-6 grid gap-[0.6rem]">
+            <div class="relative mx-auto w-full max-w-[1120px] px-[clamp(1rem,4vw,2rem)]">
+                <div class="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+                    <!-- Contact panel -->
+                    <div class="lg:col-span-5" data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="relative flex h-full flex-col overflow-hidden rounded-[1.15rem] border border-white/10 bg-white/[0.035] p-[clamp(1.25rem,2.4vw,1.75rem)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+                        >
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#dc2626]/20 blur-3xl"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="ps-orbit pointer-events-none absolute -right-10 top-24 h-40 w-40 rounded-full border border-dashed border-white/10"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="ps-float-slow pointer-events-none absolute right-8 top-10 h-1.5 w-1.5 rounded-full bg-[#ef4444]/70"
+                            />
+
+                            <div class="relative flex flex-wrap items-center gap-2">
+                    <p
+                        class="mb-[0.9rem] flex items-center gap-[0.6rem] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#ef4444]"
+                    >
+                        <span class="h-px w-[1.6rem] bg-current" aria-hidden="true" />
+                        Contact
+                    </p>
+                            </div>
+                            <span
+                                class="relative mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(239,68,68,0.35)] bg-[rgba(220,38,38,0.14)] px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-[#fecaca]"
+                            >
+                                <span class="ps-dots text-[#ef4444]" style="--ps-dot: 0.28rem; gap: 0.24rem" aria-hidden="true">
+                                    <span />
+                                    <span />
+                                    <span />
+                                </span>
+                                Available for new projects
+                            </span>
+
+                            <h2
+                                class="relative mt-4 text-[clamp(1.85rem,3.4vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white max-[639px]:tracking-[-0.02em]"
+                            >
+                                Have a project in mind?
+                                <span class="block text-[#ef4444]">Let's talk.</span>
+                            </h2>
+                            <p class="relative mt-[0.9rem] max-w-[30rem] text-[clamp(0.86rem,1.05vw,0.95rem)] leading-[1.65] text-[#a3a3a3]">
+                                Tell me what you are building and I will get back to you within one
+                                business day. Available for full-time roles, core team contracts, and
+                                freelance builds.
+                            </p>
+
+                            <div class="relative mt-5 grid grid-cols-1 gap-[0.55rem] sm:grid-cols-2">
                             <a
                                 href="mailto:hubdaraligopang0572@gmail.com"
-                                class="group flex min-w-0 items-center gap-[0.8rem] rounded-[0.65rem] border border-white/10 bg-white/[0.04] px-[0.8rem] py-[0.7rem] no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(61,214,195,0.45)] hover:bg-white/[0.07]"
+                                
+                                class="group flex min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2"
                             >
                                 <span
-                                    class="inline-flex h-[2.2rem] w-[2.2rem] flex-none items-center justify-center rounded-[0.55rem] bg-white/[0.08] text-[#5fd9c9] transition-colors duration-200 group-hover:bg-[#1f9c90] group-hover:text-white"
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
                                     <PublicIcon name="mail" class="h-4 w-4" />
                                 </span>
                                 <span class="grid min-w-0 gap-[0.1rem]">
-                                    <span class="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8696ab]">Email</span>
-                                    <span class="text-[0.84rem] font-bold text-white [overflow-wrap:anywhere]">hubdaraligopang0572@gmail.com</span>
+                                    <span class="text-[0.56rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">Email</span>
+                                    <span class="text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">hubdaraligopang0572@gmail.com</span>
                                 </span>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
                             </a>
                             <a
                                 href="https://wa.me/923000000000"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="group flex min-w-0 items-center gap-[0.8rem] rounded-[0.65rem] border border-white/10 bg-white/[0.04] px-[0.8rem] py-[0.7rem] no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(61,214,195,0.45)] hover:bg-white/[0.07]"
+                                class="group flex min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 "
                             >
                                 <span
-                                    class="inline-flex h-[2.2rem] w-[2.2rem] flex-none items-center justify-center rounded-[0.55rem] bg-white/[0.08] text-[#5fd9c9] transition-colors duration-200 group-hover:bg-[#1f9c90] group-hover:text-white"
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
                                     <PublicIcon name="whatsapp" class="h-4 w-4" />
                                 </span>
                                 <span class="grid min-w-0 gap-[0.1rem]">
-                                    <span class="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8696ab]">WhatsApp / Phone</span>
-                                    <span class="text-[0.84rem] font-bold text-white [overflow-wrap:anywhere]">+92 300 0000000</span>
+                                    <span class="text-[0.56rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">WhatsApp / Phone</span>
+                                    <span class="text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">+92 300 0000000</span>
                                 </span>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
                             </a>
                             <a
                                 href="https://www.linkedin.com/in/hubdaraligopang"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="group flex min-w-0 items-center gap-[0.8rem] rounded-[0.65rem] border border-white/10 bg-white/[0.04] px-[0.8rem] py-[0.7rem] no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(61,214,195,0.45)] hover:bg-white/[0.07]"
+                                class="group flex min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 "
                             >
                                 <span
-                                    class="inline-flex h-[2.2rem] w-[2.2rem] flex-none items-center justify-center rounded-[0.55rem] bg-white/[0.08] text-[#5fd9c9] transition-colors duration-200 group-hover:bg-[#1f9c90] group-hover:text-white"
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
                                     <PublicIcon name="linkedin" class="h-4 w-4" />
                                 </span>
                                 <span class="grid min-w-0 gap-[0.1rem]">
-                                    <span class="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8696ab]">LinkedIn</span>
-                                    <span class="text-[0.84rem] font-bold text-white [overflow-wrap:anywhere]">linkedin.com/in/hubdaraligopang</span>
+                                    <span class="text-[0.56rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">LinkedIn</span>
+                                    <span class="text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">linkedin.com/in/hubdaraligopang</span>
                                 </span>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
                             </a>
                             <a
                                 href="https://github.com/hubdaraligopang"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="group flex min-w-0 items-center gap-[0.8rem] rounded-[0.65rem] border border-white/10 bg-white/[0.04] px-[0.8rem] py-[0.7rem] no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(61,214,195,0.45)] hover:bg-white/[0.07]"
+                                class="group flex min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 "
                             >
                                 <span
-                                    class="inline-flex h-[2.2rem] w-[2.2rem] flex-none items-center justify-center rounded-[0.55rem] bg-white/[0.08] text-[#5fd9c9] transition-colors duration-200 group-hover:bg-[#1f9c90] group-hover:text-white"
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
                                     <PublicIcon name="github" class="h-4 w-4" />
                                 </span>
                                 <span class="grid min-w-0 gap-[0.1rem]">
-                                    <span class="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8696ab]">GitHub</span>
-                                    <span class="text-[0.84rem] font-bold text-white [overflow-wrap:anywhere]">github.com/hubdaraligopang</span>
+                                    <span class="text-[0.56rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">GitHub</span>
+                                    <span class="text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">github.com/hubdaraligopang</span>
                                 </span>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
                             </a>
                             <a
                                 href="https://www.google.com/maps?q=Lahore%2C%20Pakistan"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="group flex min-w-0 items-center gap-[0.8rem] rounded-[0.65rem] border border-white/10 bg-white/[0.04] px-[0.8rem] py-[0.7rem] no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-px hover:border-[rgba(61,214,195,0.45)] hover:bg-white/[0.07]"
+                                class="group flex min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 "
                             >
                                 <span
-                                    class="inline-flex h-[2.2rem] w-[2.2rem] flex-none items-center justify-center rounded-[0.55rem] bg-white/[0.08] text-[#5fd9c9] transition-colors duration-200 group-hover:bg-[#1f9c90] group-hover:text-white"
+                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
                                 >
                                     <PublicIcon name="pin" class="h-4 w-4" />
                                 </span>
                                 <span class="grid min-w-0 gap-[0.1rem]">
-                                    <span class="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8696ab]">Location</span>
-                                    <span class="text-[0.84rem] font-bold text-white [overflow-wrap:anywhere]">Lahore, Pakistan</span>
+                                    <span class="text-[0.56rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">Location</span>
+                                    <span class="text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">Lahore, Pakistan</span>
                                 </span>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
                             </a>
-                        </div>
+                            </div>
 
-                        <div class="mt-5 flex gap-[0.55rem]">
+                            <div class="relative mt-auto flex items-center gap-2 pt-5">
+                                <span class="mr-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[#a3a3a3]">Follow</span>
                             <a
                                 href="https://github.com/hubdaraligopang"
                                 aria-label="GitHub"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full border border-white/20 text-[#c7d2e0] transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#5fd9c9] hover:text-[#5fd9c9]"
+                                class="inline-flex h-[2.15rem] w-[2.15rem] items-center justify-center rounded-full border border-white/15 text-[#d4d4d4] transition-[color,border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-white/[0.06] hover:text-[#ef4444] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
                                 <PublicIcon name="github" class="h-[0.9rem] w-[0.9rem]" />
                             </a>
@@ -2835,14 +3948,15 @@ onUnmounted(() => skillsObserver?.disconnect());
                                 aria-label="LinkedIn"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full border border-white/20 text-[#c7d2e0] transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#5fd9c9] hover:text-[#5fd9c9]"
+                                class="inline-flex h-[2.15rem] w-[2.15rem] items-center justify-center rounded-full border border-white/15 text-[#d4d4d4] transition-[color,border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-white/[0.06] hover:text-[#ef4444] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
                                 <PublicIcon name="linkedin" class="h-[0.9rem] w-[0.9rem]" />
                             </a>
                             <a
                                 href="mailto:hubdaraligopang0572@gmail.com"
                                 aria-label="Email"
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full border border-white/20 text-[#c7d2e0] transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#5fd9c9] hover:text-[#5fd9c9]"
+                                
+                                class="inline-flex h-[2.15rem] w-[2.15rem] items-center justify-center rounded-full border border-white/15 text-[#d4d4d4] transition-[color,border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-white/[0.06] hover:text-[#ef4444] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
                                 <PublicIcon name="mail" class="h-[0.9rem] w-[0.9rem]" />
                             </a>
@@ -2851,45 +3965,55 @@ onUnmounted(() => skillsObserver?.disconnect());
                                 aria-label="WhatsApp"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex h-[2.1rem] w-[2.1rem] items-center justify-center rounded-full border border-white/20 text-[#c7d2e0] transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#5fd9c9] hover:text-[#5fd9c9]"
+                                class="inline-flex h-[2.15rem] w-[2.15rem] items-center justify-center rounded-full border border-white/15 text-[#d4d4d4] transition-[color,border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#ef4444] hover:bg-white/[0.06] hover:text-[#ef4444] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
                                 <PublicIcon name="whatsapp" class="h-[0.9rem] w-[0.9rem]" />
                             </a>
+                            </div>
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-[0.9rem] bg-white p-[clamp(1.1rem,2.4vw,1.5rem)] text-[#3d4856] shadow-[0_30px_60px_rgba(0,0,0,0.35)] lg:col-span-1"
-                        data-aos="fade-up"
-                        data-aos-delay="80"
-                    >
-                        <div class="mb-[1.1rem] flex items-start justify-between gap-4">
-                            <div>
-                                <h3 class="m-0 text-[1rem] font-extrabold text-[#0b1f3a]">
-                                    Send a message
-                                </h3>
-                                <p class="mt-1 text-[0.74rem] text-[#6b7684]">
-                                    Share a few details and I will reply personally.
-                                </p>
-                            </div>
-                            <span
-                                class="inline-flex h-[2.4rem] w-[2.4rem] flex-none items-center justify-center rounded-[0.6rem] bg-[#e3f3f0] text-[#0f766e]"
-                            >
-                                <PublicIcon name="send" class="h-4 w-4" />
-                            </span>
-                        </div>
-
-                        <p
-                            v-if="page.props.flash?.success"
-                            class="mb-[0.9rem] rounded-lg bg-[#e6f6f1] px-[0.8rem] py-[0.6rem] text-[0.8rem] font-semibold text-[#0b5b55]"
+                    <!-- Form -->
+                    <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="80">
+                        <div
+                            class="relative h-full overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#121212]/95 p-[clamp(1.25rem,2.4vw,1.75rem)] shadow-[0_30px_70px_rgba(0,0,0,0.55)] backdrop-blur-sm"
                         >
-                            {{ page.props.flash.success }}
-                        </p>
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#ef4444] via-[#dc2626] to-transparent"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#dc2626]/15 blur-3xl"
+                            />
 
-                        <form @submit.prevent="submit">
-                            <div class="grid grid-cols-1 gap-x-[0.9rem] gap-y-[0.85rem] sm:grid-cols-2">
+                            <div class="relative mb-[1.15rem] flex items-start justify-between gap-4">
+                                <div>
+                                    <h3 class="m-0 text-[1.05rem] font-extrabold tracking-[-0.01em] text-white">
+                                        Send a message
+                                    </h3>
+                                    <p class="mt-1 text-[0.76rem] text-[#a3a3a3]">
+                                        Share a few details and I will reply personally.
+                                    </p>
+                                </div>
+                                <span
+                                    class="inline-flex h-[2.5rem] w-[2.5rem] flex-none items-center justify-center rounded-[0.65rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10"
+                                >
+                                    <PublicIcon name="send" class="h-[1.05rem] w-[1.05rem]" />
+                                </span>
+                            </div>
+
+                            <p
+                                v-if="page.props.flash?.success"
+                                class="relative mb-[0.9rem] rounded-[0.6rem] border border-[rgba(239,68,68,0.4)] bg-[rgba(220,38,38,0.16)] px-[0.85rem] py-[0.6rem] text-[0.8rem] font-semibold text-[#fecaca]"
+                            >
+                                {{ page.props.flash.success }}
+                            </p>
+
+                            <form class="relative" @submit.prevent="submit">
+                                <div class="grid grid-cols-1 gap-x-[0.9rem] gap-y-[0.85rem] sm:grid-cols-2">
                                 <div class="min-w-0">
-                                    <label for="contact-name" class="mb-[0.35rem] block text-[0.7rem] font-bold text-[#0b1f3a]">
+                                    <label for="contact-name" class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]">
                                         Name
                                     </label>
                                     <input
@@ -2899,15 +4023,15 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         autocomplete="name"
                                         placeholder="Your full name"
                                         required
-                                        class="block h-[2.5rem] w-full rounded-[0.4rem] border border-[#e0e6ec] bg-[#f4f6f9] px-[0.8rem] py-0 font-[inherit] text-[0.82rem] text-[#0b1f3a] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98a2b0] focus:border-[#0f766e] focus:bg-white focus:shadow-[0_0_0_3px_rgba(15,118,110,0.15)] focus:outline-none"
+                                        class="block h-[2.7rem] w-full rounded-[0.55rem] border border-white/[0.12] bg-white/[0.05] px-[0.85rem] py-0 font-[inherit] text-[0.85rem] text-white transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#737373] focus:border-[#ef4444] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)] focus:outline-none"
+                                        
                                     />
-                                    <p v-if="form.errors.name" class="mt-[0.3rem] text-[0.7rem] text-[#c2410c]">
+                                    <p v-if="form.errors.name" class="mt-[0.3rem] text-[0.7rem] text-[#f87171]">
                                         {{ form.errors.name }}
                                     </p>
                                 </div>
-
                                 <div class="min-w-0">
-                                    <label for="contact-email" class="mb-[0.35rem] block text-[0.7rem] font-bold text-[#0b1f3a]">
+                                    <label for="contact-email" class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]">
                                         Email
                                     </label>
                                     <input
@@ -2917,15 +4041,15 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         autocomplete="email"
                                         placeholder="you@company.com"
                                         required
-                                        class="block h-[2.5rem] w-full rounded-[0.4rem] border border-[#e0e6ec] bg-[#f4f6f9] px-[0.8rem] py-0 font-[inherit] text-[0.82rem] text-[#0b1f3a] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98a2b0] focus:border-[#0f766e] focus:bg-white focus:shadow-[0_0_0_3px_rgba(15,118,110,0.15)] focus:outline-none"
+                                        class="block h-[2.7rem] w-full rounded-[0.55rem] border border-white/[0.12] bg-white/[0.05] px-[0.85rem] py-0 font-[inherit] text-[0.85rem] text-white transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#737373] focus:border-[#ef4444] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)] focus:outline-none"
+                                        
                                     />
-                                    <p v-if="form.errors.email" class="mt-[0.3rem] text-[0.7rem] text-[#c2410c]">
+                                    <p v-if="form.errors.email" class="mt-[0.3rem] text-[0.7rem] text-[#f87171]">
                                         {{ form.errors.email }}
                                     </p>
                                 </div>
-
                                 <div class="min-w-0">
-                                    <label for="contact-phone" class="mb-[0.35rem] block text-[0.7rem] font-bold text-[#0b1f3a]">
+                                    <label for="contact-phone" class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]">
                                         Phone / WhatsApp
                                     </label>
                                     <input
@@ -2935,62 +4059,64 @@ onUnmounted(() => skillsObserver?.disconnect());
                                         autocomplete="tel"
                                         placeholder="+92 300 0000000"
                                         required
-                                        class="block h-[2.5rem] w-full rounded-[0.4rem] border border-[#e0e6ec] bg-[#f4f6f9] px-[0.8rem] py-0 font-[inherit] text-[0.82rem] text-[#0b1f3a] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98a2b0] focus:border-[#0f766e] focus:bg-white focus:shadow-[0_0_0_3px_rgba(15,118,110,0.15)] focus:outline-none"
+                                        class="block h-[2.7rem] w-full rounded-[0.55rem] border border-white/[0.12] bg-white/[0.05] px-[0.85rem] py-0 font-[inherit] text-[0.85rem] text-white transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#737373] focus:border-[#ef4444] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)] focus:outline-none"
+                                        
                                     />
-                                    <p v-if="form.errors.phone" class="mt-[0.3rem] text-[0.7rem] text-[#c2410c]">
+                                    <p v-if="form.errors.phone" class="mt-[0.3rem] text-[0.7rem] text-[#f87171]">
                                         {{ form.errors.phone }}
                                     </p>
                                 </div>
-
                                 <div class="min-w-0">
-                                    <label for="contact-subject" class="mb-[0.35rem] block text-[0.7rem] font-bold text-[#0b1f3a]">
+                                    <label for="contact-subject" class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]">
                                         Subject
                                     </label>
                                     <input
                                         id="contact-subject"
                                         v-model="form.subject"
                                         type="text"
+                                        
                                         placeholder="Project inquiry or role"
                                         required
-                                        class="block h-[2.5rem] w-full rounded-[0.4rem] border border-[#e0e6ec] bg-[#f4f6f9] px-[0.8rem] py-0 font-[inherit] text-[0.82rem] text-[#0b1f3a] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98a2b0] focus:border-[#0f766e] focus:bg-white focus:shadow-[0_0_0_3px_rgba(15,118,110,0.15)] focus:outline-none"
+                                        class="block h-[2.7rem] w-full rounded-[0.55rem] border border-white/[0.12] bg-white/[0.05] px-[0.85rem] py-0 font-[inherit] text-[0.85rem] text-white transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#737373] focus:border-[#ef4444] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)] focus:outline-none"
+                                        
                                     />
-                                    <p v-if="form.errors.subject" class="mt-[0.3rem] text-[0.7rem] text-[#c2410c]">
+                                    <p v-if="form.errors.subject" class="mt-[0.3rem] text-[0.7rem] text-[#f87171]">
                                         {{ form.errors.subject }}
                                     </p>
                                 </div>
-
-                                <div class="col-span-full min-w-0">
-                                    <label for="contact-message" class="mb-[0.35rem] block text-[0.7rem] font-bold text-[#0b1f3a]">
-                                        Message
-                                    </label>
-                                    <textarea
-                                        id="contact-message"
-                                        v-model="form.message"
-                                        rows="6"
-                                        placeholder="Describe your project scope, stack, or timeline..."
-                                        required
-                                        class="block min-h-[7.5rem] w-full resize-y rounded-[0.4rem] border border-[#e0e6ec] bg-[#f4f6f9] px-[0.8rem] py-[0.65rem] font-[inherit] text-[0.82rem] text-[#0b1f3a] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#98a2b0] focus:border-[#0f766e] focus:bg-white focus:shadow-[0_0_0_3px_rgba(15,118,110,0.15)] focus:outline-none"
-                                    />
-                                    <p v-if="form.errors.message" class="mt-[0.3rem] text-[0.7rem] text-[#c2410c]">
-                                        {{ form.errors.message }}
-                                    </p>
+                                    <div class="col-span-full min-w-0">
+                                        <label for="contact-message" class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]">
+                                            Message
+                                        </label>
+                                        <textarea
+                                            id="contact-message"
+                                            v-model="form.message"
+                                            rows="6"
+                                            placeholder="Describe your project scope, stack, or timeline..."
+                                            required
+                                            class="block min-h-[8rem] w-full resize-y rounded-[0.55rem] border border-white/[0.12] bg-white/[0.05] px-[0.85rem] py-[0.7rem] font-[inherit] text-[0.85rem] text-white transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-[#737373] focus:border-[#ef4444] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(239,68,68,0.2)] focus:outline-none"
+                                        />
+                                        <p v-if="form.errors.message" class="mt-[0.3rem] text-[0.7rem] text-[#f87171]">
+                                            {{ form.errors.message }}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="mt-4 flex flex-wrap items-center gap-x-[0.9rem] gap-y-[0.7rem] max-[639px]:flex-col max-[639px]:items-stretch">
-                                <button
-                                    type="submit"
-                                    class="inline-flex h-[2.5rem] items-center justify-center gap-2 rounded-[0.4rem] border-0 bg-[#1f9c90] px-[1.1rem] text-[0.8rem] font-bold text-white shadow-[0_8px_18px_rgba(31,156,144,0.3)] transition-[transform,background-color,box-shadow] duration-[180ms] hover:-translate-y-0.5 hover:bg-[#0f766e] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(15,118,110,0.45)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-[#1f9c90] max-[639px]:w-full"
-                                    :disabled="form.processing"
-                                >
-                                    {{ form.processing ? "Sending…" : "Send Message" }}
-                                    <PublicIcon name="arrow" class="h-4 w-4" />
-                                </button>
-                                <span class="text-[0.7rem] text-[#6b7684] max-[639px]:text-center">
-                                    Typical reply time: within 1 business day.
-                                </span>
-                            </div>
-                        </form>
+                                <div class="mt-4 flex flex-wrap items-center gap-x-[0.9rem] gap-y-[0.7rem] max-[639px]:flex-col max-[639px]:items-stretch">
+                                    <button
+                                        type="submit"
+                                        class="inline-flex h-[2.7rem] items-center justify-center gap-2 rounded-[0.55rem] border-0 bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-[1.25rem] text-[0.82rem] font-bold text-white shadow-[0_12px_26px_rgba(220,38,38,0.34)] transition-[transform,box-shadow,filter] duration-[180ms] hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(220,38,38,0.45)] hover:brightness-[1.04] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:brightness-100 max-[639px]:w-full"
+                                        :disabled="form.processing"
+                                    >
+                                        {{ form.processing ? "Sending…" : "Send Message" }}
+                                        <PublicIcon name="arrow" class="h-4 w-4" />
+                                    </button>
+                                    <span class="text-[0.7rem] text-[#a3a3a3] max-[639px]:text-center">
+                                        Typical reply time: within 1 business day.
+                                    </span>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3004,6 +4130,53 @@ onUnmounted(() => skillsObserver?.disconnect());
     width: var(--lv);
 }
 
+.skills-visible .skill-row {
+    animation: ps-row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skills-visible .skill-row:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.skills-visible .skill-row:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.skills-visible .skill-row:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.skills-visible .skill-row:nth-child(4) {
+    animation-delay: 0.22s;
+}
+
+.skills-visible .skill-row:nth-child(5) {
+    animation-delay: 0.28s;
+}
+
+.ps-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.ps-dots > span {
+    display: inline-block;
+    width: var(--ps-dot, 0.32rem);
+    height: var(--ps-dot, 0.32rem);
+    border-radius: 9999px;
+    background: currentColor;
+    animation: ps-dot 1.3s ease-in-out infinite;
+}
+
+.ps-dots > span:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.ps-dots > span:nth-child(3) {
+    animation-delay: 0.32s;
+}
+
 .ps-float {
     animation: ps-float 18s ease-in-out infinite;
 }
@@ -3015,6 +4188,23 @@ onUnmounted(() => skillsObserver?.disconnect());
 .ps-spin {
     transform-origin: 48px 30px;
     animation: ps-spin 26s linear infinite;
+}
+
+.ps-orbit {
+    transform-origin: center;
+    animation: ps-spin 34s linear infinite;
+}
+
+.ps-timeline-pulse {
+    background-image: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(220, 38, 38, 0.95),
+        transparent
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 26%;
+    animation: ps-line-flow 4.5s ease-in-out infinite;
 }
 
 @keyframes ps-float {
@@ -3034,15 +4224,68 @@ onUnmounted(() => skillsObserver?.disconnect());
     }
 }
 
+@keyframes ps-row-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes ps-dot {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.35;
+    }
+
+    30% {
+        transform: translateY(-0.32rem);
+        opacity: 1;
+    }
+}
+
+@keyframes ps-line-flow {
+    0% {
+        background-position: 0 -30%;
+    }
+
+    100% {
+        background-position: 0 130%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .skill-fill {
         transition: none;
     }
 
+    .skills-visible .skill-row,
+    .ps-dots > span {
+        animation: none;
+    }
+
     .ps-float,
     .ps-float-slow,
-    .ps-spin {
+    .ps-spin,
+    .ps-orbit,
+    .ps-timeline-pulse {
         animation: none;
+    }
+
+    .ps-timeline-pulse {
+        background-image: none;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }
 </style>

@@ -136,14 +136,15 @@
 
 .ps-nav-link:hover,
 .ps-site a.ps-nav-link:hover {
-    color: var(--ps-navy);
-    background: var(--ps-gray-50);
+    color: var(--ps-red);
+    background: var(--ps-red-soft);
 }
 
 .ps-nav-link.is-active,
 .ps-site a.ps-nav-link.is-active {
-    color: var(--ps-navy);
-    background: var(--ps-teal-soft);
+    color: var(--ps-red-dark);
+    background: var(--ps-red-soft);
+    font-weight: 650;
 }
 
 .ps-header-actions {
@@ -191,9 +192,14 @@
     display: block;
     padding: 0.8rem 0;
     border-bottom: 1px solid var(--ps-gray-100);
-    color: var(--ps-navy);
+    color: var(--ps-black);
     font-weight: 600;
     text-decoration: none;
+}
+
+.ps-mobile-link:hover,
+.ps-mobile-link.is-active {
+    color: var(--ps-red);
 }
 
 .ps-btn {
@@ -227,9 +233,9 @@
 a.ps-btn-primary,
 .ps-site a.ps-btn-primary,
 .ps-site a.ps-btn-primary:visited {
-    background: var(--ps-navy);
-    background-color: var(--ps-navy);
-    border-color: var(--ps-navy);
+    background: var(--ps-red);
+    background-color: var(--ps-red);
+    border-color: var(--ps-red);
     color: #ffffff;
 }
 
@@ -240,24 +246,24 @@ a.ps-btn-primary:hover,
 a.ps-btn-primary:focus,
 .ps-site a.ps-btn-primary:hover,
 .ps-site a.ps-btn-primary:focus {
-    background: var(--ps-navy-mid);
-    background-color: var(--ps-navy-mid);
-    border-color: var(--ps-navy-mid);
+    background: var(--ps-red-dark);
+    background-color: var(--ps-red-dark);
+    border-color: var(--ps-red-dark);
     color: #ffffff;
 }
 
 .ps-btn-secondary,
 a.ps-btn-secondary,
 .ps-site a.ps-btn-secondary {
-    background: var(--ps-teal);
-    border-color: var(--ps-teal);
+    background: var(--ps-black);
+    border-color: var(--ps-black);
     color: #ffffff;
 }
 
 .ps-btn-secondary:hover,
 .ps-site a.ps-btn-secondary:hover {
-    background: var(--ps-teal-dark);
-    border-color: var(--ps-teal-dark);
+    background: var(--ps-black-mid);
+    border-color: var(--ps-red);
     color: #ffffff;
 }
 
@@ -271,7 +277,8 @@ a.ps-btn-outline,
 
 .ps-btn-outline:hover,
 .ps-site a.ps-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--ps-red-bright);
+    background: rgba(220, 38, 38, 0.16);
     color: #ffffff;
 }
 
@@ -280,13 +287,14 @@ a.ps-btn-ghost,
 .ps-site a.ps-btn-ghost {
     background: var(--ps-white);
     border-color: var(--ps-gray-200);
-    color: var(--ps-navy);
+    color: var(--ps-black);
 }
 
 .ps-btn-ghost:hover,
 .ps-site a.ps-btn-ghost:hover {
-    border-color: var(--ps-teal);
-    color: var(--ps-teal);
+    border-color: var(--ps-red);
+    background: var(--ps-red-soft);
+    color: var(--ps-red);
 }
 
 .ps-hero {
@@ -339,8 +347,8 @@ a.ps-btn-ghost,
 .ps-hero-overlay {
     z-index: 1;
     background:
-        linear-gradient(180deg, rgba(7, 21, 40, 0.18) 0%, rgba(7, 21, 40, 0.78) 100%),
-        linear-gradient(90deg, rgba(7, 21, 40, 0.72) 0%, rgba(7, 21, 40, 0.28) 58%, rgba(7, 21, 40, 0.12) 100%);
+        linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.82) 100%),
+        linear-gradient(90deg, rgba(10, 10, 10, 0.74) 0%, rgba(10, 10, 10, 0.3) 58%, rgba(10, 10, 10, 0.12) 100%);
 }
 
 .ps-hero-content {
@@ -356,7 +364,7 @@ a.ps-btn-ghost,
 
 .ps-hero .ps-h1,
 .ps-hero .ps-lead {
-    text-shadow: 0 1px 12px rgba(7, 21, 40, 0.35);
+    text-shadow: 0 1px 12px rgba(10, 10, 10, 0.38);
 }
 
 .ps-hero-facts {
@@ -373,7 +381,7 @@ a.ps-btn-ghost,
     padding: 0.38rem 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
-    background: rgba(7, 21, 40, 0.38);
+    background: rgba(10, 10, 10, 0.45);
     color: #ffffff;
     font-size: 0.82rem;
     font-weight: 650;
@@ -382,7 +390,7 @@ a.ps-btn-ghost,
 .ps-hero-fact svg {
     width: 0.95rem;
     height: 0.95rem;
-    color: #9ee0d8;
+    color: #ef4444;
 }
 
 .ps-kicker {
@@ -390,7 +398,7 @@ a.ps-btn-ghost,
     align-items: center;
     gap: 0.45rem;
     margin-bottom: 0.9rem;
-    color: #9ee0d8;
+    color: #ef4444;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -521,7 +529,7 @@ a.ps-btn-ghost,
     background: var(--ps-white);
     border: 1px solid var(--ps-gray-100);
     border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
     padding: 1.2rem 1.15rem 1.15rem;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
@@ -534,7 +542,7 @@ a.ps-btn-ghost,
     left: 0;
     z-index: 1;
     height: 2px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
     transform: scaleX(1);
     transform-origin: left center;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -543,8 +551,8 @@ a.ps-btn-ghost,
 article.ps-card:hover,
 a.ps-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
 }
 
 article.ps-card:hover::before,
@@ -557,8 +565,8 @@ a.ps-card:hover::before {
 }
 
 .ps-card-hover:hover {
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
     transform: translateY(-6px);
 }
 
@@ -613,7 +621,7 @@ article.ps-card:hover .ps-card-icon {
     background: var(--ps-white);
     border: 1px solid var(--ps-gray-100);
     border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
     transition:
         transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.4s ease,
@@ -626,7 +634,7 @@ article.ps-card:hover .ps-card-icon {
     right: 0;
     left: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
     transform: scaleX(0.3);
     transform-origin: left center;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -640,7 +648,7 @@ article.ps-card:hover .ps-card-icon {
     width: 7.5rem;
     height: 7.5rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(15, 118, 110, 0.1), transparent 68%);
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.09), transparent 68%);
     pointer-events: none;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -663,7 +671,7 @@ article.ps-card:hover .ps-card-icon {
     border-radius: 14px;
     background: var(--ps-teal-soft);
     color: var(--ps-teal);
-    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.14);
     transition:
         background-color 0.35s ease,
         color 0.35s ease,
@@ -678,14 +686,14 @@ article.ps-card:hover .ps-card-icon {
 }
 
 .ps-unit-card:nth-child(3n + 2) .ps-unit-icon {
-    background: rgba(11, 31, 58, 0.07);
-    color: var(--ps-navy);
-    box-shadow: 0 8px 18px rgba(11, 31, 58, 0.1);
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--ps-black);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
 }
 
 .ps-unit-card:nth-child(3n) .ps-unit-icon {
-    background: #e8f1ee;
-    color: var(--ps-teal-dark);
+    background: var(--ps-red-soft);
+    color: var(--ps-red-dark);
 }
 
 .ps-unit-index {
@@ -811,7 +819,7 @@ a.ps-contact-value:hover,
     background: var(--ps-white);
     border: 1px solid var(--ps-gray-100);
     border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
 }
 
 .ps-form-grid {
@@ -823,7 +831,7 @@ a.ps-contact-value:hover,
 .ps-map-wrap {
     overflow: hidden;
     border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.1);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
 }
 
 .ps-contact-form .ps-btn svg {
@@ -833,8 +841,8 @@ a.ps-contact-value:hover,
 
 .ps-unit-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(15, 118, 110, 0.3);
-    box-shadow: 0 20px 42px rgba(11, 31, 58, 0.14);
+    border-color: rgba(220, 38, 38, 0.32);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.14);
 }
 
 .ps-unit-card:hover .ps-unit-card-accent {
@@ -846,10 +854,10 @@ a.ps-contact-value:hover,
 }
 
 .ps-unit-card:hover .ps-unit-icon {
-    background: var(--ps-navy);
+    background: var(--ps-black);
     color: var(--ps-white);
     transform: translateY(-3px);
-    box-shadow: 0 12px 22px rgba(11, 31, 58, 0.2);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.22);
 }
 
 .ps-unit-card:hover .ps-unit-icon svg {
@@ -900,7 +908,7 @@ a.ps-contact-value:hover,
     position: relative;
     height: 4.35rem;
     margin-bottom: 2.65rem;
-    background: linear-gradient(135deg, var(--ps-navy) 0%, var(--ps-teal) 100%);
+    background: linear-gradient(135deg, var(--ps-black) 0%, var(--ps-red-deep) 100%);
 }
 
 .ps-card-avatar-wrap {
@@ -1040,7 +1048,7 @@ form.ps-card {
 }
 
 .ps-section-navy .ps-stat-value {
-    color: #9ee0d8;
+    color: #ef4444;
 }
 
 .ps-stat-label {
@@ -1074,7 +1082,7 @@ form.ps-card {
     right: 0;
     bottom: 0;
     padding: 0.85rem 1rem;
-    background: linear-gradient(transparent, rgba(7, 21, 40, 0.82));
+    background: linear-gradient(transparent, rgba(10, 10, 10, 0.85));
     color: #fff;
     font-size: 0.92rem;
     font-weight: 650;
@@ -1235,10 +1243,10 @@ form.ps-card {
 }
 
 .ps-success {
-    border: 1px solid #abefc6;
+    border: 1px solid #fecaca;
     background: var(--ps-success-bg);
     color: var(--ps-success);
-    border-radius: var(--ps-radius);
+    border-radius: var(--radius-md, var(--ps-radius));
     padding: 0.85rem 1rem;
     font-weight: 650;
 }
@@ -1250,13 +1258,14 @@ form.ps-card {
 }
 
 .ps-footer {
-    background: var(--ps-navy-deep);
+    background: var(--ps-black-deep);
     color: rgba(255, 255, 255, 0.78);
+    border-top: 2px solid rgba(220, 38, 38, 0.4);
     padding-top: 3.5rem;
 }
 
 .ps-footer a:hover {
-    color: #fff;
+    color: #f87171;
     text-decoration: underline;
 }
 
@@ -1334,7 +1343,7 @@ form.ps-card {
 .ps-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(7, 21, 40, 0.62);
+    background: rgba(10, 10, 10, 0.65);
 }
 
 .ps-modal-panel {
@@ -1422,8 +1431,8 @@ form.ps-card {
     border: 0;
     padding: 0;
     border-radius: 16px;
-    background: var(--ps-navy-deep);
-    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.1);
+    background: var(--ps-black-deep);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
     cursor: pointer;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
@@ -1440,7 +1449,7 @@ form.ps-card {
 .ps-gallery-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(7, 21, 40, 0.05) 35%, rgba(7, 21, 40, 0.78) 100%);
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.05) 35%, rgba(10, 10, 10, 0.8) 100%);
     transition: background 0.35s ease;
 }
 
@@ -1458,7 +1467,7 @@ form.ps-card {
     margin-bottom: 0.35rem;
     padding: 0.18rem 0.55rem;
     border-radius: 999px;
-    background: rgba(15, 118, 110, 0.92);
+    background: rgba(220, 38, 38, 0.92);
     color: #fff;
     font-size: 0.68rem;
     font-weight: 700;
@@ -1476,7 +1485,7 @@ form.ps-card {
 
 .ps-gallery-item:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(11, 31, 58, 0.16);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
 }
 
 .ps-gallery-item:hover img {
@@ -1506,12 +1515,12 @@ form.ps-card {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(7, 21, 40, 0.4);
+    background: rgba(10, 10, 10, 0.45);
 }
 
 .ps-programs {
     background:
-        radial-gradient(circle at top center, rgba(15, 118, 110, 0.06), transparent 42%),
+        radial-gradient(circle at top center, rgba(220, 38, 38, 0.06), transparent 42%),
         var(--ps-white);
 }
 
@@ -1545,7 +1554,7 @@ form.ps-card {
     height: 0.2rem;
     margin: 1.1rem auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
 }
 
 .ps-programs-lead {
@@ -1572,7 +1581,7 @@ form.ps-card {
     border: 1px solid var(--ps-gray-100);
     border-radius: 14px;
     background: var(--ps-white);
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
     padding: 1.45rem 1.4rem 1.25rem;
     color: inherit;
     text-decoration: none;
@@ -1588,7 +1597,7 @@ form.ps-card {
     right: 0;
     left: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
     transform: scaleX(0.28);
     transform-origin: left center;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1623,8 +1632,8 @@ form.ps-card {
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    background: rgba(11, 31, 58, 0.05);
-    color: var(--ps-navy);
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--ps-black);
     padding: 0.28rem 0.7rem;
     font-size: 0.68rem;
     font-weight: 700;
@@ -1693,8 +1702,8 @@ form.ps-card {
 .ps-program-card:hover,
 .ps-site a.ps-program-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
     color: inherit;
 }
 
@@ -1703,7 +1712,7 @@ form.ps-card {
 }
 
 .ps-program-card:hover .ps-program-icon {
-    background: var(--ps-navy);
+    background: var(--ps-black);
     color: var(--ps-white);
     transform: translateY(-2px);
 }
@@ -1760,7 +1769,7 @@ form.ps-card {
     height: 0.2rem;
     margin: 1.1rem auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
 }
 
 .ps-why-lead {
@@ -1786,7 +1795,7 @@ form.ps-card {
     border: 1px solid var(--ps-gray-100);
     border-radius: 14px;
     background: var(--ps-white);
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
     padding: 1.45rem 1.4rem 1.35rem;
     transition:
         transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1801,7 +1810,7 @@ form.ps-card {
     right: 0;
     left: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
     transform: scaleX(0.28);
     transform-origin: left center;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1860,8 +1869,8 @@ form.ps-card {
 
 .ps-why-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
 }
 
 .ps-why-card:hover::before {
@@ -1869,7 +1878,7 @@ form.ps-card {
 }
 
 .ps-why-card:hover .ps-why-icon {
-    background: var(--ps-navy);
+    background: var(--ps-black);
     color: var(--ps-white);
     transform: translateY(-2px);
 }
@@ -1928,7 +1937,7 @@ form.ps-card {
     height: 0.2rem;
     margin: 1.1rem auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
 }
 
 .ps-leader-lead {
@@ -1946,20 +1955,20 @@ form.ps-card {
     border: 1px solid var(--ps-gray-100);
     border-radius: 18px;
     background: var(--ps-white);
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 16px 40px rgba(11, 31, 58, 0.08);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(0, 0, 0, 0.08);
     transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
 
 .ps-leader-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 22px 48px rgba(11, 31, 58, 0.12);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.12);
 }
 
 .ps-leader-media {
     position: relative;
     min-height: 20rem;
     overflow: hidden;
-    background: var(--ps-navy-deep);
+    background: var(--ps-black-deep);
 }
 
 .ps-leader-media img {
@@ -1984,7 +1993,7 @@ form.ps-card {
     align-items: center;
     gap: 0.45rem;
     border-radius: 999px;
-    background: rgba(11, 31, 58, 0.88);
+    background: rgba(10, 10, 10, 0.88);
     color: #fff;
     padding: 0.45rem 0.85rem;
     font-size: 0.72rem;
@@ -1997,7 +2006,7 @@ form.ps-card {
 .ps-leader-media-badge svg {
     width: 0.95rem;
     height: 0.95rem;
-    color: #9ee0d8;
+    color: #ef4444;
 }
 
 .ps-leader-body {
@@ -2128,7 +2137,7 @@ form.ps-card {
     height: 0.2rem;
     margin: 1.1rem auto 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ps-teal), var(--ps-navy));
+    background: linear-gradient(90deg, var(--ps-red), var(--ps-red-dark));
 }
 
 .ps-updates-lead,
@@ -2189,7 +2198,7 @@ form.ps-card {
     border: 1px solid var(--ps-gray-100);
     border-radius: 14px;
     background: var(--ps-white);
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 8px 22px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 22px rgba(0, 0, 0, 0.05);
     padding: 0.7rem;
     color: inherit;
     text-decoration: none;
@@ -2273,8 +2282,8 @@ form.ps-card {
 .ps-news-card:hover,
 .ps-site a.ps-news-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 16px 32px rgba(11, 31, 58, 0.1);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
     color: inherit;
 }
 
@@ -2296,7 +2305,7 @@ form.ps-card {
     background: var(--ps-white);
     border: 1px solid var(--ps-gray-100);
     border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
 }
 
@@ -2304,7 +2313,7 @@ form.ps-card {
     position: relative;
     overflow: hidden;
     height: 12.75rem;
-    background: var(--ps-navy-deep);
+    background: var(--ps-black-deep);
 }
 
 .ps-story-media img {
@@ -2324,7 +2333,7 @@ form.ps-card {
     gap: 0.35rem;
     padding: 0.28rem 0.7rem;
     border-radius: 999px;
-    background: rgba(15, 118, 110, 0.95);
+    background: rgba(220, 38, 38, 0.95);
     color: #fff;
     font-size: 0.68rem;
     font-weight: 700;
@@ -2390,8 +2399,8 @@ form.ps-card {
 
 .ps-story-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(15, 118, 110, 0.3);
-    box-shadow: 0 20px 42px rgba(11, 31, 58, 0.14);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.14);
 }
 
 .ps-story-card:hover .ps-story-media img {
@@ -2431,7 +2440,7 @@ form.ps-card {
     border: 1px solid var(--ps-gray-100);
     border-radius: 14px;
     background: var(--ps-white);
-    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 8px 22px rgba(11, 31, 58, 0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 22px rgba(0, 0, 0, 0.05);
     padding: 0.95rem 1rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -2443,7 +2452,7 @@ form.ps-card {
     justify-content: center;
     min-height: 4.2rem;
     border-radius: 12px;
-    background: var(--ps-navy);
+    background: var(--ps-black);
     color: #fff;
     padding: 0.45rem 0.3rem;
 }
@@ -2460,7 +2469,7 @@ form.ps-card {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #9ee0d8;
+    color: #ef4444;
 }
 
 .ps-event-name {
@@ -2510,8 +2519,8 @@ form.ps-card {
 
 .ps-event-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(15, 118, 110, 0.28);
-    box-shadow: 0 16px 32px rgba(11, 31, 58, 0.1);
+    border-color: rgba(220, 38, 38, 0.3);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
 }
 
 .ps-updates-cta {
@@ -2535,7 +2544,7 @@ form.ps-card {
     border-radius: 16px;
     color: inherit;
     text-decoration: none;
-    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.1);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
     transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -2551,7 +2560,7 @@ form.ps-card {
 .ps-facility-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(7, 21, 40, 0.08) 20%, rgba(7, 21, 40, 0.82) 100%);
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 20%, rgba(10, 10, 10, 0.84) 100%);
 }
 
 .ps-facility-icon {
@@ -2565,8 +2574,8 @@ form.ps-card {
     justify-content: center;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.92);
-    color: var(--ps-teal);
-    box-shadow: 0 6px 16px rgba(11, 31, 58, 0.12);
+    color: var(--ps-red);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
 .ps-facility-icon svg {
@@ -2599,7 +2608,7 @@ form.ps-card {
 .ps-facility-card:hover,
 .ps-site a.ps-facility-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(11, 31, 58, 0.16);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
     color: inherit;
 }
 
