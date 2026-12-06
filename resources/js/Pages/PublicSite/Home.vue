@@ -93,7 +93,7 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
             >
-                <PublicIcon name="github" class="h-[1.05rem] w-[1.05rem]" />
+                <PublicIcon name="github" class="h-[1.05rem] w-[1.05rem] group-hover:text-white" />
                 <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">GitHub</span>
             </a>
             <a
@@ -103,7 +103,7 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
             >
-                <PublicIcon name="linkedin" class="h-[1.05rem] w-[1.05rem]" />
+                <PublicIcon name="linkedin" class="h-[1.05rem] w-[1.05rem] group-hover:text-white" />
                 <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">LinkedIn</span>
             </a>
             <a
@@ -113,7 +113,7 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
             >
-                <PublicIcon name="whatsapp" class="h-[1.05rem] w-[1.05rem]" />
+                <PublicIcon name="whatsapp" class="h-[1.05rem] w-[1.05rem] group-hover:text-white" />
                 <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">WhatsApp</span>
             </a>
             <a
@@ -121,7 +121,7 @@ onUnmounted(() => {
                 class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
                 aria-label="Email"
             >
-                <PublicIcon name="mail" class="h-[1.05rem] w-[1.05rem]" />
+                <PublicIcon name="mail" class="h-[1.05rem] w-[1.05rem] group-hover:text-white" />
                 <span class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">Email</span>
             </a>
         </nav>
@@ -158,35 +158,36 @@ onUnmounted(() => {
              01. HERO
              ================================================================ -->
         <section id="home" class="relative isolate overflow-hidden bg-white px-5">
-            <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#fafafa_0%,#ffffff_45%)]"
-            />
-            <!-- Desktop backdrop -->
-            <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 hidden lg:block [background-image:radial-gradient(36rem_30rem_at_72%_42%,rgba(220,38,38,0.12),transparent_70%),radial-gradient(26rem_20rem_at_8%_95%,rgba(0,0,0,0.05),transparent_70%),linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:auto,auto,64px_64px,64px_64px] [mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,#000_0%,#000_70%,transparent_100%)]"
-            />
-            <!-- Mobile / tablet backdrop -->
-            <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 lg:hidden [background-image:radial-gradient(28rem_22rem_at_90%_70%,rgba(220,38,38,0.1),transparent_70%),linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] [background-size:auto,56px_56px,56px_56px]"
-            />
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f5f5f5_0%,#ffffff_55%)]"
+        />
 
-            <!-- Ambient glow -->
-            <span
-                aria-hidden="true"
-                class="ps-float pointer-events-none absolute -z-10 left-[3%] top-24 h-64 w-64 rounded-full bg-[#dc2626]/12 blur-3xl sm:h-80 sm:w-80"
-            />
-            <span
-                aria-hidden="true"
-                class="ps-float-slow pointer-events-none absolute -z-10 right-[4%] top-1/3 h-72 w-72 rounded-full bg-black/[0.05] blur-3xl"
-            />
-            <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white"
-            />
+        <!-- Desktop backdrop -->
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 hidden lg:block [background-image:radial-gradient(40rem_34rem_at_72%_42%,rgba(220,38,38,0.28),transparent_70%),radial-gradient(26rem_20rem_at_8%_95%,rgba(0,0,0,0.10),transparent_70%),linear-gradient(rgba(0,0,0,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.08)_1px,transparent_1px)] [background-size:auto,auto,64px_64px,64px_64px] [mask-image:linear-gradient(90deg,#000_0%,#000_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(90deg,#000_0%,#000_80%,transparent_100%)]"
+        />
 
+        <!-- Mobile / tablet backdrop -->
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 lg:hidden [background-image:radial-gradient(30rem_26rem_at_85%_60%,rgba(220,38,38,0.26),transparent_70%),linear-gradient(rgba(0,0,0,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.07)_1px,transparent_1px)] [background-size:auto,56px_56px,56px_56px]"
+        />
+
+        <!-- Ambient glow -->
+        <span
+            aria-hidden="true"
+            class="ps-float pointer-events-none absolute -z-10 left-[3%] top-24 h-64 w-64 rounded-full bg-[#dc2626]/25 blur-3xl sm:h-80 sm:w-80"
+        />
+        <span
+            aria-hidden="true"
+            class="ps-float-slow pointer-events-none absolute -z-10 right-[4%] top-1/3 h-72 w-72 rounded-full bg-black/10 blur-3xl"
+        />
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-white"
+        />
             <div
                 class="relative mx-auto grid w-full max-w-[1760px] min-h-0 lg:min-h-[40rem] lg:grid-cols-3"
             >
@@ -311,30 +312,56 @@ onUnmounted(() => {
                             </span>
                         </div>
 
-                        <div class="mt-6 flex flex-wrap gap-[0.6rem] sm:gap-3">
+                       <div class="mt-6 flex flex-wrap gap-[0.6rem] sm:gap-3">
+                            <!-- Download CV -->
                             <a
                                 href="/files/hubdar-ali-cv.pdf"
-                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-[#0a0a0a] bg-gradient-to-r from-[#1a1a1a] to-[#0a0a0a] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(0,0,0,0.22)] transition-[transform,box-shadow,background-color,border-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:border-[#dc2626] hover:shadow-[0_16px_30px_rgba(0,0,0,0.3)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                                 download
+                                class="group relative rounded-full inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[0.65rem] border border-white/10 bg-gradient-to-b from-[#232323] to-[#0a0a0a] px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-white shadow-[0_10px_22px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#dc2626]/60 hover:shadow-[0_18px_34px_rgba(0,0,0,0.32),0_0_0_1px_rgba(220,38,38,0.35)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                             >
-                                <PublicIcon name="download" class="h-4 w-4 text-white" />
-                               <span class="text-white">Download CV</span>
+                                <!-- shine sweep -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[130%] group-hover:opacity-100"
+                                />
+                                <PublicIcon
+                                    name="download"
+                                    class="relative h-4 w-4 text-white transition-transform duration-300 group-hover:translate-y-0.5"
+                                />
+                                <span class="relative text-white">Download CV</span>
                             </a>
+
+                            <!-- Hire Me -->
                             <a
                                 href="#contact"
-                                class="inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-transparent bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-[0.9rem] text-[0.9rem] font-bold leading-none text-white shadow-[0_10px_22px_rgba(220,38,38,0.28)] transition-[transform,box-shadow,background-color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(220,38,38,0.38)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
+                                class="group relative inline-flex rounded-full h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap  border border-white/15 bg-gradient-to-b from-[#ef4444] to-[#b91c1c] px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-white shadow-[0_10px_24px_rgba(220,38,38,0.35),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(220,38,38,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                             >
-                                <PublicIcon name="send" class="h-4 w-4 text-white" />
-                                <span class="text-white">Hire Me</span>
+                                <!-- shine sweep -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[130%] group-hover:opacity-100"
+                                />
+                                <PublicIcon
+                                    name="send"
+                                    class="relative h-4 w-4 text-white transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:rotate-12"
+                                />
+                                <span class="relative text-white">Hire Me</span>
                             </a>
+
+                            <!-- View Projects -->
                             <a
                                 href="#projects"
-                                class="group inline-flex h-[2.9rem] basis-full items-center justify-center gap-2 whitespace-nowrap rounded-[0.55rem] border border-[#d4d4d4] bg-white px-[0.9rem] text-[0.9rem] font-bold leading-none text-[#0a0a0a] transition-[transform,box-shadow,background-color,border-color,color] duration-[180ms] ease-in-out hover:-translate-y-0.5 hover:border-[#dc2626] hover:bg-[#fef2f2] hover:text-[#dc2626] hover:shadow-[0_12px_24px_rgba(220,38,38,0.14)] active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] sm:basis-auto sm:px-5 max-[380px]:!basis-full"
+                                class="group relative inline-flex rounded-full h-[2.9rem] basis-full select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap border border-[#d4d4d4] bg-white px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-[#0a0a0a] shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.25)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
                             >
-                                View Projects
+                                <!-- slide fill -->
+                                <span
+                                    aria-hidden="true"
+                                    class="absolute inset-0 -translate-x-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] transition-transform  duration-300 ease-out group-hover:translate-x-0"
+                                />
+                                <span class="relative group-hover:text-white">View Projects</span>
                                 <PublicIcon
                                     name="arrow"
-                                    class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                                    class="relative h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
                                 />
                             </a>
                         </div>
@@ -713,17 +740,17 @@ onUnmounted(() => {
             id="about"
             class="relative isolate overflow-hidden py-[clamp(3.5rem,7vw,6rem)] text-[#262626] [background-color:#fafafa] [background-image:linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] [background-size:56px_56px]"
         >
-            <span
+           <span
                 aria-hidden="true"
-                class="ps-float-slow pointer-events-none absolute -right-24 top-16 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/[0.08] blur-3xl"
+                class="ps-float-slow pointer-events-none absolute -right-24 top-16 -z-10 h-72 w-72 rounded-full bg-[#dc2626]/20 blur-3xl"
             />
             <span
                 aria-hidden="true"
-                class="ps-float pointer-events-none absolute -left-20 bottom-8 -z-10 h-64 w-64 rounded-full bg-black/[0.04] blur-3xl"
+                class="ps-float pointer-events-none absolute -left-20 bottom-8 -z-10 h-64 w-64 rounded-full bg-black/10 blur-3xl"
             />
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#dc2626]/35 to-transparent"
+                class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[2px] bg-gradient-to-r from-transparent via-[#dc2626]/70 to-transparent"
             />
 
             <!-- Decorative orbit in the header free space -->
@@ -731,21 +758,20 @@ onUnmounted(() => {
                 aria-hidden="true"
                 class="pointer-events-none absolute right-[7%] top-[7.5rem] -z-10 hidden lg:block"
             >
-                <div class="relative h-40 w-40">
+                <div class="relative h-44 w-44">
                     <span
-                        class="ps-orbit absolute inset-0 rounded-full border border-dashed border-[#dc2626]/20"
+                        class="ps-orbit absolute inset-0 rounded-full border border-dashed border-[#dc2626]/50"
                     />
-                    <span class="absolute inset-6 rounded-full border border-black/10" />
+                    <span class="absolute inset-6 rounded-full border border-black/20" />
                     <span
-                        class="ps-float absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#dc2626]/80 shadow-[0_0_0_5px_rgba(220,38,38,0.12)]"
+                        class="ps-float absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-[#dc2626] shadow-[0_0_0_6px_rgba(220,38,38,0.2)]"
                     />
                     <span
-                        class="ps-float-slow absolute bottom-2 right-4 h-2 w-2 rounded-full bg-[#0a0a0a]/75 shadow-[0_0_0_4px_rgba(0,0,0,0.08)]"
+                        class="ps-float-slow absolute bottom-2 right-4 h-2.5 w-2.5 rounded-full bg-[#0a0a0a] shadow-[0_0_0_5px_rgba(0,0,0,0.12)]"
                     />
-                    <span class="absolute bottom-9 left-4 h-1.5 w-1.5 rounded-full bg-[#ef4444]/45" />
+                    <span class="absolute bottom-9 left-4 h-2 w-2 rounded-full bg-[#ef4444]/70" />
                 </div>
             </div>
-
             <div class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]">
                 <header class="mb-[clamp(2rem,4vw,3rem)] max-w-[46rem]" data-aos="fade-up">
                     <h2
