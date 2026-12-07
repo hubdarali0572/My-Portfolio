@@ -230,7 +230,7 @@ onUnmounted(() => {
                         <p
                             class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]"
                         >
-                            Full-Stack Laravel Developer with 4 years of
+                            Full-Stack Laravel Developer with <strong class="font-extrabold text-[#dc2626]">4 years</strong> of experience building scalable, secure, and
                             experience building scalable, secure, and
                             high-performance web applications. Specialized in
                             Laravel development, digital banking solutions,
@@ -891,8 +891,8 @@ onUnmounted(() => {
                                     class="m-0 max-w-[68ch] border-l-4 border-red-600 pl-4 text-base font-medium leading-relaxed text-neutral-900"
                                 >
                                     I'm Hubdar Ali, a Full-Stack Laravel
-                                    Developer based in Lahore, Pakistan, with 4
-                                    years of experience building scalable web
+                                    Developer based in Lahore, Pakistan, with <strong class="font-extrabold text-[#dc2626]">4 years</strong>
+                                       of experience building scalable web
                                     applications, secure REST APIs, and dynamic
                                     business solutions. I specialize in Laravel
                                     development, backend architecture, database
@@ -1486,7 +1486,7 @@ onUnmounted(() => {
                                     <dd
                                         class="m-0 text-[0.82rem] font-semibold leading-5 text-neutral-900"
                                     >
-                                        4 years
+                                       <strong class="font-extrabold text-[#dc2626]">4 years</strong>
                                     </dd>
                                 </div>
                                 <div
@@ -2881,7 +2881,7 @@ onUnmounted(() => {
                     <p
                         class="mt-4 text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]"
                     >
-                        4 years of continuous Laravel &amp; full-stack
+                       <strong class="font-extrabold text-[#dc2626]">4 years</strong> of continuous Laravel &amp; full-stack
                         engineering since March 2023 across fintech systems,
                         multi-tenant SaaS, and live client platforms.
                     </p>
@@ -3677,7 +3677,7 @@ onUnmounted(() => {
                                         <p
                                             class="m-0 mt-1 text-[0.8rem] leading-[1.55] text-white/70"
                                         >
-                                            4+ years of hands-on experience
+                                            <strong class="font-extrabold text-[#dc2626]">4 years</strong> of hands-on experience
                                             building scalable Laravel
                                             applications, SaaS platforms, and
                                             business solutions.
