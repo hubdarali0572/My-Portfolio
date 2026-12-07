@@ -175,167 +175,93 @@ onUnmounted(() => {
             <div
                 class="relative mx-auto grid w-full max-w-[1300px] min-h-0 px-[clamp(1rem,4vw,2rem)] lg:min-h-[40rem] lg:grid-cols-3"
             >
-                <div
-                    class="relative flex items-center justify-center pb-10 pt-10 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start"
-                >
-                    <div class="w-full max-w-[44rem]" data-aos="fade-up">
-                        <span
-                            class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[rgba(254,242,242,0.9)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0a0a0a] shadow-[0_4px_14px_rgba(220,38,38,0.1)] backdrop-blur sm:text-[0.78rem]"
-                        >
-                            <span
-                                class="relative flex h-2 w-2 flex-none"
-                                aria-hidden="true"
-                            >
-                                <span
-                                    class="absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-70 motion-safe:animate-ping"
-                                />
-                                <span
-                                    class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626] shadow-[0_0_0_3px_rgba(220,38,38,0.18)]"
-                                />
-                            </span>
-                            <span
-                                >Available for Full-Time Roles &amp; Exciting
-                                Career Opportunities</span
-                            >
-                        </span>
+               <!-- HERO LEFT COLUMN: replaces everything above <aside> inside the grid -->
+<div class="relative flex items-center justify-center pb-10 pt-10 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start">
+    <div class="w-full max-w-[44rem]" data-aos="fade-up">
+        <span class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[rgba(254,242,242,0.9)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0a0a0a] shadow-[0_4px_14px_rgba(220,38,38,0.1)] backdrop-blur sm:text-[0.78rem]">
+            <span class="relative flex h-2 w-2 flex-none" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-70 motion-safe:animate-ping" />
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626] shadow-[0_0_0_3px_rgba(220,38,38,0.18)]" />
+            </span>
+            <span>Available for Full-Time Roles &amp; Exciting Career Opportunities</span>
+        </span>
 
-                        <p
-                            class="mb-[0.15rem] mt-[1.4rem] flex items-center gap-2 text-[0.95rem] text-[#525252] sm:mt-[1.7rem]"
-                        >
-                            Hello, I’m
-                        </p>
+        <!-- Name + profile image -->
+        <div class="mt-6 flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+                <p class="mb-[0.15rem] text-[0.95rem] text-[#525252]">Hello, I’m</p>
 
-                        <h1
-                            class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0a0a0a]"
-                        >
-                            Hubdar
-                            <span class="relative inline-block text-[#dc2626]">
-                                Ali
-                                <span
-                                    class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#dc2626]/35 via-[#ef4444]/25 to-transparent"
-                                    aria-hidden="true"
-                                />
-                            </span>
-                        </h1>
+                <h1 class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0a0a0a]">
+                    Hubdar
+                    <span class="relative inline-block text-[#dc2626]">
+                        Ali
+                        <span class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#dc2626]/35 via-[#ef4444]/25 to-transparent" aria-hidden="true" />
+                    </span>
+                </h1>
 
-                        <div
-                            class="mt-[1rem] flex flex-wrap items-center gap-x-3 gap-y-2"
-                        >
-                            <p
-                                class="text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0a0a0a]"
-                            >
-                                Full-Stack Laravel Developer
-                            </p>
-                        </div>
-                        <p
-                            class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]"
-                        >
-                            Full-Stack Laravel Developer with <strong class="font-extrabold text-[#dc2626]">4 years</strong> of experience building scalable, secure, and
-                            experience building scalable, secure, and
-                            high-performance web applications. Specialized in
-                            Laravel development, digital banking solutions,
-                            multi-tenant SaaS platforms, RESTful API
-                            development, database optimization, and AWS cloud
-                            deployments. Passionate about writing clean,
-                            maintainable code and delivering reliable software
-                            solutions that solve real-world business challenges.
-                        </p>
+                <p class="mt-4 text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0a0a0a]">
+                    Full-Stack Laravel Developer
+                </p>
+            </div>
 
-                        <!-- Primary stack highlights -->
-                        <div
-                            class="mt-3 flex flex-wrap items-center gap-2 sm:gap-2.5"
-                        >
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <i
-                                    class="devicon-laravel-original text-[0.95rem] leading-none text-[#dc2626]"
-                                    aria-hidden="true"
-                                ></i>
-                                Laravel
-                            </span>
-
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <i
-                                    class="devicon-php-plain text-[0.95rem] leading-none text-[#dc2626]"
-                                    aria-hidden="true"
-                                ></i>
-                                PHP 8+
-                            </span>
-
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <i
-                                    class="devicon-vuejs-plain text-[0.95rem] leading-none text-[#dc2626]"
-                                    aria-hidden="true"
-                                ></i>
-                                Vue.js
-                            </span>
-
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <i
-                                    class="devicon-mysql-original text-[0.95rem] leading-none text-[#dc2626]"
-                                    aria-hidden="true"
-                                ></i>
-                                MySQL
-                            </span>
-
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <svg
-                                    class="h-3.5 w-3.5 text-[#dc2626]"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect
-                                        x="2"
-                                        y="3"
-                                        width="20"
-                                        height="8"
-                                        rx="2"
-                                    />
-                                    <rect
-                                        x="2"
-                                        y="13"
-                                        width="20"
-                                        height="8"
-                                        rx="2"
-                                    />
-                                    <line x1="6" y1="7" x2="6.01" y2="7" />
-                                    <line x1="6" y1="17" x2="6.01" y2="17" />
-                                </svg>
-                                REST APIs
-                            </span>
-
-                            <span
-                                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-                            >
-                                <i
-                                    class="devicon-amazonwebservices-plain-wordmark text-[1.2rem] leading-none text-[#dc2626]"
-                                    aria-hidden="true"
-                                ></i>
-                                AWS
-                            </span>
-                        </div>
-                    </div>
+            <div class="group relative h-40 w-40 shrink-0 self-center sm:h-44 sm:w-44 xl:h-52 xl:w-52">
+                <span aria-hidden="true" class="absolute -inset-3 rounded-full bg-[#dc2626]/30 blur-2xl transition duration-500 group-hover:bg-[#dc2626]/55 motion-safe:animate-pulse" />
+                <span aria-hidden="true" class="absolute inset-0 rounded-full bg-[conic-gradient(#dc2626,#ffffff,#0a0a0a,#dc2626)] motion-safe:animate-[spin_6s_linear_infinite]" />
+                <div class="absolute inset-[5px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_24px_50px_-18px_rgba(0,0,0,0.45)] transition duration-500 group-hover:-translate-y-1">
+                    <img
+                        src="/hubadrali.jpg"
+                        alt="Hubdar Ali"
+                        class="h-full w-full object-cover object-top transition duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"
+                    />
                 </div>
+            </div>
+        </div>
+
+        <p class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]">
+            Full-Stack Laravel Developer with <strong class="font-extrabold text-[#dc2626]">4 years</strong> of experience building scalable, secure, and
+            experience building scalable, secure, and
+            high-performance web applications. Specialized in
+            Laravel development, digital banking solutions,
+            multi-tenant SaaS platforms, RESTful API
+            development, database optimization, and AWS cloud
+            deployments. Passionate about writing clean,
+            maintainable code and delivering reliable software
+            solutions that solve real-world business challenges.
+        </p>
+
+        <!-- Primary stack highlights -->
+        <div class="mt-3 flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <span
+                v-for="tech in [
+                    { name: 'Laravel', icon: 'devicon-laravel-original text-[0.95rem]' },
+                    { name: 'PHP 8+', icon: 'devicon-php-plain text-[0.95rem]' },
+                    { name: 'Vue.js', icon: 'devicon-vuejs-plain text-[0.95rem]' },
+                    { name: 'MySQL', icon: 'devicon-mysql-original text-[0.95rem]' },
+                    { name: 'REST APIs', icon: null },
+                    { name: 'AWS', icon: 'devicon-amazonwebservices-plain-wordmark text-[1.2rem]' },
+                ]"
+                :key="tech.name"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
+            >
+                <i v-if="tech.icon" :class="tech.icon" class="leading-none text-[#dc2626]" aria-hidden="true"></i>
+                <svg v-else class="h-3.5 w-3.5 text-[#dc2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="8" rx="2" />
+                    <rect x="2" y="13" width="20" height="8" rx="2" />
+                    <line x1="6" y1="7" x2="6.01" y2="7" />
+                    <line x1="6" y1="17" x2="6.01" y2="17" />
+                </svg>
+                {{ tech.name }}
+            </span>
+        </div>
+    </div>
+</div>
 
                 <aside
                     class="relative flex items-center justify-center overflow-hidden border-t border-black/10 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.92)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(220,38,38,0.08),transparent_70%)] sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0"
                     aria-label="Full-Stack Ecosystem"
                     data-aos="fade-left"
                 >
+                
                     <span
                         aria-hidden="true"
                         class="ps-float-slow pointer-events-none absolute -right-14 top-12 h-44 w-44 rounded-full bg-[#dc2626]/14 blur-3xl"

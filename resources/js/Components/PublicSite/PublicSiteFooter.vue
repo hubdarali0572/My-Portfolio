@@ -32,7 +32,7 @@ const emailHref = computed(
                         <span class="pf-avatar">
                             <span class="pf-avatar-ring" aria-hidden="true" />
                             <img
-                                src="/hubdar.jpeg"
+                                src="/hubadrali.jpg"
                                 :alt="profile.name"
                                 class="pf-avatar-img"
                             />
