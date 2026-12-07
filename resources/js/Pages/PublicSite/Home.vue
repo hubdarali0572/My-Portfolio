@@ -77,63 +77,35 @@ onUnmounted(() => {
 <template>
     <PublicSiteLayout>
         <!-- Floating contact rail (desktop) -->
-        <nav
-            class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 transition-all duration-500 xl:flex motion-reduce:transition-none"
-            :class="
-                contactInView
-                    ? 'pointer-events-none translate-x-8 opacity-0'
-                    : 'pointer-events-auto translate-x-0 opacity-100'
-            "
-            aria-label="Quick contact links"
+      <nav
+    class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 transition-all duration-500 xl:flex motion-reduce:transition-none"
+    :class="
+        contactInView
+            ? 'pointer-events-none translate-x-8 opacity-0'
+            : 'pointer-events-auto translate-x-0 opacity-100'
+    "
+    aria-label="Quick contact links"
+>
+    <a
+        v-for="link in [
+            { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/hubdaraligopang' },
+            { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/923004854177' },
+            { label: 'Email', icon: 'mail', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=hubdar.dev0572@gmail.com&su=Hello%20Hubdar' },
+        ]"
+        :key="link.label"
+        :href="link.href"
+        :aria-label="link.label"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dc2626] bg-[#dc2626] text-white shadow-[0_10px_22px_rgba(220,38,38,0.35)] transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:bg-white hover:text-[#dc2626] hover:shadow-[0_14px_28px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 [&_svg]:!text-white [&_svg]:!stroke-current [&_svg_*]:!stroke-current hover:[&_svg]:!text-[#dc2626]"
+    >
+        <PublicIcon :name="link.icon" class="h-[1.05rem] w-[1.05rem]" />
+        <span
+            class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+            >{{ link.label }}</span
         >
-            <a
-                href="https://www.linkedin.com/in/hubdaraligopang"
-                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-            >
-                <PublicIcon
-                    name="linkedin"
-                    class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
-                />
-                <span
-                    class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                    >LinkedIn</span
-                >
-            </a>
-            <a
-                href="https://wa.me/923004854177"
-                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-            >
-                <PublicIcon
-                    name="whatsapp"
-                    class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
-                />
-                <span
-                    class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                    >WhatsApp</span
-                >
-            </a>
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=hubdar.dev0572@gmail.com&su=Hello%20Hubdar"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:bg-[#dc2626] hover:text-white hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100"
-            aria-label="Email"
-        >
-            <PublicIcon
-                name="mail"
-                class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
-            />
-            <span
-                class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-            >Email</span>
-        </a>
-        </nav>
+    </a>
+</nav>
 
         <!-- Floating contact rail (compact / mobile) -->
         <nav
@@ -168,7 +140,7 @@ onUnmounted(() => {
              ================================================================ -->
         <section
             id="home"
-            class="relative isolate overflow-hidden bg-white px-5"
+            class="relative isolate overflow-hidden bg-white"
         >
             <span
                 aria-hidden="true"
@@ -201,10 +173,10 @@ onUnmounted(() => {
                 class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-white"
             />
             <div
-                class="relative mx-auto grid w-full max-w-[1300px] min-h-0 lg:min-h-[40rem] lg:grid-cols-3"
+                class="relative mx-auto grid w-full max-w-[1300px] min-h-0 px-[clamp(1rem,4vw,2rem)] lg:min-h-[40rem] lg:grid-cols-3"
             >
                 <div
-                    class="relative flex items-center justify-center px-5 pb-10 pt-10 sm:px-7 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start lg:px-16"
+                    class="relative flex items-center justify-center pb-10 pt-10 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start"
                 >
                     <div class="w-full max-w-[44rem]" data-aos="fade-up">
                         <span
@@ -360,7 +332,7 @@ onUnmounted(() => {
                 </div>
 
                 <aside
-                    class="relative flex items-center justify-center overflow-hidden border-t border-black/10 px-5 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.92)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(220,38,38,0.08),transparent_70%)] sm:px-7 sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0 lg:px-5"
+                    class="relative flex items-center justify-center overflow-hidden border-t border-black/10 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.92)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(220,38,38,0.08),transparent_70%)] sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0"
                     aria-label="Full-Stack Ecosystem"
                     data-aos="fade-left"
                 >
@@ -1767,7 +1739,7 @@ onUnmounted(() => {
             />
 
             <div
-                class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]"
+                class="relative mx-auto w-full max-w-[1300px] px-[clamp(1rem,4vw,2rem)]"
             >
                 <header
                     class="mb-[clamp(2rem,4vw,3rem)] flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
@@ -2888,7 +2860,7 @@ onUnmounted(() => {
             />
 
             <div
-                class="relative mx-auto w-full max-w-[1120px] px-[clamp(1rem,4vw,2rem)]"
+                class="relative mx-auto w-full max-w-[1300px] px-[clamp(1rem,4vw,2rem)]"
             >
                 <header
                     class="mb-[clamp(2rem,4vw,3rem)] max-w-[46rem]"
@@ -3550,7 +3522,7 @@ onUnmounted(() => {
             />
 
             <div
-                class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]"
+                class="relative mx-auto w-full max-w-[1300px] px-[clamp(1rem,4vw,2rem)]"
             >
                 <header
                     class="mx-auto mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem] text-center"
@@ -4062,7 +4034,7 @@ onUnmounted(() => {
                 class="ps-float-slow pointer-events-none absolute right-[12%] top-[56%] -z-10 h-1.5 w-1.5 rounded-full bg-[#0a0a0a]/30"
             />
             <div
-                class="relative mx-auto w-full max-w-[1180px] px-[clamp(1rem,4vw,2rem)]"
+                class="relative mx-auto w-full max-w-[1300px] px-[clamp(1rem,4vw,2rem)]"
             >
                 <header
                     class="mx-auto mb-[clamp(1.75rem,3.5vw,2.75rem)] max-w-[46rem] text-center"
@@ -5132,7 +5104,7 @@ onUnmounted(() => {
             />
 
             <div
-                class="relative mx-auto w-full max-w-[1200px] px-[clamp(1rem,4vw,2rem)]"
+                class="relative mx-auto w-full max-w-[1300px] px-[clamp(1rem,4vw,2rem)]"
             >
                 <div class="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
                     <!-- Contact panel -->

@@ -15,7 +15,7 @@ export const profile = {
     currentEmployer: "SmartAi Soft, Lahore",
     availability: "Available for Full-time Roles & Contracts",
     experience: "3+",
-    cvUrl: "/files/hubdar-ali-cv.pdf",
+    cvUrl: "/HubdarAli_CV.docx",
     github: "https://github.com/hubdaraligopang",
     linkedin: "https://www.linkedin.com/in/hubdarali0572",
 };

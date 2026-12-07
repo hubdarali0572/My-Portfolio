@@ -51,7 +51,7 @@
     --ps-topbar: 2.25rem;
     --ps-nav: 5.25rem;
     --ps-hero-height: 36rem;
-    --ps-container: 72rem;
+    --ps-container: 1300px;
     --ps-focus: 0 0 0 3px rgba(220, 38, 38, 0.28);
 
     min-height: 100vh;
