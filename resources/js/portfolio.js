@@ -6,10 +6,10 @@ export const profile = {
     initials: "HA",
     role: "Full-Stack Laravel Developer",
     shortRole: "Full-Stack Laravel Developer",
-    email: "hubdaraligopang0572@gmail.com",
-    phone: "+92 300 0000000",
-    phoneHref: "+923128573570",
-    whatsapp: "923128573570",
+    email: "hubdar.dev0572@gmail.com",
+    phone: "+92 300 4854177",
+    phoneHref: "+923004854177",
+    whatsapp: "923004854177",
     location: "Lahore, Pakistan",
     nationality: "Pakistani",
     currentEmployer: "SmartAi Soft, Lahore",
@@ -17,7 +17,7 @@ export const profile = {
     experience: "3+",
     cvUrl: "/files/hubdar-ali-cv.pdf",
     github: "https://github.com/hubdaraligopang",
-    linkedin: "https://www.linkedin.com/in/hubdaraligopang",
+    linkedin: "https://www.linkedin.com/in/hubdarali0572",
 };
 
 export const navItems = [
@@ -31,11 +31,6 @@ export const navItems = [
 ].map((item) => ({ ...item, href: `#${item.id}` }));
 
 export const socialLinks = [
-    {
-        name: "GitHub",
-        icon: "github",
-        href: profile.github,
-    },
     {
         name: "LinkedIn",
         icon: "linkedin",

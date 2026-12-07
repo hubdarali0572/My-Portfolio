@@ -87,22 +87,6 @@ onUnmounted(() => {
             aria-label="Quick contact links"
         >
             <a
-                href="https://github.com/hubdaraligopang"
-                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#0a0a0a] hover:shadow-[0_14px_28px_rgba(0,0,0,0.28)]"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-            >
-                <PublicIcon
-                    name="github"
-                    class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
-                />
-                <span
-                    class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                    >GitHub</span
-                >
-            </a>
-            <a
                 href="https://www.linkedin.com/in/hubdaraligopang"
                 class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
                 target="_blank"
@@ -119,7 +103,7 @@ onUnmounted(() => {
                 >
             </a>
             <a
-                href="https://wa.me/923000000000"
+                href="https://wa.me/923004854177"
                 class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -134,20 +118,21 @@ onUnmounted(() => {
                     >WhatsApp</span
                 >
             </a>
-            <a
-                href="mailto:hubdaraligopang0572@gmail.com"
-                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 hover:bg-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)]"
-                aria-label="Email"
-            >
-                <PublicIcon
-                    name="mail"
-                    class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
-                />
-                <span
-                    class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                    >Email</span
-                >
-            </a>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=hubdar.dev0572@gmail.com&su=Hello%20Hubdar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#262626] shadow-[0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md transition-[transform,background-color,color,border-color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:border-transparent hover:bg-[#dc2626] hover:text-white hover:shadow-[0_14px_28px_rgba(220,38,38,0.34)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100"
+            aria-label="Email"
+        >
+            <PublicIcon
+                name="mail"
+                class="h-[1.05rem] w-[1.05rem] group-hover:text-white"
+            />
+            <span
+                class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+            >Email</span>
+        </a>
         </nav>
 
         <!-- Floating contact rail (compact / mobile) -->
@@ -170,7 +155,7 @@ onUnmounted(() => {
                 <PublicIcon name="whatsapp" class="h-[1.15rem] w-[1.15rem]" />
             </a>
             <a
-                href="mailto:hubdaraligopang0572@gmail.com"
+                href="mailto:hubdar.dev0572@gmail.com"
                 class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e5e5] bg-white/95 text-[#0a0a0a] shadow-[0_10px_24px_rgba(0,0,0,0.16)] backdrop-blur-md transition-transform duration-200 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transform-none"
                 aria-label="Email"
             >
@@ -370,64 +355,6 @@ onUnmounted(() => {
                                 ></i>
                                 AWS
                             </span>
-                        </div>
-
-                        <div class="mt-6 flex flex-wrap gap-[0.6rem] sm:gap-3">
-                            <!-- Download CV -->
-                            <a
-                                href="/files/hubdar-ali-cv.pdf"
-                                download
-                                class="group relative rounded-full inline-flex h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap border border-white/10 bg-gradient-to-b from-[#232323] to-[#0a0a0a] px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-white shadow-[0_10px_22px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#dc2626]/60 hover:shadow-[0_18px_34px_rgba(0,0,0,0.32),0_0_0_1px_rgba(220,38,38,0.35)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
-                            >
-                                <!-- shine sweep -->
-                                <span
-                                    aria-hidden="true"
-                                    class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[130%] group-hover:opacity-100"
-                                />
-                                <PublicIcon
-                                    name="download"
-                                    class="relative h-4 w-4 text-white transition-transform duration-300 group-hover:translate-y-0.5"
-                                />
-                                <span class="relative text-white"
-                                    >Download CV</span
-                                >
-                            </a>
-
-                            <!-- Hire Me -->
-                            <a
-                                href="#contact"
-                                class="group relative inline-flex rounded-full h-[2.9rem] flex-1 basis-[calc(50%-0.3rem)] select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap border border-white/15 bg-gradient-to-b from-[#ef4444] to-[#b91c1c] px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-white shadow-[0_10px_24px_rgba(220,38,38,0.35),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(220,38,38,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:flex-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
-                            >
-                                <!-- shine sweep -->
-                                <span
-                                    aria-hidden="true"
-                                    class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[130%] group-hover:opacity-100"
-                                />
-                                <PublicIcon
-                                    name="send"
-                                    class="relative h-4 w-4 text-white transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:rotate-12"
-                                />
-                                <span class="relative text-white">Hire Me</span>
-                            </a>
-
-                            <!-- View Projects -->
-                            <a
-                                href="#projects"
-                                class="group relative inline-flex rounded-full h-[2.9rem] basis-full select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap border border-[#d4d4d4] bg-white px-[0.9rem] text-[0.9rem] font-semibold leading-none tracking-wide text-[#0a0a0a] shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#dc2626] hover:shadow-[0_14px_28px_rgba(220,38,38,0.25)] active:translate-y-0 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none sm:basis-auto sm:px-5 max-[380px]:!basis-full"
-                            >
-                                <!-- slide fill -->
-                                <span
-                                    aria-hidden="true"
-                                    class="absolute inset-0 -translate-x-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] transition-transform duration-300 ease-out group-hover:translate-x-0"
-                                />
-                                <span class="relative group-hover:text-white"
-                                    >View Projects</span
-                                >
-                                <PublicIcon
-                                    name="arrow"
-                                    class="relative h-4 w-4 group-hover:text-white transition-transform duration-300 ease-out group-hover:translate-x-1.5"
-                                />
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -5275,48 +5202,51 @@ onUnmounted(() => {
                                 freelance builds.
                             </p>
 
-                         
-<div class="relative mt-5 grid w-full grid-cols-1 gap-[0.55rem]">
-    <!-- Email Card -->
-    <a
-        href="mailto:hubdarali.dev0572@gmail.com"
-        class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-    >
-        <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
-            <PublicIcon name="mail" class="h-4 w-4" />
-        </span>
+                                                    
+                            <div class="relative mt-5 grid w-full grid-cols-1 gap-[0.55rem]">
+                                <!-- Email Card -->
+                            <a
+                                href="https://mail.google.com/mail/?view=cm&fs=1&to=hubdarali.dev0572@gmail.com&su=Hello%20Hubdar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                aria-label="Email hubdarali.dev0572@gmail.com"
+                            >
+                                <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
+                                    <PublicIcon name="mail" class="h-4 w-4" />
+                                </span>
 
-        <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">
-            hubdarali.dev0572@gmail.com
-        </span>
+                                <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">
+                                    hubdarali.dev0572@gmail.com
+                                </span>
 
-        <PublicIcon
-            name="arrow"
-            class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
-        />
-    </a>
+                                <PublicIcon
+                                    name="arrow"
+                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                />
+                            </a>
 
-    <!-- WhatsApp Card -->
-    <a
-        href="https://wa.me/923004854177"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-    >
-        <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
-            <PublicIcon name="whatsapp" class="h-4 w-4" />
-        </span>
+                                <!-- WhatsApp Card -->
+                                <a
+                                    href="https://wa.me/923004854177"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                >
+                                    <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
+                                        <PublicIcon name="whatsapp" class="h-4 w-4" />
+                                    </span>
 
-        <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white">
-            +92 300 4854 177
-        </span>
+                                    <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white">
+                                        +92 300 4854 177
+                                    </span>
 
-        <PublicIcon
-            name="arrow"
-            class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
-        />
-    </a>
-</div>
+                                    <PublicIcon
+                                        name="arrow"
+                                        class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                    />
+                                </a>
+                            </div>
 
                         </div>
                     </div>
@@ -5427,7 +5357,7 @@ onUnmounted(() => {
                                             for="contact-phone"
                                             class="mb-[0.4rem] block text-[0.66rem] font-bold uppercase tracking-[0.08em] text-[#d4d4d4]"
                                         >
-                                            Phone / WhatsApp
+                                            WhatsApp
                                         </label>
                                         <input
                                             id="contact-phone"

@@ -27,13 +27,12 @@ return new class extends Migration
             $table->string('satisfaction_rate')->default('100%');
             $table->string('location')->default('Hyderabad, Sindh, Pakistan');
             $table->string('timezone')->default('GMT+5 (PKT) — Flexible for US/UK/EU hours');
-            $table->string('email')->default('hubdaraligopang0572@gmail.com');
-            $table->string('phone')->default('+92 300 0000000');
-            $table->string('whatsapp')->default('923000000000');
+            $table->string('email')->default('hubdar.dev0572@gmail.com');
+            $table->string('phone')->default('+92 300 4854177');
+            $table->string('whatsapp')->default('923004854177');
             $table->string('cv_url')->nullable()->default('/files/hubdar-ali-gopang-cv.pdf');
             $table->string('github_url')->nullable()->default('https://github.com/hubdaraligopang');
-            $table->string('linkedin_url')->nullable()->default('https://www.linkedin.com/in/hubdaraligopang');
-            $table->string('twitter_url')->nullable()->default('https://twitter.com');
+            $table->string('linkedin_url')->nullable()->default('https://www.linkedin.com/in/hubdarali0572');
             $table->text('bio_short')->nullable();
             $table->longText('about_narrative')->nullable();
             $table->json('goals')->nullable();
