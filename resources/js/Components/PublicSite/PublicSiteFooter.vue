@@ -44,7 +44,7 @@ const emailHref = computed(
                     </Link>
 
                     <p class="pf-note">
-                        {{ profile.role }} with 3+ years of experience building
+                        {{ profile.role }} with 4 years of experience building
                         digital banking apps, multi-tenant SaaS platforms,
                         REST APIs, and AWS deployments.
                     </p>
@@ -114,12 +114,6 @@ const emailHref = computed(
                         </li>
                     </ul>
                 </div>
-            </div>
-
-            <div class="ps-footer-bottom pf-bottom">
-                <p class="pf-copyright">
-                    © {{ year }} {{ profile.name }}. All rights reserved.
-                </p>
             </div>
         </div>
     </footer>

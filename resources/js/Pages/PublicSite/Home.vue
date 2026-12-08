@@ -6,9 +6,6 @@ import PublicIcon from "@/Components/PublicSite/PublicIcon.vue";
 
 const page = usePage();
 
-/* Project filter (interactive only) */
-const activeFilter = ref("All");
-
 /* Skill bars animate once when the section scrolls into view */
 const skillsInView = ref(false);
 let skillsObserver;
@@ -77,35 +74,47 @@ onUnmounted(() => {
 <template>
     <PublicSiteLayout>
         <!-- Floating contact rail (desktop) -->
-      <nav
-    class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 transition-all duration-500 xl:flex motion-reduce:transition-none"
-    :class="
-        contactInView
-            ? 'pointer-events-none translate-x-8 opacity-0'
-            : 'pointer-events-auto translate-x-0 opacity-100'
-    "
-    aria-label="Quick contact links"
->
-    <a
-        v-for="link in [
-            { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/hubdaraligopang' },
-            { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/923004854177' },
-            { label: 'Email', icon: 'mail', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=hubdar.dev0572@gmail.com&su=Hello%20Hubdar' },
-        ]"
-        :key="link.label"
-        :href="link.href"
-        :aria-label="link.label"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dc2626] bg-[#dc2626] text-white shadow-[0_10px_22px_rgba(220,38,38,0.35)] transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:bg-white hover:text-[#dc2626] hover:shadow-[0_14px_28px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 [&_svg]:!text-white [&_svg]:!stroke-current [&_svg_*]:!stroke-current hover:[&_svg]:!text-[#dc2626]"
-    >
-        <PublicIcon :name="link.icon" class="h-[1.05rem] w-[1.05rem]" />
-        <span
-            class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-            >{{ link.label }}</span
+        <nav
+            class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 transition-all duration-500 xl:flex motion-reduce:transition-none"
+            :class="
+                contactInView
+                    ? 'pointer-events-none translate-x-8 opacity-0'
+                    : 'pointer-events-auto translate-x-0 opacity-100'
+            "
+            aria-label="Quick contact links"
         >
-    </a>
-</nav>
+            <a
+                v-for="link in [
+                    {
+                        label: 'LinkedIn',
+                        icon: 'linkedin',
+                        href: 'https://www.linkedin.com/in/hubdaraligopang',
+                    },
+                    {
+                        label: 'WhatsApp',
+                        icon: 'whatsapp',
+                        href: 'https://wa.me/923004854177',
+                    },
+                    {
+                        label: 'Email',
+                        icon: 'mail',
+                        href: 'https://mail.google.com/mail/?view=cm&fs=1&to=hubdar.dev0572@gmail.com&su=Hello%20Hubdar',
+                    },
+                ]"
+                :key="link.label"
+                :href="link.href"
+                :aria-label="link.label"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dc2626] bg-[#dc2626] text-white shadow-[0_10px_22px_rgba(220,38,38,0.35)] transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-x-1 hover:scale-105 hover:bg-white hover:text-[#dc2626] hover:shadow-[0_14px_28px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:scale-100 [&_svg]:!text-white [&_svg]:!stroke-current [&_svg_*]:!stroke-current hover:[&_svg]:!text-[#dc2626]"
+            >
+                <PublicIcon :name="link.icon" class="h-[1.05rem] w-[1.05rem]" />
+                <span
+                    class="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0a0a0a] px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-white opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-[opacity,transform] duration-200 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    >{{ link.label }}</span
+                >
+            </a>
+        </nav>
 
         <!-- Floating contact rail (compact / mobile) -->
         <nav
@@ -138,10 +147,7 @@ onUnmounted(() => {
         <!-- ================================================================
              01. HERO
              ================================================================ -->
-        <section
-            id="home"
-            class="relative isolate overflow-hidden bg-white"
-        >
+      <section id="home" class="relative isolate overflow-hidden bg-white">
             <span
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f5f5f5_0%,#ffffff_55%)]"
@@ -175,93 +181,185 @@ onUnmounted(() => {
             <div
                 class="relative mx-auto grid w-full max-w-[1300px] min-h-0 px-[clamp(1rem,4vw,2rem)] lg:min-h-[40rem] lg:grid-cols-3"
             >
-               <!-- HERO LEFT COLUMN: replaces everything above <aside> inside the grid -->
-<div class="relative flex items-center justify-center pb-10 pt-10 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start">
-    <div class="w-full max-w-[44rem]" data-aos="fade-up">
-        <span class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[rgba(254,242,242,0.9)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0a0a0a] shadow-[0_4px_14px_rgba(220,38,38,0.1)] backdrop-blur sm:text-[0.78rem]">
-            <span class="relative flex h-2 w-2 flex-none" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-70 motion-safe:animate-ping" />
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626] shadow-[0_0_0_3px_rgba(220,38,38,0.18)]" />
-            </span>
-            <span>Available for Full-Time Roles &amp; Exciting Career Opportunities</span>
-        </span>
+                <!-- HERO LEFT COLUMN: replaces everything above <aside> inside the grid -->
+                <div
+                    class="relative flex items-center justify-center pb-10 pt-10 sm:pb-12 sm:pt-12 lg:col-span-2 lg:justify-start"
+                >
+                    <div class="w-full max-w-[44rem]" data-aos="fade-up">
+                        <span
+                            class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(220,38,38,0.28)] bg-[rgba(254,242,242,0.9)] px-[0.9rem] py-[0.45rem] text-[0.72rem] font-semibold leading-[1.3] text-[#0a0a0a] shadow-[0_4px_14px_rgba(220,38,38,0.1)] backdrop-blur sm:text-[0.78rem]"
+                        >
+                            <span
+                                class="relative flex h-2 w-2 flex-none"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class="absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-70 motion-safe:animate-ping"
+                                />
+                                <span
+                                    class="relative inline-flex h-2 w-2 rounded-full bg-[#dc2626] shadow-[0_0_0_3px_rgba(220,38,38,0.18)]"
+                                />
+                            </span>
+                            <span
+                                >Available for Full-Time Roles &amp; Exciting
+                                Career Opportunities</span
+                            >
+                        </span>
 
-        <!-- Name + profile image -->
-        <div class="mt-6 flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div class="min-w-0">
-                <p class="mb-[0.15rem] text-[0.95rem] text-[#525252]">Hello, I’m</p>
+                        <!-- Name + profile image -->
+                        <div
+                            class="mt-6 flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between"
+                        >
+                            <div class="min-w-0">
+                                <p
+                                    class="mb-[0.15rem] text-[0.95rem] text-[#525252]"
+                                >
+                                    Hello, I’m
+                                </p>
 
-                <h1 class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0a0a0a]">
-                    Hubdar
-                    <span class="relative inline-block text-[#dc2626]">
-                        Ali
-                        <span class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#dc2626]/35 via-[#ef4444]/25 to-transparent" aria-hidden="true" />
-                    </span>
-                </h1>
+                                <h1
+                                    class="m-0 text-[clamp(2.9rem,5.2vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0a0a0a]"
+                                >
+                                    Hubdar
+                                    <span
+                                        class="relative inline-block text-[#dc2626]"
+                                    >
+                                        Ali
+                                        <span
+                                            class="absolute inset-x-0 -bottom-[0.08em] h-[0.14em] rounded-full bg-gradient-to-r from-[#dc2626]/35 via-[#ef4444]/25 to-transparent"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                </h1>
 
-                <p class="mt-4 text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0a0a0a]">
-                    Full-Stack Laravel Developer
-                </p>
-            </div>
+                                <p
+                                    class="mt-4 text-[clamp(1.15rem,1.7vw,1.4rem)] font-bold tracking-[-0.01em] text-[#0a0a0a]"
+                                >
+                                    Full-Stack Laravel Developer
+                                </p>
+                            </div>
 
-            <div class="group relative h-40 w-40 shrink-0 self-center sm:h-44 sm:w-44 xl:h-52 xl:w-52">
-                <span aria-hidden="true" class="absolute -inset-3 rounded-full bg-[#dc2626]/30 blur-2xl transition duration-500 group-hover:bg-[#dc2626]/55 motion-safe:animate-pulse" />
-                <span aria-hidden="true" class="absolute inset-0 rounded-full bg-[conic-gradient(#dc2626,#ffffff,#0a0a0a,#dc2626)] motion-safe:animate-[spin_6s_linear_infinite]" />
-                <div class="absolute inset-[5px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_24px_50px_-18px_rgba(0,0,0,0.45)] transition duration-500 group-hover:-translate-y-1">
-                    <img
-                        src="/hubadrali.jpg"
-                        alt="Hubdar Ali"
-                        class="h-full w-full object-cover object-top transition duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"
-                    />
+                            <div
+                                class="group relative h-40 w-40 shrink-0 self-center sm:h-44 sm:w-44 xl:h-52 xl:w-52"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="absolute -inset-3 rounded-full bg-[#dc2626]/30 blur-2xl transition duration-500 group-hover:bg-[#dc2626]/55 motion-safe:animate-pulse"
+                                />
+                                <span
+                                    aria-hidden="true"
+                                    class="absolute inset-0 rounded-full bg-[conic-gradient(#dc2626,#ffffff,#0a0a0a,#dc2626)] motion-safe:animate-[spin_6s_linear_infinite]"
+                                />
+                                <div
+                                    class="absolute inset-[5px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_24px_50px_-18px_rgba(0,0,0,0.45)] transition duration-500 group-hover:-translate-y-1"
+                                >
+                                    <img
+                                        src="/hubadrali.jpg"
+                                        alt="Hubdar Ali"
+                                        class="h-full w-full object-cover object-top transition duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <p
+                            class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]"
+                        >
+                            Full-Stack Laravel Developer with
+                            <strong class="font-extrabold text-[#dc2626]"
+                                >4 years</strong
+                            >
+                            of experience building scalable, secure, and
+                            experience building scalable, secure, and
+                            high-performance web applications. Specialized in
+                            Laravel development, digital banking solutions,
+                            multi-tenant SaaS platforms, RESTful API
+                            development, database optimization, and AWS cloud
+                            deployments. Passionate about writing clean,
+                            maintainable code and delivering reliable software
+                            solutions that solve real-world business challenges.
+                        </p>
+
+                        <!-- Primary stack highlights (left → right fill on hover) -->
+                        <div
+                            class="mt-3 flex flex-wrap items-center gap-2 sm:gap-2.5"
+                        >
+                            <span
+                                v-for="tech in [
+                                    {
+                                        name: 'Laravel',
+                                        icon: 'devicon-laravel-original text-[0.95rem]',
+                                    },
+                                    {
+                                        name: 'PHP 8+',
+                                        icon: 'devicon-php-plain text-[0.95rem]',
+                                    },
+                                    {
+                                        name: 'Vue.js',
+                                        icon: 'devicon-vuejs-plain text-[0.95rem]',
+                                    },
+                                    {
+                                        name: 'MySQL',
+                                        icon: 'devicon-mysql-original text-[0.95rem]',
+                                    },
+                                    { name: 'REST APIs', icon: null },
+                                    {
+                                        name: 'AWS',
+                                        icon: 'devicon-amazonwebservices-plain-wordmark text-[1.2rem]',
+                                    },
+                                ]"
+                                :key="tech.name"
+                                class="group/chip relative isolate inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-700 ease-in-out hover:-translate-y-0.5 hover:border-[#dc2626] hover:text-white hover:shadow-[0_10px_20px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#dc2626] to-[#991b1b] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/chip:scale-x-100 motion-reduce:transition-none"
+                                />
+                                <i
+                                    v-if="tech.icon"
+                                    :class="tech.icon"
+                                    class="leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/chip:scale-110 group-hover/chip:text-white motion-reduce:transition-none"
+                                    aria-hidden="true"
+                                ></i>
+                                <svg
+                                    v-else
+                                    class="h-3.5 w-3.5 text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/chip:scale-110 group-hover/chip:text-white motion-reduce:transition-none"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="2"
+                                        y="3"
+                                        width="20"
+                                        height="8"
+                                        rx="2"
+                                    />
+                                    <rect
+                                        x="2"
+                                        y="13"
+                                        width="20"
+                                        height="8"
+                                        rx="2"
+                                    />
+                                    <line x1="6" y1="7" x2="6.01" y2="7" />
+                                    <line x1="6" y1="17" x2="6.01" y2="17" />
+                                </svg>
+                                {{ tech.name }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <p class="mt-[1rem] max-w-[42rem] text-[clamp(0.95rem,1.15vw,1.05rem)] leading-[1.7] text-[#404040]">
-            Full-Stack Laravel Developer with <strong class="font-extrabold text-[#dc2626]">4 years</strong> of experience building scalable, secure, and
-            experience building scalable, secure, and
-            high-performance web applications. Specialized in
-            Laravel development, digital banking solutions,
-            multi-tenant SaaS platforms, RESTful API
-            development, database optimization, and AWS cloud
-            deployments. Passionate about writing clean,
-            maintainable code and delivering reliable software
-            solutions that solve real-world business challenges.
-        </p>
-
-        <!-- Primary stack highlights -->
-        <div class="mt-3 flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <span
-                v-for="tech in [
-                    { name: 'Laravel', icon: 'devicon-laravel-original text-[0.95rem]' },
-                    { name: 'PHP 8+', icon: 'devicon-php-plain text-[0.95rem]' },
-                    { name: 'Vue.js', icon: 'devicon-vuejs-plain text-[0.95rem]' },
-                    { name: 'MySQL', icon: 'devicon-mysql-original text-[0.95rem]' },
-                    { name: 'REST APIs', icon: null },
-                    { name: 'AWS', icon: 'devicon-amazonwebservices-plain-wordmark text-[1.2rem]' },
-                ]"
-                :key="tech.name"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-white/90 px-2.5 py-1 text-[0.72rem] font-semibold text-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur transition-[transform,color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#dc2626]/40 hover:text-[#dc2626] hover:shadow-[0_8px_18px_rgba(220,38,38,0.12)]"
-            >
-                <i v-if="tech.icon" :class="tech.icon" class="leading-none text-[#dc2626]" aria-hidden="true"></i>
-                <svg v-else class="h-3.5 w-3.5 text-[#dc2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="3" width="20" height="8" rx="2" />
-                    <rect x="2" y="13" width="20" height="8" rx="2" />
-                    <line x1="6" y1="7" x2="6.01" y2="7" />
-                    <line x1="6" y1="17" x2="6.01" y2="17" />
-                </svg>
-                {{ tech.name }}
-            </span>
-        </div>
-    </div>
-</div>
 
                 <aside
                     class="relative flex items-center justify-center overflow-hidden border-t border-black/10 pb-10 pt-1 backdrop-blur-[10px] [background-color:rgba(255,255,255,0.92)] [background-image:radial-gradient(22rem_18rem_at_100%_0%,rgba(220,38,38,0.08),transparent_70%)] sm:pb-12 sm:pt-9 lg:col-span-1 lg:border-l lg:border-t-0"
                     aria-label="Full-Stack Ecosystem"
                     data-aos="fade-left"
                 >
-                
                     <span
                         aria-hidden="true"
                         class="ps-float-slow pointer-events-none absolute -right-14 top-12 h-44 w-44 rounded-full bg-[#dc2626]/14 blur-3xl"
@@ -458,10 +556,14 @@ onUnmounted(() => {
                                 <!-- Row 1 -->
                                 <div class="grid grid-cols-3 gap-[0.4rem]">
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-bootstrap-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-bootstrap-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -470,10 +572,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-javascript-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-javascript-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -482,10 +588,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-jquery-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-jquery-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -497,10 +607,14 @@ onUnmounted(() => {
                                 <!-- Row 2 -->
                                 <div class="grid grid-cols-2 gap-[0.4rem]">
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-github-original shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-github-original shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -509,10 +623,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-docker-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-docker-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -521,10 +639,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-postman-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-postman-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -533,10 +655,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <i
-                                            class="devicon-google-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="devicon-google-plain shrink-0 text-[0.95rem] leading-none text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             aria-hidden="true"
                                         ></i>
                                         <span class="min-w-0 truncate"
@@ -548,10 +674,14 @@ onUnmounted(() => {
                                 <!-- Row 3 -->
                                 <div class="grid grid-cols-2 gap-[0.4rem]">
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <svg
-                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             viewBox="0 0 24 24"
                                             fill="none"
                                             stroke="currentColor"
@@ -577,10 +707,14 @@ onUnmounted(() => {
                                     </span>
 
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <svg
-                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             viewBox="0 0 24 24"
                                             fill="none"
                                             stroke="currentColor"
@@ -612,10 +746,14 @@ onUnmounted(() => {
                                 <!-- Row 4 -->
                                 <div class="grid grid-cols-1 gap-[0.4rem]">
                                     <span
-                                        class="group inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:text-white hover:[background:linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
+                                        class="group/tool relative isolate inline-flex min-h-[1.95rem] min-w-0 items-center justify-center gap-[0.4rem] overflow-hidden whitespace-nowrap rounded-full border border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(90deg,#0a0a0a,#dc2626)_border-box] px-[0.55rem] py-1 text-[0.7rem] font-medium text-[#171717] shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-[transform,box-shadow,color] duration-700 ease-in-out hover:-translate-y-0.5 hover:text-white hover:shadow-[0_8px_16px_rgba(220,38,38,0.28)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-[380px]:px-[0.45rem] max-[380px]:text-[0.66rem]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/tool:scale-x-100 motion-reduce:transition-none"
+                                        />
                                         <svg
-                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-colors duration-200 group-hover:text-white"
+                                            class="h-[0.95rem] w-[0.95rem] shrink-0 text-[#dc2626] transition-[color,transform] duration-700 ease-in-out group-hover/tool:scale-110 group-hover/tool:text-white motion-reduce:transition-none"
                                             viewBox="0 0 24 24"
                                             fill="none"
                                             stroke="currentColor"
@@ -728,7 +866,7 @@ onUnmounted(() => {
                         <strong class="text-[#dc2626]"
                             >SmartAi Soft, Lahore,</strong
                         >
-                        with <strong class="text-[#dc2626]">4 years</strong>of
+                        with <strong class="text-[#dc2626]">4 years</strong> of
                         experience building secure, scalable, and
                         high-performance web applications. I specialize in
                         Laravel, PHP, API development, multi-tenant SaaS
@@ -776,7 +914,9 @@ onUnmounted(() => {
                                     </span>
                                 </span>
 
-                                <div class="min-w-0 flex-1">
+                                <div
+                                    class="min-w-0 flex-1 max-[429px]:min-w-[7rem]"
+                                >
                                     <h3
                                         class="m-0 text-xl font-extrabold tracking-tight text-neutral-950"
                                     >
@@ -817,8 +957,12 @@ onUnmounted(() => {
                                     class="m-0 max-w-[68ch] border-l-4 border-red-600 pl-4 text-base font-medium leading-relaxed text-neutral-900"
                                 >
                                     I'm Hubdar Ali, a Full-Stack Laravel
-                                    Developer based in Lahore, Pakistan, with <strong class="font-extrabold text-[#dc2626]">4 years</strong>
-                                       of experience building scalable web
+                                    Developer based in Lahore, Pakistan, with
+                                    <strong
+                                        class="font-extrabold text-[#dc2626]"
+                                        >4 years</strong
+                                    >
+                                    of experience building scalable web
                                     applications, secure REST APIs, and dynamic
                                     business solutions. I specialize in Laravel
                                     development, backend architecture, database
@@ -854,456 +998,6 @@ onUnmounted(() => {
                                     Hostinger, GoDaddy, and Render.
                                 </p>
                             </div>
-
-                            <!-- Live websites -->
-                            <section>
-                                <div
-                                    class="flex flex-wrap items-end justify-between gap-2"
-                                >
-                                    <div>
-                                        <h4
-                                            class="m-0 flex items-center gap-2 text-sm font-bold text-neutral-950"
-                                        >
-                                            <span
-                                                class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-red-50 text-red-600"
-                                            >
-                                                <svg
-                                                    class="h-3.5 w-3.5"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    aria-hidden="true"
-                                                >
-                                                    <circle
-                                                        cx="12"
-                                                        cy="12"
-                                                        r="10"
-                                                    />
-                                                    <path d="M2 12h20" />
-                                                    <path
-                                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                                                    />
-                                                </svg>
-                                            </span>
-                                            Live websites delivered
-                                            <span
-                                                class="rounded-full bg-red-600 px-2 py-0.5 text-[0.68rem] font-bold leading-none text-white"
-                                                >12</span
-                                            >
-                                        </h4>
-                                        <p
-                                            class="m-0 mt-1 text-xs text-neutral-500"
-                                        >
-                                            Select a project to open the live
-                                            site in a new tab.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3"
-                                >
-                                    <!-- 1. Instivio -->
-                                    <a
-                                        href="https://instivio.com/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Instivio (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >IN</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Instivio</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >instivio.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 2. SmartAiSoft -->
-                                    <a
-                                        href="https://smartaisoft.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="SmartAiSoft (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-sm font-extrabold text-white shadow-sm"
-                                            >SA</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >SmartAiSoft</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >smartaisoft.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 3. ZK Agency App -->
-                                    <a
-                                        href="https://zkagencyapp.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="ZK Agency App (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >ZA</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >ZK Agency App</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >zkagencyapp.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 4. Salamah Services -->
-                                    <a
-                                        href="https://salamahservices.sa"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Salamah Services (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-sm font-extrabold text-white shadow-sm"
-                                            >SS</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Salamah Services</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >salamahservices.sa</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 5. Bees Daycare -->
-                                    <a
-                                        href="https://beesdaycare.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Bees Daycare (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >BD</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Bees Daycare</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >beesdaycare.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 6. ANZWAY -->
-                                    <a
-                                        href="https://anzway.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="ANZWAY Institutes (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-sm font-extrabold text-white shadow-sm"
-                                            >AZ</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >ANZWAY Institutes</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >anzway.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 7. Al-Wahidi Institute -->
-                                    <a
-                                        href="https://alwahidinstitute.com/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Al-Wahidi Institute (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >AW</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Al-Wahidi Institute</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >alwahidinstitute.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 8. Queen's College -->
-                                    <a
-                                        href="https://qcnkhp.com/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Queen's College of Nursing &amp; Allied Health Sciences (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-sm font-extrabold text-white shadow-sm"
-                                            >QC</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Queen's College of
-                                                Nursing</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >qcnkhp.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 9. Mehrwebsoft -->
-                                    <a
-                                        href="http://mehrwebsoft.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Mehrwebsoft (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >MS</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Mehrwebsoft</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >mehrwebsoft.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 10. Faisal Al Fadl -->
-                                    <a
-                                        href="https://faisalalfadl.sa"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Faisal Al Fadl (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-sm font-extrabold text-white shadow-sm"
-                                            >FF</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Faisal Al Fadl</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >faisalalfadl.sa</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-
-                                    <!-- 11. Thinkrill -->
-                                    <a
-                                        href="https://thinkrill.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Thinkrill (opens in a new tab)"
-                                        class="group/site flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3 no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-red-600/45 motion-reduce:transition-none"
-                                    >
-                                        <span
-                                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-red-800 text-sm font-extrabold text-white shadow-sm"
-                                            >TH</span
-                                        >
-                                        <span class="min-w-0 flex-1"
-                                            ><span
-                                                class="block truncate text-sm font-semibold text-neutral-950"
-                                                >Thinkrill</span
-                                            ><span
-                                                class="block truncate text-xs text-neutral-500"
-                                                >thinkrill.com</span
-                                            ></span
-                                        >
-                                        <svg
-                                            class="h-4 w-4 flex-none text-neutral-300 transition duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5 group-hover/site:text-red-600"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M7 17 17 7" />
-                                            <path d="M7 7h10v10" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </section>
                         </div>
                     </article>
 
@@ -1315,7 +1009,7 @@ onUnmounted(() => {
                     >
                         <!-- Career snapshot -->
                         <section
-                            class="rounded-md border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_20px_44px_-24px_rgba(0,0,0,0.18)]"
+                            class="flex-1 rounded-md border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_20px_44px_-24px_rgba(0,0,0,0.18)]"
                         >
                             <header class="flex items-center gap-3">
                                 <span
@@ -1412,7 +1106,10 @@ onUnmounted(() => {
                                     <dd
                                         class="m-0 text-[0.82rem] font-semibold leading-5 text-neutral-900"
                                     >
-                                       <strong class="font-extrabold text-[#dc2626]">4 years</strong>
+                                        <strong
+                                            class="font-extrabold text-[#dc2626]"
+                                            >4 years</strong
+                                        >
                                     </dd>
                                 </div>
                                 <div
@@ -1460,171 +1157,6 @@ onUnmounted(() => {
                                     </dd>
                                 </div>
                             </dl>
-                        </section>
-
-                        <!-- Collaboration -->
-                        <section
-                            class="rounded-md border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_20px_44px_-24px_rgba(0,0,0,0.18)]"
-                        >
-                            <header class="flex items-center gap-3">
-                                <span
-                                    class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100"
-                                >
-                                    <svg
-                                        class="h-[1.1rem] w-[1.1rem]"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
-                                        />
-                                        <path d="m9 12 2 2 4-4" />
-                                    </svg>
-                                </span>
-                                <div class="min-w-0">
-                                    <h3
-                                        class="m-0 text-base font-extrabold tracking-tight text-neutral-950"
-                                    >
-                                        Engineering &amp; delivery
-                                    </h3>
-                                    <p
-                                        class="m-0 text-xs leading-5 text-neutral-500"
-                                    >
-                                        Security, performance, architecture and
-                                        deployment.
-                                    </p>
-                                </div>
-                            </header>
-
-                            <ul class="m-0 mt-10 grid list-none gap-3 p-0">
-                                <li
-                                    class="flex items-start gap-3 text-sm leading-6 text-neutral-700"
-                                >
-                                    <span
-                                        class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100"
-                                    >
-                                        <svg
-                                            class="h-3 w-3"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </span>
-                                    <span
-                                        >Daily Git &amp; GitHub collaboration
-                                        with frontend devs, designers &amp;
-                                        PMs</span
-                                    >
-                                </li>
-                                <li
-                                    class="flex items-start gap-3 text-sm leading-6 text-neutral-700"
-                                >
-                                    <span
-                                        class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100"
-                                    >
-                                        <svg
-                                            class="h-3 w-3"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </span>
-                                    <span
-                                        >Security-first API design with JWT,
-                                        OAuth &amp; role-based permissions</span
-                                    >
-                                </li>
-                                <li
-                                    class="flex items-start gap-3 text-sm leading-6 text-neutral-700"
-                                >
-                                    <span
-                                        class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100"
-                                    >
-                                        <svg
-                                            class="h-3 w-3"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </span>
-                                    <span
-                                        >End-to-end deployment ownership on AWS
-                                        (EC2, S3, RDS), Hostinger, GoDaddy &amp;
-                                        Render</span
-                                    >
-                                </li>
-                                <li
-                                    class="flex items-start gap-3 text-sm leading-6 text-neutral-700"
-                                >
-                                    <span
-                                        class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100"
-                                    >
-                                        <svg
-                                            class="h-3 w-3"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </span>
-                                    <span
-                                        >Database query optimization delivering
-                                        up to 95% faster performance</span
-                                    >
-                                </li>
-                                <li
-                                    class="flex items-start gap-3 text-sm leading-6 text-neutral-700"
-                                >
-                                    <span
-                                        class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100"
-                                    >
-                                        <svg
-                                            class="h-3 w-3"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </span>
-                                    <span
-                                        >Multi-tenant SaaS architecture built
-                                        across 20+ modules (Instivio)</span
-                                    >
-                                </li>
-                            </ul>
                         </section>
                     </aside>
                 </div>
@@ -1731,7 +1263,7 @@ onUnmounted(() => {
                         </div>
                     </div>
                 </header>
-                <div
+               <div
                     class="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:gap-5 md:grid-cols-2"
                 >
                     <!-- ===================== 1. Backend Engineering ===================== -->
@@ -1753,33 +1285,7 @@ onUnmounted(() => {
                             <span
                                 class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition duration-300 group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white group-hover:ring-red-600 motion-reduce:transform-none"
                             >
-                                <svg
-                                    class="h-5 w-5"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect
-                                        x="2"
-                                        y="3"
-                                        width="20"
-                                        height="8"
-                                        rx="2"
-                                    />
-                                    <rect
-                                        x="2"
-                                        y="13"
-                                        width="20"
-                                        height="8"
-                                        rx="2"
-                                    />
-                                    <line x1="6" y1="7" x2="6.01" y2="7" />
-                                    <line x1="6" y1="17" x2="6.01" y2="17" />
-                                </svg>
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2" /><rect x="2" y="13" width="20" height="8" rx="2" /><line x1="6" y1="7" x2="6.01" y2="7" /><line x1="6" y1="17" x2="6.01" y2="17" /></svg>
                             </span>
                             <div class="min-w-0 flex-1">
                                 <h3
@@ -1790,8 +1296,7 @@ onUnmounted(() => {
                                 <p
                                     class="m-0 mt-0.5 text-xs leading-5 text-neutral-500"
                                 >
-                                    Laravel, API development &amp; application
-                                    security
+                                    Laravel, API development &amp; application security
                                 </p>
                             </div>
                             <span
@@ -1807,218 +1312,170 @@ onUnmounted(() => {
 
                         <ul class="relative mt-4 grid list-none gap-2.5 p-0">
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-laravel-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-laravel-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Laravel Service Container &amp;
-                                            Providers</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Laravel Service Container &amp; Providers</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >96%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 96%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="m12 2 10 5-10 5L2 7z" />
-                                        <path d="m2 17 10 5 10-5" />
-                                        <path d="m2 12 10 5 10-5" /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Design Patterns &amp; SOLID
-                                            Principles</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Design Patterns &amp; SOLID Principles</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >95%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 95%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <circle cx="12" cy="12" r="10" />
-                                        <path d="M12 6v6l4 2" /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Laravel Queues, Jobs &amp; Task
-                                            Scheduling</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Laravel Queues, Jobs &amp; Task Scheduling</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >94%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 94%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M13 2 3 14h9l-1 8 10-12h-9z"
-                                        /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Event-Driven Architecture &amp;
-                                            Listeners</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Event-Driven Architecture &amp; Listeners</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >93%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 93%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <rect
-                                            x="2"
-                                            y="3"
-                                            width="20"
-                                            height="8"
-                                            rx="2"
-                                        />
-                                        <rect
-                                            x="2"
-                                            y="13"
-                                            width="20"
-                                            height="8"
-                                            rx="2"
-                                        />
-                                        <line x1="6" y1="7" x2="6.01" y2="7" />
-                                        <line
-                                            x1="6"
-                                            y1="17"
-                                            x2="6.01"
-                                            y2="17"
-                                        /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2" /><rect x="2" y="13" width="20" height="8" rx="2" /><line x1="6" y1="7" x2="6.01" y2="7" /><line x1="6" y1="17" x2="6.01" y2="17" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Microservices &amp; Scalable
-                                            Backend Systems</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Microservices &amp; Scalable Backend Systems</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >92%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 92%"
                                         ></span>
                                     </div>
@@ -2046,20 +1503,7 @@ onUnmounted(() => {
                             <span
                                 class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition duration-300 group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white group-hover:ring-red-600 motion-reduce:transform-none"
                             >
-                                <svg
-                                    class="h-5 w-5"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
-                                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
-                                    <path d="M3 12a9 3 0 0 0 18 0" />
-                                </svg>
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>
                             </span>
                             <div class="min-w-0 flex-1">
                                 <h3
@@ -2070,8 +1514,7 @@ onUnmounted(() => {
                                 <p
                                     class="m-0 mt-0.5 text-xs leading-5 text-neutral-500"
                                 >
-                                    Database architecture, optimization &amp;
-                                    performance
+                                    Database architecture, optimization &amp; performance
                                 </p>
                             </div>
                             <span
@@ -2087,199 +1530,170 @@ onUnmounted(() => {
 
                         <ul class="relative mt-4 grid list-none gap-2.5 p-0">
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-mysql-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-mysql-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >MySQL Database Architecture &amp;
-                                            Modeling</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >MySQL Database Architecture &amp; Modeling</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >96%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 96%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-laravel-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-laravel-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Advanced Eloquent ORM &amp; Query
-                                            Builder</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Advanced Eloquent ORM &amp; Query Builder</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >97%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 97%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="m16 18 6-6-6-6" />
-                                        <path d="m8 6-6 6 6 6" /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Complex SQL Queries &amp;
-                                            Optimization</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Complex SQL Queries &amp; Optimization</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >95%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 95%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="m12 14 4-4" />
-                                        <path
-                                            d="M3.34 19a10 10 0 1 1 17.32 0"
-                                        /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Database Indexing &amp; Query
-                                            Profiling</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Database Indexing &amp; Query Profiling</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >94%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 94%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <rect
-                                            x="3"
-                                            y="3"
-                                            width="18"
-                                            height="18"
-                                            rx="2"
-                                        />
-                                        <path d="M3 9h18" />
-                                        <path d="M3 15h18" />
-                                        <path d="M9 3v18" /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Migrations, Seeders &amp; Data
-                                            Integrity</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Migrations, Seeders &amp; Data Integrity</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >96%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 96%"
                                         ></span>
                                     </div>
@@ -2307,26 +1721,7 @@ onUnmounted(() => {
                             <span
                                 class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition duration-300 group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white group-hover:ring-red-600 motion-reduce:transform-none"
                             >
-                                <svg
-                                    class="h-5 w-5"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <rect
-                                        x="3"
-                                        y="3"
-                                        width="18"
-                                        height="18"
-                                        rx="2"
-                                    />
-                                    <path d="M3 9h18" />
-                                    <path d="M9 21V9" />
-                                </svg>
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>
                             </span>
                             <div class="min-w-0 flex-1">
                                 <h3
@@ -2337,8 +1732,7 @@ onUnmounted(() => {
                                 <p
                                     class="m-0 mt-0.5 text-xs leading-5 text-neutral-500"
                                 >
-                                    Modern UI, responsive design &amp; user
-                                    experiences
+                                    Modern UI, responsive design &amp; user experiences
                                 </p>
                             </div>
                             <span
@@ -2354,160 +1748,170 @@ onUnmounted(() => {
 
                         <ul class="relative mt-4 grid list-none gap-2.5 p-0">
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-javascript-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-javascript-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >JavaScript</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >90%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 90%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-react-original text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-react-original text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >React Js</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >88%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 88%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-bootstrap-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-bootstrap-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >Bootstrap 5</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >94%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 94%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-tailwindcss-original text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-tailwindcss-original text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >Tailwind CSS</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >90%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 90%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-vuejs-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-vuejs-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >Vue.js &amp; Inertia.js</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >88%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 88%"
                                         ></span>
                                     </div>
@@ -2516,7 +1920,7 @@ onUnmounted(() => {
                         </ul>
                     </article>
 
-                    <!-- ===================== 4. Cloud & DevOps Engineering ===================== -->
+                    <!-- ===================== 4. Cloud &amp; DevOps Engineering ===================== -->
                     <article
                         class="group relative flex flex-col overflow-hidden rounded-md border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_20px_44px_-24px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-red-300 hover:shadow-[0_30px_60px_-28px_rgba(220,38,38,0.35)] motion-reduce:transform-none sm:p-6"
                         data-aos="fade-up"
@@ -2535,20 +1939,7 @@ onUnmounted(() => {
                             <span
                                 class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-full bg-red-50 text-red-600 ring-1 ring-red-100 transition duration-300 group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white group-hover:ring-red-600 motion-reduce:transform-none"
                             >
-                                <svg
-                                    class="h-5 w-5"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"
-                                    />
-                                </svg>
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" /></svg>
                             </span>
                             <div class="min-w-0 flex-1">
                                 <h3
@@ -2559,8 +1950,7 @@ onUnmounted(() => {
                                 <p
                                     class="m-0 mt-0.5 text-xs leading-5 text-neutral-500"
                                 >
-                                    AWS infrastructure, server management &amp;
-                                    deployment
+                                    AWS infrastructure, server management &amp; deployment
                                 </p>
                             </div>
                             <span
@@ -2576,184 +1966,170 @@ onUnmounted(() => {
 
                         <ul class="relative mt-4 grid list-none gap-2.5 p-0">
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-amazonwebservices-original text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-amazonwebservices-original text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >AWS (EC2, S3, RDS)</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >88%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 88%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-github-original text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-github-original text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Git &amp; GitHub
-                                            Collaboration</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Git &amp; GitHub Collaboration</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >94%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 94%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"
-                                        /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Deployment (Hostinger, GoDaddy,
-                                            Render)</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Deployment (Hostinger, GoDaddy, Render)</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >92%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 92%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><i
-                                        class="devicon-linux-plain text-base leading-none"
-                                        aria-hidden="true"
-                                    ></i
-                                ></span>
+                                    ><i class="devicon-linux-plain text-base leading-none" aria-hidden="true"></i></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >Linux &amp; Server Management</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >85%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 85%"
                                         ></span>
                                     </div>
                                 </div>
                             </li>
                             <li
-                                class="skill-row group/skill flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
+                                class="skill-row group/skill relative isolate flex items-center gap-3 overflow-hidden rounded-md border border-neutral-200 bg-neutral-50/70 p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-white hover:shadow-md motion-reduce:transform-none"
                             >
+                                <!-- Left → right fill on hover -->
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 rounded-md bg-gradient-to-r from-[#0a0a0a] to-[#dc2626] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-hover/skill:scale-x-100 motion-reduce:transition-none"
+                                ></span>
                                 <span
                                     class="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-red-600 shadow-sm ring-1 ring-neutral-200 transition duration-200 group-hover/skill:scale-110 group-hover/skill:bg-red-600 group-hover/skill:text-white group-hover/skill:ring-red-600 motion-reduce:transform-none"
-                                    ><svg
-                                        class="h-4 w-4"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
-                                        <path d="M21 3v5h-5" />
-                                        <path
-                                            d="M21 12a9 9 0 0 1-15 6.7L3 16"
-                                        />
-                                        <path d="M8 16H3v5" /></svg
-                                ></span>
+                                    ><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15 6.7L3 16" /><path d="M8 16H3v5" /></svg></span
+                                >
                                 <div class="min-w-0 flex-1">
                                     <div
                                         class="flex items-center justify-between gap-2"
                                     >
                                         <span
-                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900"
-                                            >Production Deployment &amp;
-                                            Maintenance</span
+                                            class="text-[0.82rem] font-semibold leading-snug text-neutral-900 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
+                                            >Production Deployment &amp; Maintenance</span
                                         ><span
-                                            class="flex-none text-xs font-bold tabular-nums text-red-600"
+                                            class="flex-none text-xs font-bold tabular-nums text-red-600 transition-colors duration-700 ease-in-out group-hover/skill:text-white"
                                             >90%</span
                                         >
                                     </div>
                                     <div
-                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200"
+                                        class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-200 transition-colors duration-700 ease-in-out group-hover/skill:bg-white/25"
                                     >
                                         <span
-                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                            class="skill-fill block h-full w-0 rounded-full bg-gradient-to-r from-red-800 via-red-600 to-red-400 transition-[width] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/skill:from-white group-hover/skill:via-white group-hover/skill:to-white"
                                             style="--lv: 90%"
                                         ></span>
                                     </div>
@@ -2807,9 +2183,12 @@ onUnmounted(() => {
                     <p
                         class="mt-4 text-[clamp(0.9rem,1.1vw,1rem)] leading-[1.65] text-[#525252]"
                     >
-                       <strong class="font-extrabold text-[#dc2626]">4 years</strong> of continuous Laravel &amp; full-stack
-                        engineering since March 2023 across fintech systems,
-                        multi-tenant SaaS, and live client platforms.
+                        <strong class="font-extrabold text-[#dc2626]"
+                            >4 years</strong
+                        >
+                        of continuous Laravel &amp; full-stack engineering since
+                        March 2023 across fintech systems, multi-tenant SaaS,
+                        and live client platforms.
                     </p>
                 </header>
 
@@ -3603,10 +2982,13 @@ onUnmounted(() => {
                                         <p
                                             class="m-0 mt-1 text-[0.8rem] leading-[1.55] text-white/70"
                                         >
-                                            <strong class="font-extrabold text-[#dc2626]">4 years</strong> of hands-on experience
-                                            building scalable Laravel
-                                            applications, SaaS platforms, and
-                                            business solutions.
+                                            <strong
+                                                class="font-extrabold text-[#dc2626]"
+                                                >4 years</strong
+                                            >
+                                            of hands-on experience building
+                                            scalable Laravel applications, SaaS
+                                            platforms, and business solutions.
                                         </p>
                                     </div>
                                 </div>
@@ -3983,415 +3365,41 @@ onUnmounted(() => {
                 </header>
 
                 <div
-                    class="grid grid-cols-1 auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                    class="grid grid-cols-1 auto-rows-fr gap-6 p-2 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     <article
-                        v-show="
-                            activeFilter === 'All' ||
-                            activeFilter === 'REST API'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="0"
                     >
                         <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
                         >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            <img
+                                src="/instivio.jpeg"
+                                alt="Instivio School and Institute ERP dashboard"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             />
                             <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
                             />
                             <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
-                            />
-                            <div
-                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
-                                aria-hidden="true"
-                            >
-                                <div
-                                    class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]"
-                                >
-                                    <i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#171717]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]"
-                                    />
-                                </div>
-                                <div
-                                    class="grid h-[5.2rem] grid-cols-[22%_1fr]"
-                                >
-                                    <div
-                                        class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2"
-                                    >
-                                        <b
-                                            class="h-1 rounded-[2px] bg-[#ef4444]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        />
-                                    </div>
-                                    <div class="p-2">
-                                        <div class="grid grid-cols-3 gap-[5px]">
-                                            <b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            />
-                                        </div>
-                                        <div
-                                            class="mt-2 flex h-[26px] items-end gap-1"
-                                        >
-                                            <b
-                                                class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
-                            >
-                                <span
-                                    class="h-1.5 w-1.5 rounded-full bg-white/90"
-                                    aria-hidden="true"
-                                />
-                                REST API
-                            </span>
-                            <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >01</span
-                            >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
-                            />
-                        </div>
-
-                        <div
-                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
-                        >
-                            <h3
-                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
-                            >
-                                Agency Banking App (JazzCash / Easypaisa Style)
-                            </h3>
-                            <p
-                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
-                            >
-                                Digital wallet platform for agents and
-                                merchants, built with Laravel 12 and React
-                                Native. Handles live transactions, commissions,
-                                automated settlements and ledger history with
-                                role-based access.
-                            </p>
-                            <div class="mt-auto pt-[1rem]">
-                                <div
-                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
-                                >
-                                    <a
-                                        href="https://example.com/agency-banking"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                                    >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
-                                        />
-                                        Live demo
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article
-                        v-show="
-                            activeFilter === 'All' || activeFilter === 'Laravel'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                        data-aos="fade-up"
-                        data-aos-delay="80"
-                    >
-                        <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#1f1f1f_0%,#050505_100%)]"
-                        >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(220,38,38,0.16),transparent_62%)]"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/20 blur-2xl"
-                            />
-                            <svg
-                                viewBox="0 0 240 150"
-                                fill="none"
-                                aria-hidden="true"
-                                class="relative h-full w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-                            >
-                                <rect
-                                    x="0"
-                                    y="140"
-                                    width="240"
-                                    height="10"
-                                    fill="#000"
-                                    fill-opacity=".25"
-                                />
-                                <rect
-                                    x="40"
-                                    y="134"
-                                    width="160"
-                                    height="6"
-                                    fill="#fff"
-                                    fill-opacity=".6"
-                                />
-                                <rect
-                                    x="48"
-                                    y="128"
-                                    width="144"
-                                    height="6"
-                                    fill="#fff"
-                                    fill-opacity=".85"
-                                />
-                                <rect
-                                    x="6"
-                                    y="88"
-                                    width="34"
-                                    height="46"
-                                    fill="#fff"
-                                    fill-opacity=".88"
-                                />
-                                <rect
-                                    x="200"
-                                    y="88"
-                                    width="34"
-                                    height="46"
-                                    fill="#fff"
-                                    fill-opacity=".88"
-                                />
-                                <rect
-                                    x="14"
-                                    y="98"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="26"
-                                    y="98"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="208"
-                                    y="98"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="220"
-                                    y="98"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="14"
-                                    y="116"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="26"
-                                    y="116"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="208"
-                                    y="116"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <rect
-                                    x="220"
-                                    y="116"
-                                    width="6"
-                                    height="12"
-                                    rx="1"
-                                    fill="#dc2626"
-                                    fill-opacity=".75"
-                                />
-                                <path
-                                    d="M40 62 L120 28 L200 62 Z"
-                                    fill="#fff"
-                                />
-                                <circle cx="120" cy="47" r="7" fill="#dc2626" />
-                                <rect
-                                    x="46"
-                                    y="62"
-                                    width="148"
-                                    height="8"
-                                    fill="#fff"
-                                    fill-opacity=".92"
-                                />
-                                <rect
-                                    x="56"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="80"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="104"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="128"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="152"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="176"
-                                    y="70"
-                                    width="8"
-                                    height="58"
-                                    fill="#fff"
-                                    fill-opacity=".95"
-                                />
-                                <rect
-                                    x="112"
-                                    y="96"
-                                    width="16"
-                                    height="32"
-                                    rx="8"
-                                    fill="#0a0a0a"
-                                    fill-opacity=".55"
-                                />
-                                <line
-                                    x1="120"
-                                    y1="28"
-                                    x2="120"
-                                    y2="8"
-                                    stroke="#fff"
-                                    stroke-width="2"
-                                />
-                                <path
-                                    d="M120 8 L138 13 L120 18 Z"
-                                    fill="#fff"
-                                />
-                                <g transform="translate(186 20) rotate(-10)">
-                                    <path
-                                        d="M0 10 L24 0 L48 10 L24 20 Z"
-                                        fill="#fff"
-                                    />
-                                    <path
-                                        d="M10 15 V26 C10 31 38 31 38 26 V15 L24 21 Z"
-                                        fill="#fff"
-                                        fill-opacity=".8"
-                                    />
-                                    <line
-                                        x1="46"
-                                        y1="11"
-                                        x2="46"
-                                        y2="26"
-                                        stroke="#fff"
-                                        stroke-width="2"
-                                    />
-                                    <circle
-                                        cx="46"
-                                        cy="28"
-                                        r="2.5"
-                                        fill="#dc2626"
-                                    />
-                                </g>
-                            </svg>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
                             >
                                 <span
                                     class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
                                     aria-hidden="true"
                                 />
-                                Laravel
+                                ERP
                             </span>
                             <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >02</span
-                            >
-                            <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/25 to-transparent"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
                             />
                         </div>
 
@@ -4401,175 +3409,39 @@ onUnmounted(() => {
                             <h3
                                 class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
                             >
-                                Instivio &mdash; Multi-Tenant SaaS for Schools,
-                                Colleges &amp; Universities
+                                Instivio – School &amp; Institute ERP Platform
                             </h3>
                             <p
                                 class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
                             >
-                                One platform to run a whole institute. 20+
-                                connected modules cover attendance, HR, fee
-                                billing, exams and administration, with separate
-                                data and role-based access for every branch of
-                                the campus.
+                                A centralized platform to manage students,
+                                staff, fees and academics. It offers role-based
+                                portals that simplify daily operations and
+                                improve communication.
                             </p>
                             <div class="mt-auto pt-[1rem]">
                                 <div
                                     class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
                                 >
                                     <a
-                                        href="https://example.com/instivio"
+                                        href="https://instivio.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                                     >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
                                         />
-                                        Live demo
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article
-                        v-show="
-                            activeFilter === 'All' ||
-                            activeFilter === 'Full-Stack'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                        data-aos="fade-up"
-                        data-aos-delay="160"
-                    >
-                        <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
-                        >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
-                            />
-                            <div
-                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
-                                aria-hidden="true"
-                            >
-                                <div
-                                    class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]"
-                                >
-                                    <i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#171717]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]"
-                                    />
-                                </div>
-                                <div
-                                    class="grid h-[5.2rem] grid-cols-[22%_1fr]"
-                                >
-                                    <div
-                                        class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2"
-                                    >
-                                        <b
-                                            class="h-1 rounded-[2px] bg-[#ef4444]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        />
-                                    </div>
-                                    <div class="p-2">
-                                        <div class="grid grid-cols-3 gap-[5px]">
-                                            <b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            />
-                                        </div>
-                                        <div
-                                            class="mt-2 flex h-[26px] items-end gap-1"
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
                                         >
-                                            <b
-                                                class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]"
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
                                             />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
-                            >
-                                <span
-                                    class="h-1.5 w-1.5 rounded-full bg-white/90"
-                                    aria-hidden="true"
-                                />
-                                Full-Stack
-                            </span>
-                            <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >03</span
-                            >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
-                            />
-                        </div>
-
-                        <div
-                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
-                        >
-                            <h3
-                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
-                            >
-                                Thinkrill &amp; SmartAi Soft Enterprise
-                                Platforms
-                            </h3>
-                            <p
-                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
-                            >
-                                Live business platforms built for Thinkrill and
-                                SmartAi Soft in Lahore. Clean Laravel backends,
-                                MySQL queries tuned to run up to 95% faster, and
-                                a secure production deployment on AWS servers.
-                            </p>
-                            <div class="mt-auto pt-[1rem]">
-                                <div
-                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
-                                >
-                                    <a
-                                        href="https://smartaisoft.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                                    >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
-                                        />
-                                        Live demo
+                                            Live demo
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -4577,248 +3449,38 @@ onUnmounted(() => {
                     </article>
 
                     <article
-                        v-show="
-                            activeFilter === 'All' ||
-                            activeFilter === 'Full-Stack'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                        data-aos="fade-up"
-                        data-aos-delay="0"
-                    >
-                        <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
-                        >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
-                            />
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
-                            />
-                            <div
-                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
-                                aria-hidden="true"
-                            >
-                                <div
-                                    class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]"
-                                >
-                                    <i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#171717]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]"
-                                    />
-                                </div>
-                                <div
-                                    class="grid h-[5.2rem] grid-cols-[22%_1fr]"
-                                >
-                                    <div
-                                        class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2"
-                                    >
-                                        <b
-                                            class="h-1 rounded-[2px] bg-[#ef4444]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        />
-                                    </div>
-                                    <div class="p-2">
-                                        <div class="grid grid-cols-3 gap-[5px]">
-                                            <b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            />
-                                        </div>
-                                        <div
-                                            class="mt-2 flex h-[26px] items-end gap-1"
-                                        >
-                                            <b
-                                                class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
-                            >
-                                <span
-                                    class="h-1.5 w-1.5 rounded-full bg-white/90"
-                                    aria-hidden="true"
-                                />
-                                Full-Stack
-                            </span>
-                            <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >04</span
-                            >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
-                            />
-                        </div>
-
-                        <div
-                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
-                        >
-                            <h3
-                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
-                            >
-                                Queen College of Nursing &amp; Allied Health
-                                Sciences (Khairpur)
-                            </h3>
-                            <p
-                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
-                            >
-                                Live academic and clinical portal for a nursing
-                                college in Khairpur. Staff manage admissions,
-                                clinical schedules, student records and fee
-                                collection in one place, replacing old paper
-                                registers.
-                            </p>
-                            <div class="mt-auto pt-[1rem]">
-                                <div
-                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
-                                >
-                                    <a
-                                        href="https://example.com/queen-college"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                                    >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
-                                        />
-                                        Live demo
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article
-                        v-show="
-                            activeFilter === 'All' || activeFilter === 'Laravel'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="80"
                     >
                         <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#1f1f1f_0%,#050505_100%)]"
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
                         >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(220,38,38,0.16),transparent_62%)]"
+                            <img
+                                src="/smartaisoft.jpeg"
+                                alt="SmartAi Soft software company website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             />
                             <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
                             />
                             <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/20 blur-2xl"
-                            />
-                            <div
-                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
-                                aria-hidden="true"
-                            >
-                                <div
-                                    class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]"
-                                >
-                                    <i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#171717]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]"
-                                    />
-                                </div>
-                                <div
-                                    class="grid h-[5.2rem] grid-cols-[22%_1fr]"
-                                >
-                                    <div
-                                        class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2"
-                                    >
-                                        <b
-                                            class="h-1 rounded-[2px] bg-[#ef4444]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        />
-                                    </div>
-                                    <div class="p-2">
-                                        <div class="grid grid-cols-3 gap-[5px]">
-                                            <b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            />
-                                        </div>
-                                        <div
-                                            class="mt-2 flex h-[26px] items-end gap-1"
-                                        >
-                                            <b
-                                                class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
                             >
                                 <span
                                     class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
                                     aria-hidden="true"
                                 />
-                                Laravel
+                                Corporate
                             </span>
                             <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >05</span
-                            >
-                            <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/25 to-transparent"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
                             />
                         </div>
 
@@ -4828,32 +3490,39 @@ onUnmounted(() => {
                             <h3
                                 class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
                             >
-                                Faisal Al Fadl &amp; ANZWAY Institute Portals
+                                SmartAi Soft – Software Company Website
                             </h3>
                             <p
                                 class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
                             >
-                                Custom management portals for two institutes,
-                                with online payment gateway integration, secure
-                                role permissions, student records and fast,
-                                accurate reporting that saves admin teams time
-                                daily.
+                                A modern corporate website presenting offshore
+                                development services. It highlights technical
+                                expertise and captures client enquiries through
+                                a clear contact form.
                             </p>
                             <div class="mt-auto pt-[1rem]">
                                 <div
                                     class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
                                 >
                                     <a
-                                        href="https://example.com/anzway"
+                                        href="https://smartaisoft.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                                     >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
                                         />
-                                        Live demo
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -4861,106 +3530,38 @@ onUnmounted(() => {
                     </article>
 
                     <article
-                        v-show="
-                            activeFilter === 'All' ||
-                            activeFilter === 'Full-Stack'
-                        "
-                        class="group relative flex flex-col h-full overflow-hidden rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_14px_34px_rgba(10,10,10,0.07)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.38)] hover:shadow-[0_26px_52px_rgba(10,10,10,0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         data-aos="fade-up"
                         data-aos-delay="160"
                     >
                         <div
-                            class="relative flex h-[clamp(9.5rem,14vw,11rem)] items-end justify-center overflow-hidden px-4 pt-8 [background-image:linear-gradient(135deg,#dc2626_0%,#991b1b_100%)]"
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
                         >
-                            <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute inset-0 opacity-80 [background-image:radial-gradient(28rem_16rem_at_80%_0%,rgba(255,255,255,0.16),transparent_62%)]"
+                            <img
+                                src="/agencybanking.jpeg"
+                                alt="Agency Banking digital wallet admin dashboard"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             />
                             <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-white/10 blur-2xl"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
                             />
                             <span
-                                aria-hidden="true"
-                                class="pointer-events-none absolute -bottom-16 -right-8 h-36 w-36 rounded-full bg-black/15 blur-2xl"
-                            />
-                            <div
-                                class="relative w-[min(60%,15rem)] overflow-hidden rounded-t-lg bg-white shadow-[0_10px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
-                                aria-hidden="true"
-                            >
-                                <div
-                                    class="flex gap-1 bg-[#f5f5f5] px-2 py-[6px]"
-                                >
-                                    <i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dc2626]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#171717]"
-                                    /><i
-                                        class="h-1.5 w-1.5 rounded-full bg-[#a3a3a3]"
-                                    />
-                                </div>
-                                <div
-                                    class="grid h-[5.2rem] grid-cols-[22%_1fr]"
-                                >
-                                    <div
-                                        class="grid content-start gap-[5px] bg-[#0a0a0a] px-[6px] py-2"
-                                    >
-                                        <b
-                                            class="h-1 rounded-[2px] bg-[#ef4444]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        /><b
-                                            class="h-1 rounded-[2px] bg-white/[0.35]"
-                                        />
-                                    </div>
-                                    <div class="p-2">
-                                        <div class="grid grid-cols-3 gap-[5px]">
-                                            <b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            /><b
-                                                class="h-[14px] rounded-[3px] bg-[#fef2f2]"
-                                            />
-                                        </div>
-                                        <div
-                                            class="mt-2 flex h-[26px] items-end gap-1"
-                                        >
-                                            <b
-                                                class="h-[35%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[55%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[45%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[75%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[60%] flex-1 rounded-t-[2px] bg-[#fca5a5]"
-                                            /><b
-                                                class="h-[95%] flex-1 rounded-t-[2px] bg-[#dc2626]"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]"
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
                             >
                                 <span
-                                    class="h-1.5 w-1.5 rounded-full bg-white/90"
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
                                     aria-hidden="true"
                                 />
-                                Full-Stack
+                                Fintech
                             </span>
                             <span
-                                class="absolute right-3 top-3 text-[0.62rem] font-bold tracking-[0.12em] text-white/60"
-                                >06</span
-                            >
-                            <span
                                 aria-hidden="true"
-                                class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
                             />
                         </div>
 
@@ -4970,32 +3571,687 @@ onUnmounted(() => {
                             <h3
                                 class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
                             >
-                                Bees Daycare &amp; Salamah Integrated Services
+                                Agency Banking – Digital Wallet Platform
                             </h3>
                             <p
                                 class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
                             >
-                                Production websites for two service businesses,
-                                delivered end to end: backend development,
-                                responsive frontend design, and a live cloud
-                                deployment that clients can use from the very
-                                first day.
+                                A secure wallet platform for managing agents,
+                                merchants and transactions. It streamlines
+                                commissions, settlements and reporting through a
+                                powerful admin dashboard.
                             </p>
                             <div class="mt-auto pt-[1rem]">
                                 <div
                                     class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
                                 >
                                     <a
-                                        href="https://example.com/salamah"
+                                        href="https://zkagencyapp.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white hover:brightness-[1.03] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                                     >
-                                        <PublicIcon
-                                            name="external"
-                                            class="h-[0.85rem] w-[0.85rem]"
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
                                         />
-                                        Live demo
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="0"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/sisimage.jpeg"
+                                alt="Industrial inspection and safety website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Safety
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                Industrial Inspection &amp; Safety Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A professional website presenting industrial
+                                inspection and safety training. It organizes
+                                services, courses and tracking solutions to help
+                                clients enquire easily.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://salamahservices.sa/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/daycare.jpeg"
+                                alt="DayCare childcare and preschool website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Childcare
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                DayCare – Childcare &amp; Preschool Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A vibrant, responsive website designed for a
+                                modern childcare centre. It showcases learning
+                                programs, activities and facilities while
+                                simplifying parent enquiries.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://beesdaycare.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="160"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/anzway.jpeg"
+                                alt="O and A Levels study centre website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Education
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                O &amp; A Levels – Study Centre Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                An informative academic website built for O and
+                                A Levels students. It presents programs, class
+                                schedules and faculty details with a simple
+                                online admission form.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://anzway.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="0"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/alwahid.jpeg"
+                                alt="Al-Wahid Institute education website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Education
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                Al-Wahid Institute – Education Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A responsive institute website focused on
+                                professional skills education. It showcases
+                                programs, campus events and success stories to
+                                guide prospective students.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://alwahidinstitute.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/nursing.jpeg"
+                                alt="Nursing College admissions website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Admissions
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                Nursing College – Admissions Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A comprehensive college website for nursing and
+                                health sciences education. It presents courses,
+                                facilities and campus events with clear
+                                admission information.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://qcnkhp.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="160"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/merh.jpeg"
+                                alt="MEHR web and app development agency website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Agency
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                MEHR – Web &amp; App Development Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A sleek agency website promoting custom web and
+                                mobile app development. It highlights solutions
+                                and technologies while generating leads through
+                                an enquiry form.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://mehrwebsoft.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="0"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/engineering.jpeg"
+                                alt="Engineering Consultancy IT services website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                Corporate
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                Engineering Consultancy – IT Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A corporate website showcasing technology
+                                services for a Saudi consultancy. It presents
+                                AI, web, mobile and managed IT solutions in a
+                                clear, structured layout.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://faisalalfadl.sa/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group relative flex h-full flex-col overflow-hidden rounded-md border border-[rgba(220,38,38,0.22)] bg-white shadow-[0_0_0_1px_rgba(220,38,38,0.08),0_6px_22px_rgba(220,38,38,0.18),0_14px_38px_rgba(220,38,38,0.10)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[rgba(220,38,38,0.6)] hover:shadow-[0_0_0_1px_rgba(220,38,38,0.35),0_0_30px_rgba(220,38,38,0.38),0_24px_52px_rgba(220,38,38,0.30)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                    >
+                        <div
+                            class="relative h-[clamp(10rem,16vw,12.5rem)] overflow-hidden bg-[#0a0a0a]"
+                        >
+                            <img
+                                src="/thinkrill.jpeg"
+                                alt="ThinkRill IT solutions company website"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25"
+                            />
+                            <span
+                                class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-[6px]"
+                            >
+                                <span
+                                    class="h-1.5 w-1.5 rounded-full bg-[#ef4444]"
+                                    aria-hidden="true"
+                                />
+                                IT Solutions
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#dc2626] to-[#991b1b]"
+                            />
+                        </div>
+
+                        <div
+                            class="flex flex-1 flex-col px-[1.25rem] pb-5 pt-[1.15rem]"
+                        >
+                            <h3
+                                class="m-0 text-[0.98rem] font-extrabold leading-[1.32] tracking-[-0.01em] text-[#0a0a0a] transition-colors duration-200 group-hover:text-[#dc2626]"
+                            >
+                                ThinkRill – IT Solutions Company Website
+                            </h3>
+                            <p
+                                class="mt-[0.55rem] text-[0.78rem] leading-[1.62] text-[#525252]"
+                            >
+                                A dynamic company website presenting complete
+                                digital and IT solutions. It features project
+                                portfolios, team profiles and client
+                                testimonials to build trust.
+                            </p>
+                            <div class="mt-auto pt-[1rem]">
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2 border-t border-[#ededed] pt-[0.9rem]"
+                                >
+                                    <a
+                                        href="https://thinkrill.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group/btn relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] px-3.5 py-[0.45rem] text-[0.72rem] font-bold !text-white no-underline shadow-[0_8px_18px_rgba(220,38,38,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(220,38,38,0.34)] hover:!text-white active:translate-y-0 active:scale-[0.95] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(220,38,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            class="pointer-events-none absolute inset-0 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#0a0a0a] to-[#2a2a2a] transition-transform duration-500 ease-out group-hover/btn:scale-x-100 group-focus-visible/btn:scale-x-100 group-active/btn:from-[#7f1d1d] group-active/btn:to-[#991b1b] motion-reduce:transition-none"
+                                        />
+                                        <span
+                                            class="relative z-10 inline-flex items-center gap-1.5"
+                                        >
+                                            <PublicIcon
+                                                name="external"
+                                                class="h-[0.85rem] w-[0.85rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
+                                            />
+                                            Live demo
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -5100,29 +4356,37 @@ onUnmounted(() => {
                                 freelance builds.
                             </p>
 
-                                                    
-                            <div class="relative mt-5 grid w-full grid-cols-1 gap-[0.55rem]">
-                                <!-- Email Card -->
-                            <a
-                                href="https://mail.google.com/mail/?view=cm&fs=1&to=hubdarali.dev0572@gmail.com&su=Hello%20Hubdar"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                                aria-label="Email hubdarali.dev0572@gmail.com"
+                            <div
+                                class="relative mt-5 grid w-full grid-cols-1 gap-[0.55rem]"
                             >
-                                <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
-                                    <PublicIcon name="mail" class="h-4 w-4" />
-                                </span>
+                                <!-- Email Card -->
+                                <a
+                                    href="https://mail.google.com/mail/?view=cm&fs=1&to=hubdarali.dev0572@gmail.com&su=Hello%20Hubdar"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    aria-label="Email hubdarali.dev0572@gmail.com"
+                                >
+                                    <span
+                                        class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
+                                    >
+                                        <PublicIcon
+                                            name="mail"
+                                            class="h-4 w-4"
+                                        />
+                                    </span>
 
-                                <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]">
-                                    hubdarali.dev0572@gmail.com
-                                </span>
+                                    <span
+                                        class="min-w-0 flex-1 text-[0.8rem] font-bold text-white [overflow-wrap:anywhere]"
+                                    >
+                                        hubdarali.dev0572@gmail.com
+                                    </span>
 
-                                <PublicIcon
-                                    name="arrow"
-                                    class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
-                                />
-                            </a>
+                                    <PublicIcon
+                                        name="arrow"
+                                        class="ml-auto h-3.5 w-3.5 flex-none -translate-x-1 text-[#f87171] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+                                    />
+                                </a>
 
                                 <!-- WhatsApp Card -->
                                 <a
@@ -5131,11 +4395,18 @@ onUnmounted(() => {
                                     rel="noopener noreferrer"
                                     class="group flex w-full min-w-0 items-center gap-3 rounded-[0.8rem] border border-white/10 bg-white/[0.045] p-3 no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[rgba(239,68,68,0.55)] hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(239,68,68,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                                 >
-                                    <span class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white">
-                                        <PublicIcon name="whatsapp" class="h-4 w-4" />
+                                    <span
+                                        class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-[0.6rem] bg-[#dc2626]/20 text-[#f87171] ring-1 ring-inset ring-white/10 transition-colors duration-200 group-hover:bg-[#dc2626] group-hover:text-white"
+                                    >
+                                        <PublicIcon
+                                            name="whatsapp"
+                                            class="h-4 w-4"
+                                        />
                                     </span>
 
-                                    <span class="min-w-0 flex-1 text-[0.8rem] font-bold text-white">
+                                    <span
+                                        class="min-w-0 flex-1 text-[0.8rem] font-bold text-white"
+                                    >
                                         +92 300 4854 177
                                     </span>
 
@@ -5145,7 +4416,6 @@ onUnmounted(() => {
                                     />
                                 </a>
                             </div>
-
                         </div>
                     </div>
 
